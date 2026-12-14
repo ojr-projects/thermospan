@@ -21,11 +21,11 @@
 - *Depth:* `FULL_TEXT` (`PMC13396178` cached at `scratch/cld319_bridge_rna_epistasis/literature/text/optimization_is621_2026_natcomm.md`, plus `MOESM4`, `MOESM5`, `MOESM6`, `MOESM11` inspected locally).
 - *Role:* Human `enIS621-tebRNA` (`A119R/H138R/V293Q`, post-Csy4 split 280-nt precursors into 111-nt + 169-nt domains, `Delete-2bp` 2.64-fold boost, `n = 8` endogenous chromosomal boundary, `OXA1L` GUIDE-seq null vs no-bRNA control, and non-UMI UDiTaS ddPCR caveat).
 
-[4] Perry, N. T. et al. (2026). Megabase-scale human genome rearrangement with programmable bridge recombinases. *Science* **391**, eadz0276. https://doi.org/10.1126/science.adz0276
+[4] Perry, N. T. et al. (2026). Megabase-scale human genome rearrangement with programmable bridge recombinases. *Science* **391**(6790), eadz0276. https://doi.org/10.1126/science.adz0276
 - *Depth:* `ABSTRACT_ONLY` (`PMID:40997214` cached at `scratch/11_bridge_rna_biophysics/literature/text/perry2026_iscro4_science_abstract.md`).
 - *Role:* `ISCro4` human genome engineering context (up to 20% insertion, 82% specificity, 0.93 Mb rearrangements) defining cross-ortholog scope beyond `IS621`.
 
-[5] Pelea, O. et al. (2026). Programmable genome editing in human cells using RNA-guided bridge recombinases. *Science* **391**, eadz1884. https://doi.org/10.1126/science.adz1884
+[5] Pelea, O. et al. (2026). Programmable genome editing in human cells using RNA-guided bridge recombinases. *Science* **391**(6790), eadz1884. https://doi.org/10.1126/science.adz1884
 - *Depth:* `ABSTRACT_ONLY` + `CODE_INSPECTED` (`PMID:41642947` cached at `scratch/11_bridge_rna_biophysics/literature/text/pelea2026_iscro4_cutrun_abstract.md`; `yehcd/bits` & `Schwank-Lab/ISCro4_Pelea_2026` `Code_S1`/`Code_S6` inspected at `scratch/11_bridge_rna_biophysics/literature/text/pelea2026_bits_and_code_s1_s6.md`).
 - *Role:* `ISCro4` structural and CUT&RUN human-cell specificity profiling (`BITS` experimental peak caller + unweighted 14-nt mismatch enumerator; confirms no *in silico* thermodynamic scorer exists).
 
@@ -71,7 +71,7 @@
 
 [16] Xiang, X. et al. (2021). Enhancing CRISPR-Cas9 gRNA efficiency prediction by data integration and deep learning. *Nature Communications* **12**, 3238. https://doi.org/10.1038/s41467-021-23576-0
 - *Depth:* `ABSTRACT_ONLY` (cached at `scratch/11_bridge_rna_biophysics/literature/text/xiang2021_crispron_abstract.txt`).
-- *Role:* `CRISPRon` demonstration that integrating `CRISPRoff` duplex and `RNAfold` unfolding free energies improves large-scale guide efficiency prediction.
+- *Role:* Thermo-guided deep-learning CRISPR-Cas9 gRNA efficiency model (`CRISPRon`) contextualising hybrid thermodynamic and data-driven guide scoring.
 
 [17] Sugimoto, N. et al. (1995). Thermodynamic parameters to predict stability of RNA/DNA hybrid duplexes. *Biochemistry* **34**(35), 11211–11216. https://doi.org/10.1021/bi00035a029
 - *Depth:* `STANDARD_BACKGROUND` (canonical `R_DNA_NN1` nearest-neighbor table verified character-for-character in `scripts/extract_biophysics_dev.py` against Biopython).
@@ -79,7 +79,7 @@
 
 [18] Sugimoto, N., Nakano, M. & Nakano, S. (2000). Thermodynamics–structure relationship of single mismatches in RNA/DNA duplexes. *Biochemistry* **39**(37), 11270–11281. https://doi.org/10.1021/bi000819p
 - *Depth:* `ABSTRACT_ONLY` (`PMID:10985772` cached at `scratch/11_bridge_rna_biophysics/literature/text/sugimoto2000_rnadna_mismatch_abstract.txt`).
-- *Role:* Experimental UV-melting thermodynamics of 66 single-mismatched RNA/DNA duplexes establishing strand-asymmetric wobble stability (`rG·dT` >> `rU·dG`) and primary external mechanistic benchmark (`rho = 0.874/0.916`).
+- *Role:* Abstract-verified mismatch stability hierarchy across 66 single-mismatched RNA/DNA duplexes establishing strand-asymmetric wobble stability (`rG·dT` >> `rU·dG`); parameterised as the Sugimoto 2000 abstract stability-rank scale (`0.20–3.25 kcal/mol`, placing unenumerated `rC·dC` at `3.25`) for rank-recovery benchmarking (`rho = 0.874/0.916`) and combined with verbatim Watkins et al. [19] internal homopairs.
 
 [19] Watkins, N. E. Jr., Kennelly, W. J., Tsay, M. J., Tuin, A., Swenson, L., Lee, H.-R., Morosyuk, S., Hicks, D. A. & SantaLucia, J. Jr. (2011). Thermodynamic contributions of single internal rA·dA, rC·dC, rG·dG and rU·dT mismatches in RNA/DNA duplexes. *Nucleic Acids Research* **39**(5), 1894–1902. https://doi.org/10.1093/nar/gkq905
 - *Depth:* `FULL_TEXT` (`PMC3061078` cached at `scratch/11_bridge_rna_biophysics/literature/text/watkins2011_rnadna_mismatch.txt`; all 32 Table 1 entries verified verbatim in `scripts/field_baselines_lib.py`).
@@ -91,11 +91,11 @@
 
 [21] Hiraizumi, M. et al. (2026). Structural mechanism governing the directionality of bridge recombination. *Nature* **658**(8134), 269–278. https://doi.org/10.1038/s41586-026-10903-y
 - *Depth:* `FULL_TEXT` (`PMC13626964` cached at `scratch/cld319_bridge_rna_epistasis/literature/text/directionality2026_nature.md`).
-- *Role:* Pre-TSE versus post-TSE `HSG` conformational ratchet, ~2,000-fold kinetic and conformational divergence between bent U-shaped insertion and linear X-shaped excision complexes (motivating strict IS621 insertion scoping).
+- *Role:* Pre-TSE versus post-TSE `HSG` conformational ratchet, ~2,000-fold efficiency and conformational divergence between bent U-shaped insertion and linear X-shaped excision complexes (motivating strict IS621 insertion scoping).
 
 [22] Sun, X. et al. (2026). IS110 transposon utilizes two mechanistically distinct RNA-guided transposition pathways. *Molecular Cell* **86**(14), 2692–2702.e6. https://doi.org/10.1016/j.molcel.2026.05.009
 - *Depth:* `ABSTRACT_ONLY` (`PMID:42225062` cached at `scratch/11_bridge_rna_biophysics/literature/text/sun2026_molcell_is110_abstract.txt`).
-- *Role:* Top-strand-dominant figure-eight and truncated-`TBL` direct-transfer pathways in `CazIS110-1`; informs kinetic strand-exchange asymmetry and ortholog scope boundaries.
+- *Role:* Top-strand-dominant excision/insertion and truncated-`TBL` direct-transfer pathways in a *Caloranaerobacter azorensis* IS110 element; informs kinetic strand-exchange asymmetry and ortholog scope boundaries.
 
 [23] Na, X. et al. (2026). A sequence–structure dual-match logic enables target recognition fidelity by an IS110 transposon. *bioRxiv*. https://doi.org/10.64898/2026.03.19.712850
 - *Depth:* `ABSTRACT_ONLY` (cached at `scratch/cld319_bridge_rna_epistasis/literature/text/dual_match_is110_2026_biorxiv.md`).
