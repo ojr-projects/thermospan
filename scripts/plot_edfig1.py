@@ -96,24 +96,30 @@ def main() -> None:
         bbox=dict(boxstyle="round,pad=0.18", fc=PAL["white"], ec=PAL["donor"], lw=0.45, alpha=0.92),
     )
 
-    # a2: Single-rep r12^2 vs 2-rep Spearman-Brown reliability across strata
+    # a2: Vertical Cleveland dumbbell from single-rep r12^2 -> 2-rep Spearman-Brown ceiling
     fs.clean_ax(ax_a2, grid="y")
     st_order = [("all", "All"), ("mm0", "Matched"), ("mm1", "Single\nmm."), ("mm2", "Double\nmm.")]
-    xs = np.arange(len(st_order))
-    w = 0.34
+    xs = np.arange(len(st_order)).astype(float)
     r12_vals = [rep_qc["strata"][k]["r2_rep_single"] for k, _ in st_order]
     sb_vals = [rep_qc["strata"][k]["r2_ceil_2rep_sb"] for k, _ in st_order]
-    ax_a2.bar(xs - w / 2, r12_vals, width=w, color=PAL["donor_light"], edgecolor=PAL["donor"], lw=0.55, label="Single-rep. r²₁₂")
-    ax_a2.bar(xs + w / 2, sb_vals, width=w, color=PAL["donor"], alpha=0.88, edgecolor=PAL["ink"], lw=0.4, label="2-rep. SB ceiling")
-    for i in range(len(st_order)):
-        ax_a2.text(xs[i] - w / 2 - 0.04, r12_vals[i] + 0.02, f"{r12_vals[i]:.2f}", ha="center", va="bottom", fontsize=4.25, color=PAL["muted"])
-        ax_a2.text(xs[i] + w / 2 + 0.02, sb_vals[i] + 0.02, f"{sb_vals[i]:.2f}", ha="center", va="bottom", fontsize=4.4, fontweight="bold", color=PAL["donor"])
+
+    for xi, r12v, sbv in zip(xs, r12_vals, sb_vals):
+        ax_a2.plot([xi, xi], [r12v, sbv], color=PAL["donor_light"], lw=2.2, zorder=3)
+        ax_a2.text(xi, r12v - 0.032, f"{r12v:.2f}", ha="center", va="top", fontsize=4.5, color=PAL["muted"])
+        ax_a2.text(xi, sbv + 0.030, f"{sbv:.2f}", ha="center", va="bottom", fontsize=4.65, fontweight="bold", color=PAL["donor"])
+
+    ax_a2.scatter(xs, r12_vals, s=26, marker="o", color=PAL["white"], edgecolor=PAL["donor"], lw=1.05, zorder=5,
+                  label="Single-rep. r²₁₂")
+    ax_a2.scatter(xs, sb_vals, s=28, marker="D", color=PAL["donor"], edgecolor=PAL["white"], lw=0.45, zorder=6,
+                  label="2-rep. SB ceiling")
+
     ax_a2.set_xticks(xs)
     ax_a2.set_xticklabels([lbl for _, lbl in st_order], fontsize=5.1)
-    ax_a2.set_ylim(0.0, 1.08)
-    ax_a2.set_yticks([0.0, 0.25, 0.50, 0.75, 1.0])
+    ax_a2.set_xlim(-0.55, 3.55)
+    ax_a2.set_ylim(0.15, 1.06)
+    ax_a2.set_yticks([0.25, 0.50, 0.75, 1.0])
     ax_a2.set_ylabel("Replicate reliability", fontsize=fs.AXIS_LABEL_FS - 0.15)
-    ax_a2.legend(loc="upper right", fontsize=4.55, handlelength=0.9, borderaxespad=0.12)
+    ax_a2.legend(loc="lower left", fontsize=4.5, handletextpad=0.25, borderaxespad=0.15)
     fs.panel_label(ax_a1, "a", "Development donor replicate reconstruction (PRJNA1013328)", x_letter=-0.27, y_letter=1.10, x_sub=-0.04, y_sub=1.09)
 
     # =========================================================================
@@ -188,19 +194,32 @@ def main() -> None:
         ("Target overall\nvs trees", bat_c_t["E5_vs_GBDT_ci_pass_rate"] * 100.0, bat_b["E5_target_all_vs_gbdt_ctrl"]["pass"] * 10.0, PAL["hero_ext14"]),
     ]
 
+    # c1: Paired recovery dumbbell / arrow plot (half-sample -> full-dev. matched-size resamples)
     yc = np.arange(len(ep_rows))[::-1].astype(float)
     ax_c1.axvline(80.0, color=PAL["ink"], lw=0.8, linestyle="--", zorder=2)
     for yi, (lbl, full_rate, half_rate, col) in zip(yc, ep_rows):
-        ax_c1.barh(yi + 0.16, full_rate, height=0.30, color=col, alpha=0.88, edgecolor=PAL["ink"], lw=0.4,
-                   label="Full-dev. matched-size resamples" if yi == 4 else None, zorder=3)
-        ax_c1.barh(yi - 0.16, half_rate, height=0.28, color=col, alpha=0.32, edgecolor=col, lw=0.55,
-                   label="Half-sample refitted folds (10×)" if yi == 4 else None, zorder=3)
-        ax_c1.text(full_rate + 1.8, yi + 0.16, f"{full_rate:.0f}%", va="center", ha="left", fontsize=4.8, fontweight="bold", color=col)
-        ax_c1.text(half_rate + 1.8, yi - 0.16, f"{half_rate:.0f}%", va="center", ha="left", fontsize=4.65, color=PAL["muted"])
+        if half_rate < full_rate - 0.5:
+            ax_c1.annotate(
+                "", xy=(full_rate - 1.5, yi), xytext=(half_rate + 1.5, yi),
+                arrowprops=dict(arrowstyle="-|>,head_width=0.14,head_length=0.22", color=col, lw=1.55, alpha=0.88),
+                zorder=3,
+            )
+            ax_c1.scatter([half_rate], [yi], s=26, marker="o", color=PAL["white"], edgecolor=col, lw=1.05, zorder=5,
+                          label="Half-sample refitted folds (10×)" if yi == 4 else None)
+            ax_c1.scatter([full_rate], [yi], s=32, marker="o", color=col, edgecolor=PAL["white"], lw=0.55, zorder=6,
+                          label="Full-dev. matched-size resamples" if yi == 4 else None)
+            ax_c1.text(half_rate - 2.5, yi, f"{half_rate:.0f}%", va="center", ha="right", fontsize=4.65, color=PAL["muted"])
+            ax_c1.text(full_rate + 2.5, yi, f"{full_rate:.0f}%", va="center", ha="left", fontsize=4.8, fontweight="bold", color=col)
+        else:
+            ax_c1.scatter([half_rate], [yi], s=38, marker="o", color=PAL["white"], edgecolor=col, lw=1.15, zorder=5,
+                          label="Half-sample refitted folds (10×)" if yi == 4 else None)
+            ax_c1.scatter([full_rate], [yi], s=22, marker="o", color=col, edgecolor=PAL["white"], lw=0.4, zorder=6,
+                          label="Full-dev. matched-size resamples" if yi == 4 else None)
+            ax_c1.text(full_rate + 2.8, yi, f"{full_rate:.0f}% (both)", va="center", ha="left", fontsize=4.7, fontweight="bold", color=col)
 
     ax_c1.annotate(
         "~26 half-sample\nDonor mm. families",
-        xy=(61.0, 0.84), xytext=(93.0, 0.84),
+        xy=(50.0, 0.85), xytext=(24.0, 1.0),
         fontsize=4.4, fontstyle="italic", color=PAL["donor"], ha="center", va="center",
         bbox=dict(boxstyle="round,pad=0.14", fc="#F5F3FF", ec=PAL["donor"], lw=0.42),
         arrowprops=dict(arrowstyle="->", color=PAL["donor"], lw=0.6),
@@ -208,29 +227,38 @@ def main() -> None:
     ax_c1.text(81.5, -0.48, "80% target", fontsize=4.5, color=PAL["ink"], ha="left", va="bottom")
     ax_c1.set_yticks(yc)
     ax_c1.set_yticklabels([r[0] for r in ep_rows], fontsize=5.0)
-    ax_c1.set_xlim(0.0, 118.0)
+    ax_c1.set_xlim(0.0, 122.0)
     ax_c1.set_ylim(-0.62, 4.65)
     ax_c1.set_xticks([0, 20, 40, 60, 80, 100])
     ax_c1.set_xlabel("Matched-size stability pass rate (%)", fontsize=fs.AXIS_LABEL_FS - 0.15)
-    ax_c1.legend(loc="lower center", bbox_to_anchor=(0.48, 1.00), ncol=2, fontsize=4.65, handlelength=1.0, columnspacing=0.8, borderaxespad=0.1)
+    ax_c1.legend(loc="lower center", bbox_to_anchor=(0.48, 1.00), ncol=2, fontsize=4.65, handletextpad=0.3, columnspacing=0.8, borderaxespad=0.1)
 
-    # c2: Independent single-mismatch sequence family counts across Dev, Val, Test
+    # c2: Log-scale connected trajectory of independent single-mismatch family counts
     fs.clean_ax(ax_c2, grid="y")
     t_fams = [n_t_dev_mm1_fam, audit2["screens"]["target"]["n_mm1_families"], audit3["screens"]["target"]["n_mm1_families"]]
     d_fams = [n_d_dev_mm1_fam, audit2["screens"]["donor"]["n_mm1_families"], audit3["screens"]["donor"]["n_mm1_families"]]
     xf = np.arange(3)
-    wf = 0.34
-    ax_c2.bar(xf - wf / 2, t_fams, width=wf, color=PAL["target"], alpha=0.86, edgecolor=PAL["ink"], lw=0.45, label="Target single mm.")
-    ax_c2.bar(xf + wf / 2, d_fams, width=wf, color=PAL["donor"], alpha=0.86, edgecolor=PAL["ink"], lw=0.45, label="Donor single mm.")
+    ax_c2.fill_between(xf, d_fams, t_fams, color=PAL["hero_light"], alpha=0.13, zorder=1)
+    ax_c2.plot(xf, t_fams, "-o", color=PAL["target"], lw=1.75, ms=5.0, markeredgecolor=PAL["white"], markeredgewidth=0.5,
+               label="Target single mm.", zorder=4)
+    ax_c2.plot(xf, d_fams, "-s", color=PAL["donor"], lw=1.75, ms=4.8, markeredgecolor=PAL["white"], markeredgewidth=0.5,
+               label="Donor single mm.", zorder=4)
     for i in range(3):
-        ax_c2.text(xf[i] - wf / 2, t_fams[i] + 14, f"{t_fams[i]}", ha="center", va="bottom", fontsize=4.85, fontweight="bold", color=PAL["target"])
-        ax_c2.text(xf[i] + wf / 2, d_fams[i] + 14, f"{d_fams[i]}", ha="center", va="bottom", fontsize=4.85, fontweight="bold", color=PAL["donor"])
+        ax_c2.text(xf[i], t_fams[i] * 1.15, f"{t_fams[i]}", ha="center", va="bottom", fontsize=4.85, fontweight="bold", color=PAL["target"])
+        ax_c2.text(xf[i], d_fams[i] * 0.84, f"{d_fams[i]}", ha="center", va="top", fontsize=4.85, fontweight="bold", color=PAL["donor"])
+    ax_c2.text(1.0, 95.0, "~10×–13× fewer\nDonor families", ha="center", va="center", fontsize=4.5, fontstyle="italic", color=PAL["muted"])
+    ax_c2.set_yscale("log")
     ax_c2.set_xticks(xf)
     ax_c2.set_xticklabels(["Development", "Validation", "Test"], fontsize=5.4)
-    ax_c2.set_ylim(0, 675)
+    ax_c2.set_xlim(-0.28, 2.28)
+    ax_c2.set_ylim(12, 1100)
+    ax_c2.set_yticks([20, 50, 100, 250, 500])
+    import matplotlib.ticker as mticker
+    ax_c2.yaxis.set_major_formatter(mticker.ScalarFormatter())
+    ax_c2.yaxis.set_minor_formatter(mticker.NullFormatter())
     ax_c2.set_ylabel("Independent single-mm. families", fontsize=fs.AXIS_LABEL_FS - 0.15)
     ax_c2.set_xlabel("Partition", fontsize=fs.AXIS_LABEL_FS - 0.15)
-    ax_c2.legend(loc="upper right", fontsize=4.75, handlelength=1.0, borderaxespad=0.15)
+    ax_c2.legend(loc="upper right", fontsize=4.75, handlelength=1.8, handletextpad=0.45, borderaxespad=0.15)
 
     fs.panel_label(ax_c1, "c", "Matched-size family-subsampled stability diagnostics and cluster counts", x_letter=-0.27, y_letter=1.15, x_sub=-0.10, y_sub=1.14)
 
@@ -245,24 +273,25 @@ def main() -> None:
             "a)",
             "Development-set donor replicate reconstruction from raw sequencing reads (PRJNA1013328, exact 12-nt right-donor-guide anchor; "
             "*n* = 10,603 pairs, 100% development coverage). Left: log-density hexbin comparing reconstructed two-replicate means against published "
-            "aggregate counts (Pearson *r* = 0.960, Spearman *ρ* = 0.869). Right: single-replicate pairwise *r*²₁₂ (light purple) versus two-replicate "
-            "Spearman–Brown reliability ceilings (dark purple) across all oligos, matched guides, single mismatches and double mismatches."
+            "aggregate counts (Pearson *r* = 0.960, Spearman *ρ* = 0.869). Right: Cleveland dumbbell span from single-replicate pairwise *r*²₁₂ "
+            "(open circles) up to two-replicate Spearman–Brown reliability ceilings (filled diamonds) across all oligos, matched guides, single "
+            "mismatches and double mismatches."
         ),
         (
             "b)",
             "Non-outcome covariate shifts comparing frozen validation (open squares) and frozen test (filled triangles) partitions against the "
             "development set across six structural and thermodynamic features for Target (left) and Donor (right), quantified by standardised mean "
             "difference (shaded band marks ±0.20). Donor validation exhibits a large natural family-split shift in RNA:DNA duplex stability (−0.48, "
-            "Kolmogorov–Smirnov statistic 0.21) and guide GC content (+0.42, Kolmogorov–Smirnov statistic 0.15) across which the frozen biophysical "
+            "Kolmogorov–Smirnov statistic 0.21) and guide GC content (+0.42, Kolmogorov–Smirnov statistic 0.15) across which the frozen ThermoSpan "
             "model generalised cleanly."
         ),
         (
             "c)",
-            "Left: matched-size family-subsampled stability pass rates across primary endpoints at full development training scale (dark bars; 95%–100% "
-            "across all endpoints) versus half-sample refitted folds (light bars; 100% on matched and overall endpoints, attenuating to 70% on Target "
-            "single mismatches and 50% on Donor single mismatches). Right: independent single-mismatch sequence family counts across partitions "
-            "(Target: 574 development, 273 validation, 269 test; Donor: 52 development, 21 validation, 27 test), showing why halving development "
-            "training reduces Donor single-mismatch training diversity to roughly 26 families."
+            "Left: paired recovery dumbbell plot of matched-size family-subsampled stability pass rates across primary endpoints from half-sample "
+            "refitted folds (open circles; 100% on matched and overall endpoints, attenuating to 70% on Target single mismatches and 50% on Donor "
+            "single mismatches) to full development training scale (filled circles; 95%–100% across all endpoints). Right: log-scale trajectory of "
+            "independent single-mismatch sequence family counts across partitions (Target: 574 development, 273 validation, 269 test; Donor: 52 "
+            "development, 21 validation, 27 test), showing why halving development training reduces Donor single-mismatch diversity to roughly 26 families."
         ),
     ]
 

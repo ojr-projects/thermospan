@@ -285,7 +285,7 @@ def draw_panel_b_panorama(ax_t, ax_d, mm_t, y_t, mm_d, y_d, rep_qc, audit2, audi
 
 
 def draw_panel_c_heuristics(ax_top, ax_bot, field_bl, audit2, audit3, cld319) -> None:
-    """Contrast existing published heuristics (BridgeRNADesigner, BridgeEvaluator, CRISPRoff) vs biophysical model."""
+    """Contrast existing published heuristics (BridgeRNADesigner, BridgeEvaluator, CRISPRoff) vs ThermoSpan."""
     fs.clean_ax(ax_top, grid="x")
 
     # Panel c-top: Matched-guide zero-shot Spearman rho across Dev, Val, Test
@@ -312,39 +312,43 @@ def draw_panel_c_heuristics(ax_top, ax_bot, field_bl, audit2, audit3, cld319) ->
     t_hero_rho = field_bl["target_dev"]["cv_10fold"]["Hero_v02"]["spearman_mm0"]
     d_hero_rho = field_bl["donor_dev"]["cv_10fold"]["Hero_v02"]["spearman_mm0"]
 
-    # Plot grouped dot-and-bar contrast
+    # Plot Cleveland range-and-dot strip (zero bar charts)
     rows = [
         ("BridgeEvaluator\nnative-fold sim.", t_be_rhos, d_be_rhos, PAL["be"]),
         ("CRISPRoff\nphysical ΔG", t_cr_rhos, d_cr_rhos, PAL["crispr"]),
-        ("Biophysical\nmodel (CV)", [t_hero_rho], [d_hero_rho], PAL["hero"]),
+        ("ThermoSpan\n(CV)", [t_hero_rho], [d_hero_rho], PAL["hero"]),
     ]
     y_pos = np.array([2.0, 1.0, 0.0])
     markers = ["o", "s", "^"]
-    split_names = ["Dev.", "Val.", "Test"]
 
     ax_top.axvline(0.0, color=PAL["ink"], lw=0.75, linestyle="--", alpha=0.8)
     ax_top.axvspan(-0.24, 0.0, color="#FDECEC", alpha=0.55, zorder=0)
 
     for yi, (lbl, t_vals, d_vals, col) in zip(y_pos, rows):
-        # Target row (+0.15) and Donor row (-0.15)
-        ax_top.barh(yi + 0.16, np.mean(t_vals), height=0.26, color=PAL["target"], alpha=0.25, edgecolor=PAL["target"], lw=0.6)
-        ax_top.barh(yi - 0.16, np.mean(d_vals), height=0.26, color=PAL["donor"], alpha=0.25, edgecolor=PAL["donor"], lw=0.6)
+        # Target row (+0.16) and Donor row (-0.16): stem from 0.0 + split range + markers
+        t_mean = float(np.mean(t_vals))
+        d_mean = float(np.mean(d_vals))
+        ax_top.plot([0.0, t_mean], [yi + 0.16, yi + 0.16], color=PAL["target"], lw=1.15, alpha=0.65, zorder=3)
+        ax_top.plot([0.0, d_mean], [yi - 0.16, yi - 0.16], color=PAL["donor"], lw=1.15, alpha=0.65, zorder=3)
+        if len(t_vals) > 1:
+            ax_top.plot([min(t_vals), max(t_vals)], [yi + 0.16, yi + 0.16], color=PAL["target"], lw=2.3, alpha=0.35, zorder=3)
+            ax_top.plot([min(d_vals), max(d_vals)], [yi - 0.16, yi - 0.16], color=PAL["donor"], lw=2.3, alpha=0.35, zorder=3)
         for k, v in enumerate(t_vals):
-            ax_top.scatter([v], [yi + 0.16], s=18, marker=markers[k], color=PAL["target"], edgecolor=PAL["white"], lw=0.4, zorder=5)
+            ax_top.scatter([v], [yi + 0.16], s=20, marker=markers[k], color=PAL["target"], edgecolor=PAL["white"], lw=0.45, zorder=5)
         for k, v in enumerate(d_vals):
-            ax_top.scatter([v], [yi - 0.16], s=18, marker=markers[k], color=PAL["donor"], edgecolor=PAL["white"], lw=0.4, zorder=5)
+            ax_top.scatter([v], [yi - 0.16], s=20, marker=markers[k], color=PAL["donor"], edgecolor=PAL["white"], lw=0.45, zorder=5)
 
     # Direct annotations
-    ax_top.text(-0.14, 2.25, "Negative on Target\n(−0.11 to −0.15)", fontsize=4.75, fontweight="bold",
-                color=PAL["fail"], ha="center", va="bottom")
+    ax_top.text(-0.025, 2.34, "Negative on Target\n(−0.11 to −0.15)", fontsize=4.45, fontweight="bold",
+                color=PAL["fail"], ha="right", va="bottom")
     ax_top.text(0.20, 1.80, "+0.12 to +0.16\n(Donor)", fontsize=4.8, color=PAL["donor"], ha="left", va="center")
-    ax_top.text(t_hero_rho + 0.02, 0.16, f"{t_hero_rho:.2f}", fontsize=5.2, fontweight="bold", color=PAL["target"], va="center")
-    ax_top.text(d_hero_rho + 0.02, -0.16, f"{d_hero_rho:.2f}", fontsize=5.2, fontweight="bold", color=PAL["donor"], va="center")
+    ax_top.text(t_hero_rho + 0.025, 0.16, f"{t_hero_rho:.2f}", fontsize=5.2, fontweight="bold", color=PAL["target"], va="center")
+    ax_top.text(d_hero_rho + 0.025, -0.16, f"{d_hero_rho:.2f}", fontsize=5.2, fontweight="bold", color=PAL["donor"], va="center")
 
     ax_top.set_yticks(y_pos)
     ax_top.set_yticklabels([r[0] for r in rows], fontsize=5.6)
-    ax_top.set_xlim(-0.24, 0.96)
-    ax_top.set_ylim(-0.48, 2.75)
+    ax_top.set_xlim(-0.26, 0.96)
+    ax_top.set_ylim(-0.48, 2.90)
     ax_top.set_xlabel("Matched-guide rank correlation (Spearman ρ)", fontsize=fs.AXIS_LABEL_FS - 0.2)
 
     # Compact inline legend placed in open middle-right zone (next to CRISPRoff)
@@ -357,7 +361,7 @@ def draw_panel_c_heuristics(ax_top, ax_bot, field_bl, audit2, audit3, cld319) ->
                   bbox_to_anchor=(1.01, 0.56), ncol=2,
                   fontsize=4.9, handletextpad=0.22, columnspacing=0.55, borderaxespad=0.15)
 
-    # Panel c-bottom: Dead-guide failure rate on Target top-1/20 selection + BridgeRNADesigner R^2 note
+    # Panel c-bottom: Random-anchored diverging lollipop plot for dead-guide failure rate (top 1/20)
     fs.clean_ax(ax_bot, grid="x")
     wt_t = field_bl["target_dev"]["wetlab_top_k_mm0_cpm_enrichment"]
     dead_be = wt_t["methods"]["BridgeEvaluator_RNAforester_Sim"]["pool20_pick_top1_dead_frac"] * 100.0
@@ -371,24 +375,41 @@ def draw_panel_c_heuristics(ax_top, ax_bot, field_bl, audit2, audit3, cld319) ->
 
     items_dead = [
         ("BridgeEvaluator", dead_be, PAL["be"]),
-        ("Random guide", dead_rand, PAL["mid_grey"]),
+        ("Random guide", dead_rand, PAL["muted"]),
         ("CRISPRoff ΔG", dead_cr, PAL["crispr"]),
         ("Mononucleotide", dead_m0, PAL["m0"]),
-        ("Biophysical model", dead_hero, PAL["hero"]),
+        ("ThermoSpan", dead_hero, PAL["hero"]),
     ]
-    yb = np.arange(len(items_dead))[::-1]
+    yb = np.arange(len(items_dead))[::-1].astype(float)
+    ax_bot.axvspan(dead_rand, 82.0, color="#FDECEC", alpha=0.45, zorder=0)
+    ax_bot.axvspan(0.0, dead_rand, color="#F0FDF4", alpha=0.35, zorder=0)
+    ax_bot.axvline(dead_rand, color=PAL["muted"], lw=0.85, linestyle="--", zorder=2)
+
     for yi, (lbl, val, col) in zip(yb, items_dead):
-        ax_bot.barh(yi, val, height=0.62, color=col, alpha=0.88, edgecolor=PAL["ink"], linewidth=0.4)
-        ax_bot.text(val + 1.5, yi, f"{val:.1f}%", va="center", ha="left", fontsize=5.3,
-                    fontweight="bold" if lbl in ("BridgeEvaluator", "Biophysical model") else "normal",
-                    color=col if lbl != "Random guide" else PAL["muted"])
-    ax_bot.axvline(dead_rand, color=PAL["muted"], lw=0.7, linestyle=":")
+        if lbl == "Random guide":
+            ax_bot.scatter([val], [yi], s=28, marker="D", color=PAL["white"], edgecolor=PAL["muted"], lw=1.1, zorder=5)
+            ax_bot.text(val + 2.2, yi, f"{val:.1f}% (baseline)", va="center", ha="left", fontsize=5.0,
+                        fontstyle="italic", color=PAL["muted"])
+        else:
+            ax_bot.plot([dead_rand, val], [yi, yi], color=col, lw=1.75, alpha=0.88, zorder=3)
+            ax_bot.scatter([val], [yi], s=32, marker="o", color=col, edgecolor=PAL["white"], lw=0.55, zorder=5)
+            if val > dead_rand:
+                ax_bot.text(val + 2.0, yi, f"{val:.1f}%", va="center", ha="left", fontsize=5.3, fontweight="bold", color=col)
+            else:
+                # Place percentage cleanly to the left or right of dot depending on room
+                if val >= 15.0:
+                    ax_bot.text(val - 2.2, yi, f"{val:.1f}%", va="center", ha="right", fontsize=5.2, color=col)
+                else:
+                    ax_bot.text(val + 1.5, yi + 0.16, f"{val:.1f}%", va="bottom", ha="left", fontsize=5.2,
+                                fontweight="bold" if lbl == "ThermoSpan" else "normal", color=col)
+
     ax_bot.set_yticks(yb)
     ax_bot.set_yticklabels([x[0] for x in items_dead], fontsize=5.5)
     ax_bot.set_xlim(0, 82)
+    ax_bot.set_ylim(-0.45, 4.65)
     ax_bot.set_xlabel("Inactive target guides picked (% in top 1/20)", fontsize=fs.AXIS_LABEL_FS - 0.2)
     ax_bot.text(
-        80.5, 0.05,
+        80.5, 0.15,
         f"BridgeRNADesigner rules:\nR² = {b0_t['r2_mm0']:.2f} (matched)",
         fontsize=4.9, color=PAL["muted"], ha="right", va="bottom",
         bbox=dict(boxstyle="round,pad=0.2", fc="#F8FAFC", ec=PAL["light_grey"], lw=0.45),
@@ -503,7 +524,7 @@ def main() -> None:
     # Panel a: Dual-strand schematic
     ax_a = fig.add_subplot(gs_a[0, 0])
     draw_panel_a_schematic(ax_a)
-    fs.panel_label(ax_a, "a", "Dual-strand IS621 architecture and model structure", x_letter=-0.04, y_letter=1.03, x_sub=0.02, y_sub=1.02)
+    fs.panel_label(ax_a, "a", "Dual-strand IS621 architecture and ThermoSpan structure", x_letter=-0.04, y_letter=1.03, x_sub=0.02, y_sub=1.02)
 
     # Panel b: Split Target & Donor panorama
     ax_b1 = fig.add_subplot(gs_b[0, 0])
@@ -549,11 +570,13 @@ def main() -> None:
         ),
         (
             "c)",
-            "Performance of existing heuristic scorers. Top: matched-guide Spearman rank correlation across development (circles), frozen validation (squares) "
-            "and frozen test (triangles) sets shows BridgeEvaluator native-fold similarity correlates negatively with Target activity (−0.11 to −0.15) "
-            "despite weak positive correlation on Donor (+0.12 to +0.16), whereas unfitted CRISPRoff physical ΔG captures only modest rank signal. "
-            "Bottom: inactive target-guide selection rates when picking the top-ranked guide from pools of 20 matched candidates (BridgeEvaluator picks 64.7% "
-            "dead guides versus 53.5% random and 4.1% for the biophysical model; BridgeRNADesigner binary rules explain negative matched-guide variance, *R*² = −0.23)."
+            "Performance of existing heuristic scorers. Top: Cleveland range-and-dot strip of matched-guide Spearman rank correlation across "
+            "development (circles), frozen validation (squares) and frozen test (triangles) sets shows BridgeEvaluator native-fold similarity "
+            "correlates negatively with Target activity (−0.11 to −0.15) despite weak positive correlation on Donor (+0.12 to +0.16), whereas "
+            "unfitted CRISPRoff physical ΔG captures only modest rank signal relative to ThermoSpan. Bottom: random-anchored diverging lollipop "
+            "plot of inactive target-guide selection rates when picking the top-ranked guide from pools of 20 matched candidates (BridgeEvaluator "
+            "picks 64.7% dead guides versus 53.5% random and 4.1% for ThermoSpan; BridgeRNADesigner binary rules explain negative matched-guide "
+            "variance, *R*² = −0.23)."
         ),
         (
             "d)",

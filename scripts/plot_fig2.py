@@ -81,12 +81,13 @@ def main() -> None:
             if r12_c is not None:
                 ax.plot([xc - 0.36, xc + 0.36], [r12_c, r12_c], color=PAL["muted"], lw=0.7, linestyle=":", zorder=2)
 
-            # Model x-offsets within stratum: M0 (-0.23), GBDT (0.0), Hero (+0.23)
+            # Model x-offsets within stratum: M0 (-0.23), GBDT (0.0), ThermoSpan (+0.23)
             model_specs = [
                 ("m0", -0.23, PAL["m0"], "M0_B54_Base"),
                 ("gbdt", 0.0, PAL["gbdt"], "GBDT_Seq72_Plus_BiophysCtrl"),
                 ("hero", +0.23, PAL["hero"], "Hero_v02"),
             ]
+            test_pts = []
             for mtag, dx, col, jkey in model_specs:
                 vals = {}
                 if mtag == "m0":
@@ -101,29 +102,36 @@ def main() -> None:
                 vals["val"] = None if isinstance(v2, str) else float(v2)
                 vals["test"] = None if isinstance(v3, str) else float(v3)
 
-                # Draw subtle bar up to mean of held-out (or test if val is N/A) for visual grounding
-                ho_vals = [v for k, v in vals.items() if k in ("val", "test") and v is not None]
-                if ho_vals:
-                    mean_ho = float(np.mean(ho_vals))
-                    clipped_h = max(-0.24, mean_ho)
-                    ax.bar(xc + dx, clipped_h, width=0.19, color=col, alpha=0.22, edgecolor=col, lw=0.55, zorder=2)
+                # Vertical range stem across Dev/Val/Test (zero bar charts)
+                all_v = [v for v in vals.values() if v is not None]
+                clipped_v = [max(-0.23, v) for v in all_v]
+                if len(clipped_v) >= 2:
+                    ax.plot([xc + dx, xc + dx], [min(clipped_v), max(clipped_v)],
+                            color=col, lw=1.25, alpha=0.55, zorder=3)
+                if vals["test"] is not None:
+                    test_pts.append((xc + dx + split_offsets["test"] * 0.45, max(-0.23, vals["test"])))
 
                 for sp_key in ("dev", "val", "test"):
                     v = vals[sp_key]
                     if v is None:
                         continue
-                    xpt = xc + dx + split_offsets[sp_key] * 0.55
+                    xpt = xc + dx + split_offsets[sp_key] * 0.45
                     if v < -0.24:
-                        # Plot downward off-scale arrow marker at floor -0.235
-                        ax.scatter([xpt], [-0.225], s=18, marker="v", color=col, edgecolor=PAL["white"], lw=0.35, zorder=6)
+                        # Plot downward off-scale arrow marker at floor -0.225
+                        ax.scatter([xpt], [-0.225], s=19, marker="v", color=col, edgecolor=PAL["white"], lw=0.4, zorder=6)
                     else:
                         ax.scatter(
-                            [xpt], [v], s=19 if sp_key == "test" else 15,
+                            [xpt], [v], s=21 if sp_key == "test" else 16,
                             marker=split_markers[sp_key],
                             color=col if sp_key != "dev" else PAL["white"],
-                            edgecolor=col, lw=0.85 if sp_key == "dev" else 0.45,
+                            edgecolor=col, lw=0.9 if sp_key == "dev" else 0.45,
                             zorder=5 if sp_key == "test" else 4,
                         )
+
+            # Connect Test (▲) points across M0 -> Trees -> ThermoSpan on Matched & Single mismatch
+            if sk in ("mm0", "mm1") and len(test_pts) == 3:
+                ax.plot([p[0] for p in test_pts], [p[1] for p in test_pts],
+                        color=PAL["muted"], lw=0.9, linestyle="-", alpha=0.75, zorder=3)
 
             # On matched guides, also plot field baselines (BridgeEvaluator & CRISPRoff 3-term) as hollow diamonds on left edge
             if sk == "mm0":
@@ -145,7 +153,7 @@ def main() -> None:
             ax.text(0.0, 0.785, "r²₁₂", fontsize=4.65, color=PAL["muted"], ha="center", va="bottom")
             # Annotate GBDT off-scale collapse and Target mm=2 honest boundary
             ax.annotate(
-                f"Trees: {s2['GBDT_Seq72_Plus_BiophysCtrl']['r2_mm2']:.2f} / {s3['GBDT_Seq72_Plus_BiophysCtrl']['r2_mm2']:.2f}\nBiophys.: {s3['Hero_v02']['r2_mm2']:.2f} test",
+                f"Trees: {s2['GBDT_Seq72_Plus_BiophysCtrl']['r2_mm2']:.2f} / {s3['GBDT_Seq72_Plus_BiophysCtrl']['r2_mm2']:.2f}\nThermoSpan: {s3['Hero_v02']['r2_mm2']:.2f} test",
                 xy=(2.30, -0.22), xytext=(1.55, -0.17),
                 fontsize=4.65, color=PAL["gbdt"], ha="center", va="center",
                 bbox=dict(boxstyle="round,pad=0.14", fc="#FFF7ED", ec=PAL["gbdt"], lw=0.45),
@@ -167,7 +175,7 @@ def main() -> None:
 
     # Compact legend strip above Panel a
     h_a = [
-        ax_at.scatter([], [], s=18, marker="s", color=PAL["hero"], label="Biophysical"),
+        ax_at.scatter([], [], s=18, marker="s", color=PAL["hero"], label="ThermoSpan"),
         ax_at.scatter([], [], s=18, marker="s", color=PAL["gbdt"], label="Trees (455)"),
         ax_at.scatter([], [], s=18, marker="s", color=PAL["m0"], label="Mononuc."),
         ax_at.scatter([], [], s=15, marker="D", color=PAL["crispr"], label="CRISPRoff"),
@@ -243,46 +251,67 @@ def main() -> None:
     ax_c2 = fig.add_subplot(gs_c[0, 1])
 
     fs.clean_ax(ax_c1, grid="x")
-    # Horizontal dumbbell/bar comparing Target & Donor development CV R^2 across modular additions
+    # Paired matched-vs-single-mismatch Cleveland dumbbell & trajectory chart
     abl_rows = [
         ("Mononuc. (54)", "M0_B54_Base", None),
         ("+ BridgeEval.*", None, "WithinMM0_M0_Plus_BridgeEvaluator"),
         ("+ 16-state mm.", "M5_B54_MM16", None),
         ("+ 177-nt fold", "M2_B54_Fold", None),
         ("+ Dual-strand", "M3_B54_Rloop", None),
-        ("Biophysical\n(299 feat.)", "M6_HierBlockL2_v02", None),
+        ("ThermoSpan\n(299 feat.)", "M6_HierBlockL2_v02", None),
     ]
     yc = np.arange(len(abl_rows)).astype(float)
+    t_traj_x, t_traj_y = [], []
+    d_traj_x, d_traj_y = [], []
+
     for yi, (lbl, mkey, fbkey) in zip(yc, abl_rows):
         if mkey is not None:
             t_mm0 = v02_map[("target", mkey)]["r2_mm0"]
             d_mm0 = v02_map[("donor", mkey)]["r2_mm0"]
             t_mm1 = v02_map[("target", mkey)]["r2_mm1"]
             d_mm1 = v02_map[("donor", mkey)]["r2_mm1"]
+            t_traj_x.append(t_mm0)
+            t_traj_y.append(yi + 0.14)
+            d_traj_x.append(d_mm0)
+            d_traj_y.append(yi - 0.14)
         else:
             t_mm0 = field_bl["target_dev"]["cv_10fold"][fbkey]["r2_mm0"]
             d_mm0 = field_bl["donor_dev"]["cv_10fold"][fbkey]["r2_mm0"]
             t_mm1 = d_mm1 = None
 
-        # Matched bars (filled) + Single-mismatch dots (outlined/solid)
-        ax_c1.barh(yi + 0.16, t_mm0, height=0.28, color=PAL["target"], alpha=0.82 if mkey == "M6_HierBlockL2_v02" else 0.55,
-                   edgecolor=PAL["ink"], lw=0.35)
-        ax_c1.barh(yi - 0.16, d_mm0, height=0.28, color=PAL["donor"], alpha=0.82 if mkey == "M6_HierBlockL2_v02" else 0.55,
-                   edgecolor=PAL["ink"], lw=0.35)
         if t_mm1 is not None:
-            ax_c1.scatter([t_mm1], [yi + 0.16], s=17, marker="o", color=PAL["white"], edgecolor=PAL["target"], lw=1.0, zorder=5)
-            ax_c1.scatter([d_mm1], [yi - 0.16], s=17, marker="o", color=PAL["white"], edgecolor=PAL["donor"], lw=1.0, zorder=5)
+            ax_c1.plot([t_mm1, t_mm0], [yi + 0.14, yi + 0.14], color=PAL["target"], lw=1.6, alpha=0.85, zorder=3)
+            ax_c1.plot([d_mm1, d_mm0], [yi - 0.14, yi - 0.14], color=PAL["donor"], lw=1.6, alpha=0.85, zorder=3)
+            ax_c1.scatter([t_mm1], [yi + 0.14], s=18, marker="o", color=PAL["white"], edgecolor=PAL["target"], lw=1.0, zorder=5)
+            ax_c1.scatter([d_mm1], [yi - 0.14], s=18, marker="o", color=PAL["white"], edgecolor=PAL["donor"], lw=1.0, zorder=5)
+
+        ax_c1.scatter([t_mm0], [yi + 0.14], s=24 if mkey == "M6_HierBlockL2_v02" else 19, marker="o",
+                      color=PAL["target"], edgecolor=PAL["white"], lw=0.45, zorder=6)
+        ax_c1.scatter([d_mm0], [yi - 0.14], s=24 if mkey == "M6_HierBlockL2_v02" else 19, marker="o",
+                      color=PAL["donor"], edgecolor=PAL["white"], lw=0.45, zorder=6)
 
         if mkey == "M6_HierBlockL2_v02":
-            ax_c1.text(t_mm0 + 0.015, yi + 0.16, f"{t_mm0:.2f}", fontsize=4.8, fontweight="bold", color=PAL["target"], va="center")
-            ax_c1.text(d_mm0 + 0.015, yi - 0.16, f"{d_mm0:.2f}", fontsize=4.8, fontweight="bold", color=PAL["donor"], va="center")
+            ax_c1.text(t_mm0 + 0.02, yi + 0.14, f"{t_mm0:.2f}", fontsize=4.8, fontweight="bold", color=PAL["target"], va="center")
+            ax_c1.text(d_mm0 + 0.02, yi - 0.14, f"{d_mm0:.2f}", fontsize=4.8, fontweight="bold", color=PAL["donor"], va="center")
+            ax_c1.text(t_mm1 - 0.02, yi + 0.14, f"{t_mm1:.2f}", fontsize=4.5, color=PAL["target"], va="center", ha="right")
+            ax_c1.text(d_mm1 - 0.02, yi - 0.14, f"{d_mm1:.2f}", fontsize=4.5, color=PAL["donor"], va="center", ha="right")
+
+    # Faint progression curve connecting matched guides across additive biophysical blocks
+    ax_c1.plot(t_traj_x, t_traj_y, color=PAL["target"], lw=0.75, linestyle=":", alpha=0.55, zorder=2)
+    ax_c1.plot(d_traj_x, d_traj_y, color=PAL["donor"], lw=0.75, linestyle=":", alpha=0.55, zorder=2)
 
     ax_c1.set_yticks(yc)
     ax_c1.set_yticklabels([r[0] for r in abl_rows], fontsize=5.2)
-    ax_c1.set_xlim(0.0, 0.82)
-    ax_c1.set_ylim(-0.55, len(abl_rows) - 0.38)
-    ax_c1.set_xlabel("Dev. CV R² (bars: matched; ○: single mm.)", fontsize=fs.AXIS_LABEL_FS - 0.45)
-    ax_c1.text(0.80, -0.25, "*matched-only CV", fontsize=4.45, fontstyle="italic", color=PAL["muted"], ha="right", va="bottom")
+    ax_c1.set_xlim(0.12, 0.80)
+    ax_c1.set_ylim(-0.55, len(abl_rows) - 0.35)
+    ax_c1.set_xticks([0.2, 0.4, 0.6, 0.8])
+    ax_c1.set_xlabel("Dev. CV R² (○: single mm. — ●: matched)", fontsize=fs.AXIS_LABEL_FS - 0.45)
+    ax_c1.text(0.79, -0.46, "*matched-only CV", fontsize=4.45, fontstyle="italic", color=PAL["muted"], ha="right", va="bottom")
+    h_c1 = [
+        ax_c1.scatter([], [], s=16, color=PAL["target"], label="Target"),
+        ax_c1.scatter([], [], s=16, color=PAL["donor"], label="Donor"),
+    ]
+    ax_c1.legend(handles=h_c1, loc="lower right", bbox_to_anchor=(1.0, 0.14), fontsize=4.75, handletextpad=0.2, borderaxespad=0.1)
 
     # Right sub-panel of c: Exact nonlinear competition LOBO gain
     fs.clean_ax(ax_c2, grid="x")
@@ -308,105 +337,146 @@ def main() -> None:
     ax_c2.set_xticks([0.0, 0.02, 0.04])
     ax_c2.set_xlabel("Nonlinear block ΔR²", fontsize=fs.AXIS_LABEL_FS - 0.2)
     ax_c2.set_title("Leave-one-block-out", fontsize=5.7, fontstyle="italic", color=PAL["muted"], pad=2.5, loc="left")
-    fs.panel_label(ax_c1, "c", "Modular biophysical ablations and nonlinear competition", x_letter=-0.50, y_letter=1.10, x_sub=-0.32, y_sub=1.09)
+    fs.panel_label(ax_c1, "c", "Modular ThermoSpan ablations and nonlinear competition", x_letter=-0.50, y_letter=1.10, x_sub=-0.32, y_sub=1.09)
 
     # =========================================================================
-    # PANEL D: Retrospective wet-lab top-1/20 & top-3/20 linear-CPM yield
+    # PANEL D: Retrospective wet-lab 2D Pareto yield-vs-dead-rate trade-off
     # =========================================================================
     ax_dt = fig.add_subplot(gs_d[0, 0])
     ax_dd = fig.add_subplot(gs_d[0, 1])
 
     method_order = [
-        ("Biophysical", "BiophysSIM_Hero_v02", PAL["hero"]),
+        ("ThermoSpan", "BiophysSIM_Hero_v02", PAL["hero"]),
         ("Mono. + BE", "M0_Plus_BridgeEvaluator", PAL["be"]),
         ("Mononuc.", "M0_B54_Base", PAL["m0"]),
         ("CRISPRoff 3t", "CRISPRoff_3Term_Spline", PAL["crispr"]),
         ("BridgeEval.", "BridgeEvaluator_RNAforester_Sim", PAL["full14"]),
     ]
 
+    # Careful non-overlapping 2-line label positions kept clear of the Random vertical line
+    label_pos = {
+        "target": {
+            "BiophysSIM_Hero_v02": ((9.5, 5.75), "left", "center", False),
+            "M0_Plus_BridgeEvaluator": ((25.0, 4.95), "left", "center", True),
+            "M0_B54_Base": ((24.0, 3.80), "left", "center", True),
+            "CRISPRoff_3Term_Spline": ((24.0, 2.70), "left", "center", True),
+            "BridgeEvaluator_RNAforester_Sim": ((70.5, 1.42), "right", "bottom", True),
+        },
+        "donor": {
+            "BiophysSIM_Hero_v02": ((7.0, 5.45), "left", "center", False),
+            "M0_Plus_BridgeEvaluator": ((20.5, 4.70), "left", "center", True),
+            "M0_B54_Base": ((22.5, 3.60), "left", "center", True),
+            "CRISPRoff_3Term_Spline": ((28.0, 1.95), "center", "bottom", True),
+            "BridgeEvaluator_RNAforester_Sim": ((25.0, 2.75), "center", "bottom", True),
+        },
+    }
+
     for ax, scr, title, accent in [
         (ax_dt, "target", "Target yield", PAL["target"]),
         (ax_dd, "donor", "Donor yield", PAL["donor"]),
     ]:
-        fs.clean_ax(ax, grid="x")
+        fs.clean_ax(ax, grid="both")
         ax.set_title(title, fontsize=6.3, fontweight="bold", color=accent, pad=3.0, loc="left")
         wl = field_bl[f"{scr}_dev"]["wetlab_top_k_mm0_cpm_enrichment"]
         rand_dead = wl["baseline_dead_guide_frac"] * 100.0
-        yd = np.arange(len(method_order))[::-1].astype(float)
 
-        ax.axvline(1.0, color=PAL["muted"], lw=0.75, linestyle=":")
+        # Quadrant tints: favorable upper-left (better than random on both axes) & worse-than-random lower-right
+        ax.axvspan(-4.0, rand_dead, ymin=1.0 / 6.6, ymax=1.0, color="#F0FDF4", alpha=0.45, zorder=0)
+        ax.axvspan(rand_dead, 74.0, ymin=0.0, ymax=1.0 / 6.6, color="#FDECEC", alpha=0.50, zorder=0)
+        ax.axhline(1.0, color=PAL["muted"], lw=0.75, linestyle=":", zorder=1)
+        ax.axvline(rand_dead, color=PAL["muted"], lw=0.75, linestyle=":", zorder=1)
+        ax.scatter([rand_dead], [1.0], s=22, marker="X", color=PAL["muted"], edgecolor=PAL["white"], lw=0.4, zorder=4)
+        ax.text(rand_dead - 1.5, 0.42, f"Random\n({rand_dead:.1f}%)", fontsize=4.25, fontstyle="italic",
+                color=PAL["muted"], ha="right", va="bottom")
 
-        for yi, (lbl, mkey, col) in zip(yd, method_order):
+        for lbl, mkey, col in method_order:
             m = wl["methods"][mkey]
             f1 = m["pool20_pick_top1_fold_vs_random"]
             f3 = m["pool20_pick_top3_fold_vs_random"]
             d1 = m["pool20_pick_top1_dead_frac"] * 100.0
+            d3 = m["pool20_pick_top3_dead_frac"] * 100.0
 
-            ax.barh(yi + 0.16, f1, height=0.29, color=col, alpha=0.90, edgecolor=PAL["ink"], lw=0.38, label="Top 1/20" if yi == 4 else None)
-            ax.barh(yi - 0.16, f3, height=0.29, color=col, alpha=0.38, edgecolor=col, lw=0.55, label="Top 3/20" if yi == 4 else None)
-            ax.text(f1 + 0.13, yi + 0.16, f"{f1:.2f}× ({d1:.1f}%)", fontsize=4.65,
-                    fontweight="bold" if mkey == "BiophysSIM_Hero_v02" else "normal",
-                    color=col if mkey == "BiophysSIM_Hero_v02" else PAL["ink"], va="center")
+            # Trajectory arrow Top 3/20 -> Top 1/20
+            ax.annotate(
+                "", xy=(d1, f1), xytext=(d3, f3),
+                arrowprops=dict(arrowstyle="-|>,head_width=0.13,head_length=0.22", color=col, lw=1.0, alpha=0.85),
+                zorder=3,
+            )
+            ax.scatter([d3], [f3], s=19, marker="o", color=PAL["white"], edgecolor=col, lw=0.95, zorder=4)
+            ax.scatter([d1], [f1], s=36 if mkey == "BiophysSIM_Hero_v02" else 28, marker="o",
+                       color=col, edgecolor=PAL["white"], lw=0.55, zorder=5)
 
-        ax.set_yticks(yd)
+            xy_txt, ha, va, use_arr = label_pos[scr][mkey]
+            txt = f"{lbl}\n{f1:.2f}× ({d1:.1f}%)"
+            ax.annotate(
+                txt, xy=(d1, f1), xytext=xy_txt,
+                fontsize=4.35 if mkey != "BiophysSIM_Hero_v02" else 4.7,
+                fontweight="bold" if mkey == "BiophysSIM_Hero_v02" else "normal",
+                color=col if mkey in ("BiophysSIM_Hero_v02", "BridgeEvaluator_RNAforester_Sim") else PAL["ink"],
+                ha=ha, va=va,
+                bbox=dict(boxstyle="square,pad=0.04", fc=PAL["white"], ec="none", alpha=0.72) if mkey != "BiophysSIM_Hero_v02" else None,
+                arrowprops=dict(arrowstyle="-", color=col, lw=0.55, alpha=0.65) if use_arr else None,
+                zorder=6,
+            )
+
+        ax.set_xlim(-4.0, 72.0)
+        ax.set_ylim(0.0, 6.6)
+        ax.set_xticks([0, 20, 40, 60])
+        ax.set_yticks([0, 1, 2, 3, 4, 5, 6])
         if scr == "target":
-            ax.set_yticklabels([x[0] for x in method_order], fontsize=5.25)
+            ax.set_ylabel("Fold enrichment (linear CPM)", fontsize=fs.AXIS_LABEL_FS - 0.35)
         else:
             ax.set_yticklabels([])
-        ax.set_xlim(0.0, 10.4)
-        ax.set_ylim(-0.55, 4.6)
-        ax.set_xticks([0, 2, 4, 6])
-        ax.text(10.1, -0.35, f"Random: 1.0×\n({rand_dead:.1f}% dead)", fontsize=4.45,
-                color=PAL["muted"], ha="right", va="bottom",
-                bbox=dict(boxstyle="round,pad=0.14", fc="#F8FAFC", ec=PAL["light_grey"], lw=0.4))
-        if scr == "donor":
             h_d = [
-                ax.barh([], [], color=PAL["hero"], alpha=0.90, edgecolor=PAL["ink"], lw=0.35, label="Top 1/20"),
-                ax.barh([], [], color=PAL["hero"], alpha=0.38, edgecolor=PAL["hero"], lw=0.55, label="Top 3/20"),
+                ax.scatter([], [], s=18, marker="o", color=PAL["white"], edgecolor=PAL["ink"], lw=0.9, label="Top 3/20"),
+                ax.scatter([], [], s=24, marker="o", color=PAL["ink"], edgecolor=PAL["white"], lw=0.5, label="Top 1/20"),
             ]
-            ax.legend(handles=h_d, loc="lower right", bbox_to_anchor=(1.0, 0.22), fontsize=4.8, handlelength=1.1, borderaxespad=0.15)
+            ax.legend(handles=h_d, loc="upper right", fontsize=4.65, handletextpad=0.2, borderaxespad=0.15)
 
-    fig.text(0.812, 0.018, "Fold enrichment over random (linear CPM; dead %)",
+    fig.text(0.812, 0.018, "Inactive guides picked (% in pools of 20)",
              fontsize=fs.AXIS_LABEL_FS - 0.3, color=PAL["ink"], ha="center", va="bottom")
     fs.panel_label(ax_dt, "d", "Retrospective wet-lab guide selection yield", x_letter=-0.46, y_letter=1.10, x_sub=-0.12, y_sub=1.09)
 
     # Canonical §6.4 baked-in legend
-    title = "Fig. 2 | Held-out predictive performance, modular biophysical ablations and retrospective guide-selection yield."
+    title = "Fig. 2 | Held-out predictive performance, modular ThermoSpan ablations and retrospective guide-selection yield."
     overview = (
         "Replicated across two independent frozen held-out partitions (8,307 validation and 10,411 test oligos), the interpretable "
-        "biophysical single-index model exceeds sequence-only, structural and unfitted physical baselines on matched guides and decisively "
+        "ThermoSpan single-index model exceeds sequence-only, structural and unfitted physical baselines on matched guides and decisively "
         "outperforms 455-feature gradient-boosted trees on single mismatches across both screens."
     )
     panels = [
         (
             "a)",
             "Explained variance (*R*²) across matched guides, single mismatches and double mismatches on development cross-validation (open circles), "
-            "frozen validation (squares) and frozen test (triangles) sets for Target (left) and Donor (right). Horizontal dashed lines denote two-replicate "
-            "Spearman–Brown reliability ceilings; dotted lines mark single-replicate pairwise noise floors (*r*²₁₂). Diamonds at the left edge of matched guides "
-            "show within-stratum BridgeEvaluator structure-only (plum) and three-term CRISPRoff spline (rose) baselines. Honest scope boundaries are retained: "
-            "trees maintain a consistent edge exclusively on matched donor guides (test *R*² = 0.768 versus 0.734), Target double mismatches degrade out of "
-            "distribution (biophysical test *R*² = −0.071 versus +0.043 mononucleotide and −0.448 trees; downward arrows denote off-scale tree collapse), "
+            "frozen validation (squares) and frozen test (triangles) sets for Target (left) and Donor (right), with vertical split ranges and grey "
+            "lines linking frozen test points across models. Horizontal dashed lines denote two-replicate Spearman–Brown reliability ceilings; dotted "
+            "lines mark single-replicate pairwise noise floors (*r*²₁₂). Diamonds at the left edge of matched guides show within-stratum BridgeEvaluator "
+            "structure-only (plum) and three-term CRISPRoff spline (rose) baselines. Honest scope boundaries are retained: trees maintain a consistent "
+            "edge exclusively on matched donor guides (test *R*² = 0.768 versus 0.734), Target double mismatches degrade out of distribution "
+            "(ThermoSpan test *R*² = −0.071 versus +0.043 mononucleotide and −0.448 trees; downward arrows denote off-scale tree collapse), "
             "and Donor validation structurally contains zero double-mismatch clusters."
         ),
         (
             "b)",
             "Held-out Δ*R*² margins with 95% family-clustered bootstrap confidence intervals (1,000 resamples) on frozen validation (open squares) and "
-            "frozen test (filled triangles) sets. On single mismatches, the biophysical model outperforms gradient-boosted trees by +0.086 (validation) and "
+            "frozen test (filled triangles) sets. On single mismatches, ThermoSpan outperforms gradient-boosted trees by +0.086 (validation) and "
             "+0.103 (test) on Target, and by +0.105 (validation, 21 independent families; 95% CI −0.039 to +0.240) and +0.114 (test, 27 families; "
             "95% CI +0.039 to +0.160) on Donor."
         ),
         (
             "c)",
-            "Left: development cross-validation *R*² progression adding 16-state mismatch chemistry, 177-nt loop unfolding and dual-strand heteroduplex "
-            "stacking to the link-matched 54-feature mononucleotide baseline (filled bars, matched guides; open circles, single mismatches; asterisk marks "
-            "within-matched-guide mononucleotide plus BridgeEvaluator cross-validation). Right: exact leave-one-block-out Δ*R*² (95% family bootstrap CI) "
-            "for the five nonlinear unfolding–hybridisation competition terms."
+            "Left: paired matched-versus-single-mismatch Cleveland dumbbell progression across development cross-validation *R*², adding 16-state "
+            "mismatch chemistry, 177-nt loop unfolding and dual-strand heteroduplex stacking to the link-matched 54-feature mononucleotide baseline "
+            "(open circles, single mismatches; filled circles, matched guides; asterisk marks within-matched-guide mononucleotide plus BridgeEvaluator "
+            "cross-validation). Right: exact leave-one-block-out Δ*R*² (95% family bootstrap CI) for the five nonlinear unfolding–hybridisation "
+            "competition terms."
         ),
         (
             "d)",
-            "Retrospective wet-lab guide selection from random pools of 20 matched development candidates showing linear-CPM fold enrichment over random choice "
-            "(dark bars, top 1 of 20; light bars, top 3 of 20) with inactive dead-guide rates in brackets. Selecting the top biophysical candidate enriches "
-            "abundance 5.85-fold on Target and 5.30-fold on Donor while reducing dead guides from 53.5%–54.2% to 4.1% and 1.1%, respectively."
+            "Retrospective wet-lab guide selection from random pools of 20 matched development candidates plotted as a two-dimensional Pareto trade-off "
+            "between inactive dead-guide rate (horizontal) and linear-CPM fold enrichment over random choice (vertical; dotted lines mark random choice, "
+            "53.5%–54.2% dead at 1.0×). Arrows trace each scorer from top 3 of 20 (open circles) to top 1 of 20 (filled circles); selecting the top "
+            "ThermoSpan candidate enriches abundance 5.85-fold on Target and 5.30-fold on Donor while cutting dead guides to 4.1% and 1.1%, respectively."
         ),
     ]
 

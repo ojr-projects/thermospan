@@ -60,7 +60,7 @@ PAL = {
     "white": "#FFFFFF",
 
     # Hero & model colours (Okabe-Ito / Tol CVD-safe)
-    "hero": "#0072B2",        # Deep royal blue: Biophysical model (11-bp)
+    "hero": "#0072B2",        # Deep royal blue: ThermoSpan (11-bp)
     "hero_light": "#56B4E9",  # Sky blue tint
     "hero_ext14": "#009E73",  # Emerald teal: Opt-in 14-bp biophysical extension
     "hero_tscale": "#117733", # Forest green: 14-bp target-slope scaling
@@ -203,7 +203,7 @@ def panel_label(
 
 
 def eval_spline(eta: np.ndarray | float, knots: list[float], g_raw: list[float]) -> np.ndarray:
-    """Evaluate the frozen cubic spline link identically to bridgebiophys.scorer._eval_spline."""
+    """Evaluate the frozen cubic spline link identically to thermospan.scorer._eval_spline."""
     arr = np.atleast_1d(np.asarray(eta, dtype=np.float64))
     m = 4 + len(knots)
     lo, hi = knots[0] - 0.15, knots[-1] + 0.15

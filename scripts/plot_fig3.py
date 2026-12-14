@@ -235,13 +235,16 @@ def main() -> None:
                   color=PAL["muted"], ha="center", va="center")
     ax_b_mid.legend(loc="lower left", fontsize=4.7, ncol=2, handletextpad=0.22, columnspacing=0.6, borderaxespad=0.1)
 
-    # Bottom: Positional local unpairedness weight (fold_punp_pos_weight)
+    # Bottom: Positional local unpairedness weight (diverging stems + dots, zero bar charts)
     fs.clean_ax(ax_b_bot, grid="y")
     t_punp = np.array([r["fold_punp_pos_weight"] for r in t_pos])
     d_punp = np.array([r["fold_punp_pos_weight"] for r in d_pos])
     ax_b_bot.axhline(0.0, color=PAL["ink"], lw=0.65, linestyle="--", zorder=2)
-    ax_b_bot.bar(p_coords - 0.17, t_punp, width=0.32, color=PAL["target"], alpha=0.85, edgecolor=PAL["ink"], lw=0.3, zorder=3)
-    ax_b_bot.bar(p_coords + 0.17, d_punp, width=0.32, color=PAL["donor"], alpha=0.85, edgecolor=PAL["ink"], lw=0.3, zorder=3)
+    for px, tv, dv in zip(p_coords, t_punp, d_punp):
+        ax_b_bot.plot([px - 0.17, px - 0.17], [0.0, tv], color=PAL["target"], lw=1.45, alpha=0.85, zorder=3)
+        ax_b_bot.plot([px + 0.17, px + 0.17], [0.0, dv], color=PAL["donor"], lw=1.45, alpha=0.85, zorder=3)
+    ax_b_bot.scatter(p_coords - 0.17, t_punp, s=15, color=PAL["target"], edgecolor=PAL["white"], lw=0.35, zorder=5)
+    ax_b_bot.scatter(p_coords + 0.17, d_punp, s=15, marker="s", color=PAL["donor"], edgecolor=PAL["white"], lw=0.35, zorder=5)
     ax_b_bot.annotate("Sign flip\nat bulge", xy=(11.17, 0.022), xytext=(13.05, 0.014),
                       fontsize=4.4, fontweight="bold", color=PAL["donor"], ha="center", va="center",
                       arrowprops=dict(arrowstyle="->", color=PAL["donor"], lw=0.6))
@@ -318,80 +321,98 @@ def main() -> None:
     fs.panel_label(ax_c, "c", "Nonlinear unfolding optimum and high-occlusion cliff", x_letter=-0.16, y_letter=1.08, x_sub=0.0, y_sub=1.07)
 
     # =========================================================================
-    # PANEL D: Asymmetric cis cross-loop sequestration + Guo post-Csy4 split
+    # PANEL D: Asymmetric cis cross-loop sequestration + Guo post-Csy4 split (slopegraphs)
     # =========================================================================
     ax_d1 = fig.add_subplot(gs_d[0, 0])
     ax_d2 = fig.add_subplot(gs_d[0, 1])
 
-    # d1: Isolated domain vs full-length 177-nt cis penalty (TBL vs DBL)
+    # d1: Paired slopegraph from Isolated domain (x=0) -> Full 177-nt (x=1)
     fs.clean_ax(ax_d1, grid="y")
     cis_t = mech["target_anatomy"]["cis_cross_loop_sequestration"]
     cis_d = mech["donor_anatomy"]["cis_cross_loop_sequestration"]
 
-    x_cis = np.array([0.0, 1.0])
-    pen_vals = [cis_t["mean_cis_cross_loop_penalty_kcal"], cis_d["mean_cis_cross_loop_penalty_kcal"]]
-    gt1_vals = [cis_t["frac_with_gt_1kcal_cis_penalty"] * 100.0, cis_d["frac_with_gt_1kcal_cis_penalty"] * 100.0]
-    r_vals = [cis_t["corr_iso_vs_177"], cis_d["corr_iso_vs_177"]]
+    t_iso, t_177 = cis_t["mean_dg_open_isolated"], cis_t["mean_dg_open_177nt"]
+    d_iso, d_177 = cis_d["mean_dg_open_isolated"], cis_d["mean_dg_open_177nt"]
 
-    bars_c = ax_d1.bar(x_cis, pen_vals, width=0.52, color=[PAL["target"], PAL["donor"]], alpha=0.85, edgecolor=PAL["ink"], lw=0.45)
-    ax_d1.text(0.0, pen_vals[0] + 0.012,
-               f"+0.00004\n0.0% > 1 kcal\nr = 0.9999999",
-               ha="center", va="bottom", fontsize=4.6, color=PAL["target"], fontweight="bold")
-    ax_d1.text(1.0, pen_vals[1] + 0.012,
-               f"+{pen_vals[1]:.3f}\n{gt1_vals[1]:.1f}% > 1 kcal\nr = {r_vals[1]:.3f}",
-               ha="center", va="bottom", fontsize=4.6, color=PAL["donor"], fontweight="bold")
-    ax_d1.set_xticks(x_cis)
-    ax_d1.set_xticklabels(["Target loop\n(nt 34–98)", "Donor loop\n(nt 109–177)"], fontsize=5.3)
-    ax_d1.set_xlim(-0.52, 1.52)
-    ax_d1.set_ylim(0.0, 0.34)
-    ax_d1.set_ylabel("Mean cis penalty (kcal/mol)", fontsize=fs.AXIS_LABEL_FS - 0.1)
+    ax_d1.plot([0.0, 1.0], [t_iso, t_177], "-o", color=PAL["target"], lw=1.8, ms=5.0,
+               markeredgecolor=PAL["white"], markeredgewidth=0.55, zorder=4)
+    ax_d1.plot([0.0, 1.0], [d_iso, d_177], "-s", color=PAL["donor"], lw=1.8, ms=4.8,
+               markeredgecolor=PAL["white"], markeredgewidth=0.55, zorder=5)
+
+    ax_d1.text(0.50, t_iso - 0.045,
+               f"Target loop (nt 34–98)\n+0.00004 kcal/mol\n0.0% > 1 kcal  •  r = 0.9999999",
+               ha="center", va="top", fontsize=4.35, color=PAL["target"], fontweight="bold")
+    ax_d1.text(0.50, d_177 + 0.042,
+               f"Donor loop (nt 109–177)\n+{cis_d['mean_cis_cross_loop_penalty_kcal']:.3f} kcal/mol\n"
+               f"{cis_d['frac_with_gt_1kcal_cis_penalty']*100:.1f}% > 1 kcal  •  r = {cis_d['corr_iso_vs_177']:.3f}",
+               ha="center", va="bottom", fontsize=4.35, color=PAL["donor"], fontweight="bold")
+
+    ax_d1.set_xticks([0.0, 1.0])
+    ax_d1.set_xticklabels(["Isolated\ndomain", "Full\n177-nt"], fontsize=5.3)
+    ax_d1.set_xlim(-0.28, 1.28)
+    ax_d1.set_ylim(5.22, 6.24)
+    ax_d1.set_yticks([5.3, 5.5, 5.7, 5.9, 6.1])
+    ax_d1.set_ylabel("Mean unfolding cost ΔG (kcal/mol)", fontsize=fs.AXIS_LABEL_FS - 0.15)
     ax_d1.set_title("177-nt vs isolated domain", fontsize=5.8, fontstyle="italic", color=PAL["ink"], pad=3.0, loc="left")
-    ax_d1.text(0.03, 0.94, "Bare RNA folding\n(pre-RNP loading)", transform=ax_d1.transAxes,
-               fontsize=4.45, fontstyle="italic", color=PAL["muted"], ha="left", va="top")
+    ax_d1.text(0.03, 0.96, "Bare RNA folding\n(pre-RNP loading)", transform=ax_d1.transAxes,
+               fontsize=4.35, fontstyle="italic", color=PAL["muted"], ha="left", va="top")
 
-    # d2: Guo et al. (2026) post-Csy4 split domain folding (280-nt -> 111 + 169 nt) + Delete-2bp boost
+    # d2: Guo et al. (2026) post-Csy4 split domain folding (paired cleavage trajectory)
     fs.clean_ax(ax_d2, grid="y")
     moesm6 = mech["guo2026_post_csy4_split_check"]["moesm6_folding_comparison"]
     moesm11 = mech["guo2026_post_csy4_split_check"]["moesm11_fig1i_stem_trim"]
     del2_fc = [r["mean_fold_change"] for r in moesm11 if r["variant"] == "Delete-2bp"][0]
 
-    # Group MFE magnitudes: 177-nt bRNA/ebRNA, 280-nt intact precursor, post-Csy4 111-nt left, post-Csy4 169-nt right
     mfe_177 = [r["mfe"] for r in moesm6 if r["len"] == 177]
-    mfe_280 = [r["mfe"] for r in moesm6 if r["len"] == 280]
-    mfe_111 = [r["post_csy4_left_mfe"] for r in moesm6 if "post_csy4_left_mfe" in r]
-    mfe_169 = [r["post_csy4_right_mfe"] for r in moesm6 if "post_csy4_right_mfe" in r]
+    mfe_280_rows = [r for r in moesm6 if r["len"] == 280]
+    mfe_280 = [r["mfe"] for r in mfe_280_rows]
+    mfe_111 = [r["post_csy4_left_mfe"] for r in mfe_280_rows]
+    mfe_169 = [r["post_csy4_right_mfe"] for r in mfe_280_rows]
 
     cats = ["177-nt\ncore", "280-nt\npre-split", "111-nt\nTBL", "169-nt\nDBL"]
-    means = [float(np.mean(v)) for v in (mfe_177, mfe_280, mfe_111, mfe_169)]
     cols_g = [PAL["slate"], PAL["gbdt"], PAL["target"], PAL["donor"]]
     xg = np.arange(len(cats))
-    ax_d2.bar(xg, [-m for m in means], width=0.58, color=cols_g, alpha=0.82, edgecolor=PAL["ink"], lw=0.45, zorder=3)
+
+    # Paired cleavage lines from each 280-nt precursor to its 111-nt TBL and 169-nt DBL domains
+    for r in mfe_280_rows:
+        y280 = -r["mfe"]
+        y111 = -r["post_csy4_left_mfe"]
+        y169 = -r["post_csy4_right_mfe"]
+        ax_d2.plot([1.0, 2.0], [y280, y111], color=PAL["target"], lw=0.75, alpha=0.45, zorder=2)
+        ax_d2.plot([1.0, 3.0], [y280, y169], color=PAL["donor"], lw=0.7, linestyle="--", alpha=0.40, zorder=2)
+
     for xi, vals, col in zip(xg, (mfe_177, mfe_280, mfe_111, mfe_169), cols_g):
-        jitter = np.linspace(-0.12, 0.12, len(vals))
-        ax_d2.scatter(xi + jitter, [-v for v in vals], s=11, color=PAL["white"], edgecolor=PAL["ink"], lw=0.55, zorder=5)
-        ax_d2.text(xi, -float(np.mean(vals)) + 3.2, f"{float(np.mean(vals)):.0f}",
-                   ha="center", va="bottom", fontsize=4.7, fontweight="bold", color=col)
+        mval = -float(np.mean(vals))
+        jitter = np.linspace(-0.09, 0.09, len(vals))
+        ax_d2.scatter(xi + jitter, [-v for v in vals], s=13, color=PAL["white"], edgecolor=col, lw=0.75, zorder=4)
+        ax_d2.plot([xi - 0.19, xi + 0.19], [mval, mval], color=col, lw=2.2, solid_capstyle="round", zorder=5)
+        ax_d2.scatter([xi], [mval], s=26, marker="D", color=col, edgecolor=PAL["white"], lw=0.45, zorder=6)
+        y_lbl_off = 5.5 if xi != 2 else -7.0
+        va_lbl = "bottom" if xi != 2 else "top"
+        ax_d2.text(xi, mval + y_lbl_off, f"{float(np.mean(vals)):.0f}",
+                   ha="center", va=va_lbl, fontsize=4.7, fontweight="bold", color=col)
 
     ax_d2.annotate(
         f"Csy4 split relieves\nprecursor fold\n(Delete-2bp: {del2_fc:.2f}×)",
-        xy=(2.5, 58), xytext=(2.52, 126),
-        fontsize=4.5, fontweight="bold", color=PAL["hero_ext14"], ha="center", va="center",
+        xy=(2.35, 58), xytext=(2.58, 117),
+        fontsize=4.45, fontweight="bold", color=PAL["hero_ext14"], ha="center", va="center",
         bbox=dict(boxstyle="round,pad=0.16", fc="#E8F8F2", ec=PAL["hero_ext14"], lw=0.45),
         arrowprops=dict(arrowstyle="->", color=PAL["hero_ext14"], lw=0.65),
     )
     ax_d2.set_xticks(xg)
     ax_d2.set_xticklabels(cats, fontsize=4.75)
-    ax_d2.set_xlim(-0.55, 3.65)
-    ax_d2.set_ylim(0, 148)
+    ax_d2.set_xlim(-0.52, 3.55)
+    ax_d2.set_ylim(22, 132)
+    ax_d2.set_yticks([40, 60, 80, 100, 120])
     ax_d2.set_ylabel("Folding stability, −MFE (kcal/mol)", fontsize=fs.AXIS_LABEL_FS - 0.3)
     ax_d2.set_title("Post-Csy4 domain split", fontsize=5.8, fontstyle="italic", color=PAL["ink"], pad=3.0, loc="left")
 
     fs.panel_label(ax_d1, "d", "Asymmetric cis sequestration and split domains", x_letter=-0.38, y_letter=1.10, x_sub=-0.04, y_sub=1.09)
 
     # Canonical §6.4 baked-in legend
-    title = "Fig. 3 | Frozen biophysical parameters recover UV-melting mismatch chemistry, cryo-EM contacts and asymmetric *cis* sequestration."
+    title = "Fig. 3 | Frozen ThermoSpan parameters recover UV-melting mismatch chemistry, cryo-EM contacts and asymmetric *cis* sequestration."
     overview = (
-        "Dissecting the frozen model without refitting corroborates that its learned parameters capture genuine molecular physics across "
+        "Dissecting the frozen ThermoSpan model without refitting corroborates that its learned parameters capture genuine molecular physics across "
         "mismatch thermodynamics, synaptic structural contacts, nonlinear loop-unfolding thresholds and cross-loop RNA folding."
     )
     panels = [
@@ -405,25 +426,27 @@ def main() -> None:
         ),
         (
             "b)",
-            "Positional single-mismatch activity drops (middle) and learned local unpairedness weights (bottom) across positions 1–11 aligned to verified "
-            "IS621 cryo-EM landmarks (top; PDB: 8WT6/8WT7/8WT8): distal transposase hydrophobic wedges (Y264, M265, M268) at outer duplex ends p1 and p14; "
-            "native bridge RNA rG·dT wobble guide nucleotides TBL G53 (p4) and DBL G161 (p12, outside the 11-bp screen window); core-adjacent handshake-guide "
-            "contacts (p6–p7: TBL A81–U82 and DBL G166–U167); RuvC dinucleotide-core readout (p8–p9: G63, A61, N84); composite RuvC–Tnp top-strand cleavage "
-            "(S241 plus D11/E60/D102/D105 between p9 and p10); and the flipped-out DBL U159–U160 bulge flanking p11 where right-arm unpairedness flips positive."
+            "Positional single-mismatch activity drops (middle) and learned local unpairedness weights (bottom diverging stems) across positions 1–11 "
+            "aligned to verified IS621 cryo-EM landmarks (top; PDB: 8WT6/8WT7/8WT8): distal transposase hydrophobic wedges (Y264, M265, M268) at outer "
+            "duplex ends p1 and p14; native bridge RNA rG·dT wobble guide nucleotides TBL G53 (p4) and DBL G161 (p12, outside the 11-bp screen window); "
+            "core-adjacent handshake-guide contacts (p6–p7: TBL A81–U82 and DBL G166–U167); RuvC dinucleotide-core readout (p8–p9: G63, A61, N84); "
+            "composite RuvC–Tnp top-strand cleavage (S241 plus D11/E60/D102/D105 between p9 and p10); and the flipped-out DBL U159–U160 bulge flanking "
+            "p11 where right-arm unpairedness flips positive."
         ),
         (
             "c)",
             "Matched-guide decile profiles across full-length 177-nt loop-unfolding cost showing a pronounced optimum near 5–6.5 kcal/mol (green band) "
             "followed by a steep high-occlusion cliff above 8 kcal/mol (red band; Donor active fraction above 1 CPM drops from 75% to 31% in the top decile), "
-            "closely tracked by frozen biophysical predictions (dashed curves)."
+            "closely tracked by frozen ThermoSpan predictions (dashed curves)."
         ),
         (
             "d)",
-            "Left: bare equilibrium ViennaRNA folding of intact 177-nt transcripts versus isolated stem-loop domains (600 unique guides per screen, "
-            "prior to *trans*-dimeric ribonucleoprotein assembly) reveals negligible *cis* interference in TBL (*r* = 0.9999999, 0% above 1 kcal/mol) "
-            "but substantial asymmetric *cis* cross-loop sequestration in DBL (+0.215 kcal/mol mean, 5.8% above 1 kcal/mol, *r* = 0.916). "
-            "Right: folding of Guo et al. (2026) engineered 280-nt precursors (−103 to −107 kcal/mol) versus post-Csy4 cleaved 111-nt and 169-nt autonomous "
-            "domains (−37 to −41 and −54 to −58 kcal/mol), contextualising the 2.64-fold boost observed for optimal Delete-2bp stem trimming."
+            "Left: paired slopegraph of bare equilibrium ViennaRNA unfolding cost comparing isolated stem-loop domains to intact 177-nt transcripts "
+            "(600 unique guides per screen, prior to *trans*-dimeric ribonucleoprotein assembly), revealing negligible *cis* interference in TBL "
+            "(*r* = 0.9999999, 0% above 1 kcal/mol) versus asymmetric *cis* cross-loop sequestration in DBL (+0.215 kcal/mol mean, 5.8% above 1 kcal/mol, "
+            "*r* = 0.916). Right: paired cleavage trajectories of Guo et al. (2026) engineered 280-nt precursors (−103 to −107 kcal/mol) cleaved by Csy4 "
+            "into autonomous 111-nt and 169-nt domains (−37 to −41 and −54 to −58 kcal/mol; diamonds mark means), contextualising the 2.64-fold "
+            "boost observed for optimal Delete-2bp stem trimming."
         ),
     ]
 

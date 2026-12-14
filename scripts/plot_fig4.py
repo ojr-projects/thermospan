@@ -3,6 +3,7 @@ mechanistic dissection of the matched-donor tree residual gap."""
 
 from __future__ import annotations
 
+import csv
 import json
 import pathlib
 import sys
@@ -59,49 +60,59 @@ def main() -> None:
     # Panel a (left, 2 stacked or side-by-side transfer sub-axes) | Panel b (center, top-10 permutation importance) | Panel c (right, homopolymer residuals + bulk zero-residual check)
     gs_a = gridspec.GridSpec(2, 1, figure=fig, left=0.068, right=0.325, top=0.885, bottom=0.095, hspace=0.40)
     gs_b = gridspec.GridSpec(1, 1, figure=fig, left=0.515, right=0.715, top=0.885, bottom=0.095)
-    gs_c = gridspec.GridSpec(2, 1, figure=fig, left=0.805, right=0.985, top=0.885, bottom=0.095, height_ratios=[1.35, 0.85], hspace=0.45)
+    gs_c = gridspec.GridSpec(2, 1, figure=fig, left=0.795, right=0.980, top=0.885, bottom=0.095, height_ratios=[1.35, 0.85], hspace=0.45)
 
     # =========================================================================
-    # PANEL A: Partial cross-loop physical transfer (57 position-agnostic features)
+    # PANEL A: Partial cross-loop physical transfer (paired directional slopegraphs)
     # =========================================================================
     ax_a1 = fig.add_subplot(gs_a[0, 0])
     ax_a2 = fig.add_subplot(gs_a[1, 0])
 
     splits = ["Dev.", "Val.", "Test"]
     xs = np.arange(3)
-    w = 0.34
 
     d2t_rho = [d2t_dev["zero_shot_spearman_all"], e6_val["d2t_zero_shot_rho"], e6_test["d2t_zero_shot_rho"]]
     t2d_rho = [t2d_dev["zero_shot_spearman_all"], e6_val["t2d_zero_shot_rho"], e6_test["t2d_zero_shot_rho"]]
     d2t_r2 = [d2t_dev["recal_1d_cv_r2_all"], e6_val["d2t_frozen_recal_r2"], e6_test["d2t_frozen_recal_r2"]]
     t2d_r2 = [t2d_dev["recal_1d_cv_r2_all"], e6_val["t2d_frozen_recal_r2"], e6_test["t2d_frozen_recal_r2"]]
 
-    # Top: Zero-shot Spearman rank transfer
+    # Top: Zero-shot Spearman rank transfer trajectory with asymmetry ribbon
     fs.clean_ax(ax_a1, grid="y")
-    ax_a1.bar(xs - w / 2, d2t_rho, width=w, color=PAL["target"], alpha=0.85, edgecolor=PAL["ink"], lw=0.45, label="Donor → Target")
-    ax_a1.bar(xs + w / 2, t2d_rho, width=w, color=PAL["donor"], alpha=0.85, edgecolor=PAL["ink"], lw=0.45, label="Target → Donor")
+    ax_a1.fill_between(xs, t2d_rho, d2t_rho, color=PAL["hero_light"], alpha=0.18, zorder=1)
+    ax_a1.plot(xs, d2t_rho, "-o", color=PAL["target"], lw=1.7, ms=4.8, markeredgecolor=PAL["white"], markeredgewidth=0.5,
+               label="Donor → Target", zorder=4)
+    ax_a1.plot(xs, t2d_rho, "-s", color=PAL["donor"], lw=1.7, ms=4.5, markeredgecolor=PAL["white"], markeredgewidth=0.5,
+               label="Target → Donor", zorder=4)
     for i in range(3):
-        ax_a1.text(xs[i] - w / 2, d2t_rho[i] + 0.02, f"{d2t_rho[i]:.2f}", ha="center", va="bottom", fontsize=4.8, fontweight="bold", color=PAL["target"])
-        ax_a1.text(xs[i] + w / 2, t2d_rho[i] + 0.02, f"{t2d_rho[i]:.2f}", ha="center", va="bottom", fontsize=4.8, fontweight="bold", color=PAL["donor"])
-    # Overlay honest matched-only CV Spearman as open diamonds on Dev
-    ax_a1.scatter([0 - w / 2], [d2t_dev["zero_shot_spearman_mm0"]], s=18, marker="D", color=PAL["white"],
-                  edgecolor=PAL["target"], lw=0.9, zorder=5, label="Matched-only (Dev.)")
-    ax_a1.scatter([0 + w / 2], [t2d_dev["zero_shot_spearman_mm0"]], s=18, marker="D", color=PAL["white"],
-                  edgecolor=PAL["donor"], lw=0.9, zorder=5)
+        ax_a1.text(xs[i], d2t_rho[i] + 0.032, f"{d2t_rho[i]:.2f}", ha="center", va="bottom", fontsize=4.8, fontweight="bold", color=PAL["target"])
+        ax_a1.text(xs[i], t2d_rho[i] - 0.038, f"{t2d_rho[i]:.2f}", ha="center", va="top", fontsize=4.8, fontweight="bold", color=PAL["donor"])
+
+    # Overlay honest matched-only CV Spearman as open diamonds connected down from Dev.
+    m_d2t = d2t_dev["zero_shot_spearman_mm0"]
+    m_t2d = t2d_dev["zero_shot_spearman_mm0"]
+    ax_a1.plot([-0.06, -0.06], [m_d2t, d2t_rho[0]], color=PAL["target"], lw=0.75, linestyle=":", alpha=0.7, zorder=2)
+    ax_a1.plot([+0.06, +0.06], [m_t2d, t2d_rho[0]], color=PAL["donor"], lw=0.75, linestyle=":", alpha=0.7, zorder=2)
+    ax_a1.scatter([-0.06], [m_d2t], s=20, marker="D", color=PAL["white"], edgecolor=PAL["target"], lw=0.95, zorder=5, label="Matched-only (Dev.)")
+    ax_a1.scatter([+0.06], [m_t2d], s=20, marker="D", color=PAL["white"], edgecolor=PAL["donor"], lw=0.95, zorder=5)
+    ax_a1.text(0.14, m_d2t + 0.01, f"{m_d2t:.2f}", fontsize=4.4, color=PAL["target"], va="center", ha="left")
+    ax_a1.text(0.14, m_t2d - 0.015, f"{m_t2d:.2f}", fontsize=4.4, color=PAL["donor"], va="center", ha="left")
+
     ax_a1.set_xticks(xs)
     ax_a1.set_xticklabels(splits, fontsize=5.6)
-    ax_a1.set_ylim(0.0, 0.86)
-    ax_a1.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8])
+    ax_a1.set_xlim(-0.28, 2.28)
+    ax_a1.set_ylim(0.05, 0.86)
+    ax_a1.set_yticks([0.2, 0.4, 0.6, 0.8])
     ax_a1.set_ylabel("Zero-shot rank ρ", fontsize=fs.AXIS_LABEL_FS - 0.1)
-    ax_a1.legend(loc="upper right", fontsize=4.6, handlelength=1.0, handletextpad=0.3, borderaxespad=0.12)
+    ax_a1.legend(loc="upper right", fontsize=4.55, handlelength=1.8, handletextpad=0.45, borderaxespad=0.12)
 
-    # Bottom: Frozen 1D-spline recalibrated R^2
+    # Bottom: Frozen 1D-spline recalibrated R^2 trajectory with asymmetry ribbon
     fs.clean_ax(ax_a2, grid="y")
-    ax_a2.bar(xs - w / 2, d2t_r2, width=w, color=PAL["target"], alpha=0.85, edgecolor=PAL["ink"], lw=0.45)
-    ax_a2.bar(xs + w / 2, t2d_r2, width=w, color=PAL["donor"], alpha=0.85, edgecolor=PAL["ink"], lw=0.45)
+    ax_a2.fill_between(xs, t2d_r2, d2t_r2, color=PAL["hero_light"], alpha=0.18, zorder=1)
+    ax_a2.plot(xs, d2t_r2, "-o", color=PAL["target"], lw=1.7, ms=4.8, markeredgecolor=PAL["white"], markeredgewidth=0.5, zorder=4)
+    ax_a2.plot(xs, t2d_r2, "-s", color=PAL["donor"], lw=1.7, ms=4.5, markeredgecolor=PAL["white"], markeredgewidth=0.5, zorder=4)
     for i in range(3):
-        ax_a2.text(xs[i] - w / 2, d2t_r2[i] + 0.015, f"{d2t_r2[i]:.2f}", ha="center", va="bottom", fontsize=4.8, fontweight="bold", color=PAL["target"])
-        ax_a2.text(xs[i] + w / 2, t2d_r2[i] + 0.015, f"{t2d_r2[i]:.2f}", ha="center", va="bottom", fontsize=4.8, fontweight="bold", color=PAL["donor"])
+        ax_a2.text(xs[i], d2t_r2[i] + 0.025, f"{d2t_r2[i]:.2f}", ha="center", va="bottom", fontsize=4.8, fontweight="bold", color=PAL["target"])
+        ax_a2.text(xs[i], t2d_r2[i] - 0.028, f"{t2d_r2[i]:.2f}", ha="center", va="top", fontsize=4.8, fontweight="bold", color=PAL["donor"])
     ax_a2.text(
         1.0, 0.575, "Asymmetric transfer: canonical TBL vs bulged DBL",
         fontsize=4.5, fontstyle="italic", color=PAL["muted"], ha="center", va="top",
@@ -109,15 +120,16 @@ def main() -> None:
     )
     ax_a2.set_xticks(xs)
     ax_a2.set_xticklabels(splits, fontsize=5.6)
-    ax_a2.set_ylim(0.0, 0.61)
-    ax_a2.set_yticks([0.0, 0.15, 0.30, 0.45])
+    ax_a2.set_xlim(-0.28, 2.28)
+    ax_a2.set_ylim(0.05, 0.61)
+    ax_a2.set_yticks([0.15, 0.30, 0.45])
     ax_a2.set_ylabel("Recalibrated R²", fontsize=fs.AXIS_LABEL_FS - 0.1)
     ax_a2.set_xlabel("Evaluation partition", fontsize=fs.AXIS_LABEL_FS - 0.1)
 
     fs.panel_label(ax_a1, "a", "Partial cross-loop physical transfer", x_letter=-0.25, y_letter=1.13, x_sub=-0.04, y_sub=1.12)
 
     # =========================================================================
-    # PANEL B: Top-10 GBDT permutation-importance drivers on Donor matched guides
+    # PANEL B: Top-10 GBDT permutation-importance drivers (Cleveland lollipop)
     # =========================================================================
     ax_b = fig.add_subplot(gs_b[0, 0])
     fs.clean_ax(ax_b, grid="x")
@@ -129,16 +141,16 @@ def main() -> None:
         imp = row["perm_imp_mean"]
         sd = row["perm_imp_std"]
         col = FEATURE_CAT_COLOR.get(fk, PAL["slate"])
-        ax_b.barh(yi, imp, height=0.64, color=col, alpha=0.86 if yi >= 7 else 0.65,
-                  edgecolor=PAL["ink"], lw=0.38, zorder=3)
-        ax_b.errorbar(imp, yi, xerr=sd, fmt="none", ecolor=PAL["ink"], elinewidth=0.75, capsize=1.6, zorder=4)
-        ax_b.text(imp + sd + 0.008, yi, f"{imp:.3f}", va="center", ha="left",
+        ax_b.plot([0.0, imp], [yi, yi], color=col, lw=1.55, alpha=0.78 if yi >= 7 else 0.55, zorder=2)
+        ax_b.errorbar(imp, yi, xerr=sd, fmt="none", ecolor=PAL["ink"], elinewidth=0.75, capsize=1.5, zorder=4)
+        ax_b.scatter([imp], [yi], s=32 if yi >= 8 else 24, color=col, edgecolor=PAL["white"], lw=0.5, zorder=5)
+        ax_b.text(imp + sd + 0.011, yi, f"{imp:.3f}", va="center", ha="left",
                   fontsize=4.75, fontweight="bold" if yi >= 8 else "normal",
                   color=col if yi >= 8 else PAL["ink"])
 
     ax_b.set_yticks(yb)
     ax_b.set_yticklabels([PLAIN_FEATURE_LABELS.get(r["feature"], r["feature"]) for r in top10], fontsize=5.25)
-    ax_b.set_xlim(0.0, 0.445)
+    ax_b.set_xlim(0.0, 0.455)
     ax_b.set_ylim(-0.65, 9.65)
     ax_b.set_xticks([0.0, 0.1, 0.2, 0.3, 0.4])
     ax_b.set_xlabel("Tree permutation importance (ΔR²)", fontsize=fs.AXIS_LABEL_FS - 0.15)
@@ -149,50 +161,79 @@ def main() -> None:
     train_box = (
         f"Training fit (dev. set):\n"
         f"  Trees R² = {anat['r2_gbdt_train_dev']:.3f}\n"
-        f"  Biophys. R² = {anat['r2_hero_train_dev']:.3f}\n"
+        f"  ThermoSpan R² = {anat['r2_hero_train_dev']:.3f}\n"
         f"Held-out test gap:\n"
         f"  {t_test_gbdt:.3f} vs {t_test_hero:.3f} (+{t_test_gbdt - t_test_hero:.3f})"
     )
     ax_b.text(
         0.97, 0.04, train_box, transform=ax_b.transAxes,
-        fontsize=4.55, color=PAL["ink"], ha="right", va="bottom",
+        fontsize=4.5, color=PAL["ink"], ha="right", va="bottom",
         bbox=dict(boxstyle="round,pad=0.22", fc="#FFF7ED", ec=PAL["gbdt"], lw=0.5, alpha=0.95),
     )
     fs.panel_label(ax_b, "b", "Donor matched-guide tree drivers", x_letter=-0.88, y_letter=1.055, x_sub=-0.62, y_sub=1.048)
 
     # =========================================================================
-    # PANEL C: Strand-specific RNA homopolymer residuals + bulk zero-residual check
+    # PANEL C: Strand-specific RNA homopolymer residual strip + bulk zero-residual check
     # =========================================================================
     ax_c1 = fig.add_subplot(gs_c[0, 0])
     ax_c2 = fig.add_subplot(gs_c[1, 0])
 
     corr_map = anat["ctrl_and_poly_residual_correlations"]
 
-    # Top: Diverging bar chart of 4-nt RNA homopolymer mean biophysical residuals
+    # Load per-oligo matched donor residuals (y - fullfit_Hero_v02) joined by id
+    poly_resids: dict[str, np.ndarray] = {}
+    oof_path = fs.RESULTS_DIR / "donor_dev_v02_oof.tsv"
+    bio_path = fs.SCRATCH_DIR / "processed" / "donor_dev_biophys.tsv"
+    if oof_path.exists() and bio_path.exists():
+        oof_map = {}
+        with open(oof_path, "r", newline="") as f:
+            for row in csv.DictReader(f, delimiter="\t"):
+                oof_map[row["id"]] = (int(row["mm"]), float(row["y"]) - float(row["fullfit_Hero_v02"]))
+        raw_lists = {k: [] for k in ("ctrl_polyA4", "ctrl_polyT4", "ctrl_polyC4", "ctrl_polyG4")}
+        with open(bio_path, "r", newline="") as f:
+            for row in csv.DictReader(f, delimiter="\t"):
+                mm_val, res_val = oof_map[row["id"]]
+                if mm_val == 0:
+                    for k in raw_lists:
+                        if float(row[k]) > 0.5:
+                            raw_lists[k].append(res_val)
+        for k, vals in raw_lists.items():
+            arr = np.asarray(vals, dtype=np.float64)
+            assert abs(float(np.mean(arr)) - corr_map[k]["mean_hero_resid_when_1"]) < 1e-4
+            poly_resids[k] = arr
+
+    # Top: Per-oligo residual distribution strip + Mean ± 95% CI
     fs.clean_ax(ax_c1, grid="x")
     poly_items = [
-        ("LDG rA4\n(n = 52)", corr_map["ctrl_polyA4"], PAL["fail"]),
-        ("LDG rU4\n(n = 13)", corr_map["ctrl_polyT4"], PAL["gbdt"]),
-        ("LDG rG4\n(n = 41)", corr_map["ctrl_polyG4"], PAL["slate"]),
-        ("LDG rC4\n(n = 73)", corr_map["ctrl_polyC4"], PAL["hero_ext14"]),
+        ("LDG rA4\n(n = 52)", "ctrl_polyA4", corr_map["ctrl_polyA4"], PAL["fail"]),
+        ("LDG rU4\n(n = 13)", "ctrl_polyT4", corr_map["ctrl_polyT4"], PAL["gbdt"]),
+        ("LDG rG4\n(n = 41)", "ctrl_polyG4", corr_map["ctrl_polyG4"], PAL["slate"]),
+        ("LDG rC4\n(n = 73)", "ctrl_polyC4", corr_map["ctrl_polyC4"], PAL["hero_ext14"]),
     ]
     yp = np.arange(len(poly_items))[::-1].astype(float)
-    ax_c1.axvline(0.0, color=PAL["ink"], lw=0.75, zorder=2)
-    for yi, (lbl, d, col) in zip(yp, poly_items):
+    ax_c1.axvline(0.0, color=PAL["ink"], lw=0.75, linestyle="--", zorder=2)
+    rng = np.random.default_rng(2026)
+
+    for yi, (lbl, k, d, col) in zip(yp, poly_items):
         mval = d["mean_hero_resid_when_1"]
-        ax_c1.barh(yi, mval, height=0.60, color=col, alpha=0.86, edgecolor=PAL["ink"], lw=0.4, zorder=3)
-        if mval < 0:
-            ax_c1.text(mval - 0.015, yi, f"{mval:.3f}", ha="right", va="center", fontsize=4.75,
-                       fontweight="bold" if "rA4" in lbl else "normal", color=col)
-        else:
-            ax_c1.text(mval + 0.015, yi, f"+{mval:.3f}", ha="left", va="center", fontsize=4.75,
-                       fontweight="bold", color=col)
+        if k in poly_resids:
+            pts = poly_resids[k]
+            jit = rng.uniform(-0.18, 0.18, size=len(pts))
+            ax_c1.scatter(pts, np.full(len(pts), yi) + jit, s=6.5, color=col, alpha=0.35, edgecolors="none", zorder=2)
+            ci95 = 1.96 * float(np.std(pts, ddof=1)) / np.sqrt(len(pts))
+            ax_c1.errorbar(mval, yi, xerr=ci95, fmt="none", ecolor=PAL["ink"], elinewidth=1.45, capsize=2.0, zorder=4)
+        ax_c1.scatter([mval], [yi], s=32, marker="D", color=col, edgecolor=PAL["white"], lw=0.6, zorder=5)
+        sign = "+" if mval >= 0 else ""
+        ax_c1.text(mval, yi + 0.27, f"{sign}{mval:.3f}", ha="center", va="bottom", fontsize=4.65,
+                   fontweight="bold" if k in ("ctrl_polyA4", "ctrl_polyC4") else "normal", color=col,
+                   bbox=dict(boxstyle="square,pad=0.04", fc=PAL["white"], ec="none", alpha=0.86), zorder=6)
+
     ax_c1.set_yticks(yp)
     ax_c1.set_yticklabels([x[0] for x in poly_items], fontsize=5.1)
-    ax_c1.set_xlim(-0.48, 0.38)
-    ax_c1.set_ylim(-0.55, 3.6)
-    ax_c1.set_xticks([-0.3, 0.0, 0.3])
-    ax_c1.set_xlabel("Mean biophysical residual", fontsize=fs.AXIS_LABEL_FS - 0.25)
+    ax_c1.set_xlim(-2.45, 1.75)
+    ax_c1.set_ylim(-0.55, 3.78)
+    ax_c1.set_xticks([-2, -1, 0, 1])
+    ax_c1.set_xlabel("Residual (obs. − pred.)", fontsize=fs.AXIS_LABEL_FS - 0.25)
     ax_c1.set_title("Loop RNA 4-nt homopolymers", fontsize=5.6, fontstyle="italic", color=PAL["ink"], pad=2.5, loc="left")
 
     # Bottom: Residual Pearson r comparison (homopolymers vs exhausted bulk biophysics)
@@ -230,26 +271,27 @@ def main() -> None:
         (
             "a)",
             "Partial cross-loop physical transfer using 57 position-agnostic thermodynamic features across development, frozen validation and "
-            "frozen test partitions in both directions (blue, Donor trained and evaluated on Target; purple, Target trained and evaluated on Donor). "
-            "Top: zero-shot Spearman rank correlation (*ρ* = 0.55–0.58 Donor → Target versus 0.42–0.46 Target → Donor across all strata; open diamonds "
-            "show modest within-matched-guide development rank correlation, *ρ* = 0.20 and 0.14). Bottom: development-frozen one-dimensional spline "
-            "recalibrated *R*² (0.37–0.41 Donor → Target versus 0.16–0.24 Target → Donor), reflecting directional pocket asymmetry between the canonical "
-            "target-binding loop and the bulged donor-binding loop."
+            "frozen test partitions in both directions (blue circles, Donor trained and evaluated on Target; purple squares, Target trained and "
+            "evaluated on Donor; shaded ribbon shows directional asymmetry). Top: zero-shot Spearman rank correlation (*ρ* = 0.55–0.58 Donor → Target "
+            "versus 0.42–0.46 Target → Donor across all strata; open diamonds show modest within-matched-guide development rank correlation, "
+            "*ρ* = 0.20 and 0.14). Bottom: development-frozen one-dimensional spline recalibrated *R*² (0.37–0.41 Donor → Target versus 0.16–0.24 "
+            "Target → Donor), reflecting directional pocket asymmetry between the canonical target-binding loop and the bulged donor-binding loop."
         ),
         (
             "b)",
-            "Top ten permutation-importance drivers (mean ± s.d.) explaining the matched-donor development-set residual of 455-feature gradient-boosted "
-            "trees over the biophysical model. Local structural-sequence interactions dominate—led by cytosine at donor handshake-guide position 7 "
-            "(DBL p7 = C, 0.358) and core-flanking unpairedness (0.093). Callout notes that high development training explained variance (0.862 trees "
-            "versus 0.729 biophysical) translates into only a +0.033 held-out test margin (0.768 versus 0.734)."
+            "Cleveland lollipop chart of the top ten permutation-importance drivers (mean ± s.d.) explaining the matched-donor development-set "
+            "residual of 455-feature gradient-boosted trees over ThermoSpan. Local structural-sequence interactions dominate—led by cytosine at donor "
+            "handshake-guide position 7 (DBL p7 = C, 0.358) and core-flanking unpairedness (0.093). Callout notes that high development training "
+            "explained variance (0.862 trees versus 0.729 ThermoSpan) translates into only a +0.033 held-out test margin (0.768 versus 0.734)."
         ),
         (
             "c)",
-            "Top: strand-specific mean biophysical residuals on matched donor guides harbouring four-nucleotide RNA homopolymer tracts inside the "
-            "donor-binding loop, separating four-adenosine RNA tracts (LDG rA4, *n* = 52, mean residual −0.268) cleanly from four-uridine tracts "
-            "(LDG rU4, *n* = 13, −0.173), four-guanosine tracts (LDG rG4, *n* = 41, −0.107) and four-cytosine tracts (LDG rC4, *n* = 73, +0.180). "
-            "Bottom: Pearson correlations with matched-donor biophysical residuals confirm that bulk unfolding energy (*r* = +0.003), RNA:DNA duplex "
-            "energy (*r* = +0.016) and GC content (*r* = −0.009) are already exhausted."
+            "Top: per-oligo strand-specific ThermoSpan residual distributions (dots, individual oligos; diamonds with error bars, mean ± 95% CI) on "
+            "matched donor guides harbouring four-nucleotide RNA homopolymer tracts inside the donor-binding loop, separating four-adenosine RNA tracts "
+            "(LDG rA4, *n* = 52, mean residual −0.268) cleanly from four-uridine tracts (LDG rU4, *n* = 13, −0.173), four-guanosine tracts "
+            "(LDG rG4, *n* = 41, −0.107) and four-cytosine tracts (LDG rC4, *n* = 73, +0.180). Bottom: Pearson correlations with matched-donor "
+            "ThermoSpan residuals confirm that bulk unfolding energy (*r* = +0.003), RNA:DNA duplex energy (*r* = +0.016) and GC content "
+            "(*r* = −0.009) are already exhausted."
         ),
     ]
 
