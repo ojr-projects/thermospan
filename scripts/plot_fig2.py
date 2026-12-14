@@ -60,7 +60,7 @@ def main() -> None:
         (ax_ad, "donor", "Donor × DBL", PAL["donor"]),
     ]:
         fs.clean_ax(ax, grid="y")
-        ax.set_title(title, fontsize=6.5, fontweight="bold", color=accent, pad=3.5, loc="left")
+        ax.set_title(title, fontsize=6.5, fontweight="bold", color=PAL["ink"], pad=3.5, loc="left")
 
         gbdt_d = gbdt_t_dev if scr == "target" else gbdt_d_dev
         fb_scr = field_bl[f"{scr}_dev"]["cv_10fold"]
@@ -150,28 +150,28 @@ def main() -> None:
         if scr == "target":
             ax.set_ylabel("Explained variance (R²)", fontsize=fs.AXIS_LABEL_FS)
             ax.text(0.0, 0.96, "2-rep ceiling", fontsize=4.65, color=PAL["ink"], ha="center", va="bottom")
-            ax.text(0.0, 0.785, "r²₁₂", fontsize=4.65, color=PAL["muted"], ha="center", va="bottom")
+            ax.text(0.0, 0.785, "r²₁₂", fontsize=4.65, color=PAL["ink"], ha="center", va="bottom")
             # Annotate GBDT off-scale collapse and Target mm=2 honest boundary
             ax.annotate(
                 f"Trees: {s2['GBDT_Seq72_Plus_BiophysCtrl']['r2_mm2']:.2f} / {s3['GBDT_Seq72_Plus_BiophysCtrl']['r2_mm2']:.2f}\nThermoSpan: {s3['Hero_v02']['r2_mm2']:.2f} test",
                 xy=(2.30, -0.22), xytext=(1.55, -0.17),
-                fontsize=4.65, color=PAL["gbdt"], ha="center", va="center",
-                bbox=dict(boxstyle="round,pad=0.14", fc="#FFF7ED", ec=PAL["gbdt"], lw=0.45),
+                fontsize=4.65, color=PAL["ink"], ha="center", va="center",
+                bbox=dict(boxstyle="round,pad=0.14", fc=PAL["white"], ec=PAL["gbdt"], lw=0.55),
                 arrowprops=dict(arrowstyle="->", color=PAL["gbdt"], lw=0.6),
             )
-            ax.text(1.38, 0.46, "+0.09–0.10\nvs trees", fontsize=4.75, fontweight="bold", color=PAL["hero"], ha="center", va="bottom")
+            ax.text(1.38, 0.46, "+0.09–0.10\nvs trees", fontsize=4.75, fontweight="bold", color=PAL["ink"], ha="center", va="bottom")
         else:
             ax.set_yticklabels([])
             # Honest Donor mm=0 GBDT edge callout
             ax.annotate(
                 f"Trees lead:\n{s3['GBDT_Seq72_Plus_BiophysCtrl']['r2_mm0']:.3f} vs {s3['Hero_v02']['r2_mm0']:.3f}",
                 xy=(0.0, 0.775), xytext=(0.45, 0.875),
-                fontsize=4.65, fontweight="bold", color=PAL["gbdt"], ha="center", va="center",
-                bbox=dict(boxstyle="round,pad=0.14", fc="#FFF7ED", ec=PAL["gbdt"], lw=0.45),
+                fontsize=4.65, fontweight="bold", color=PAL["ink"], ha="center", va="center",
+                bbox=dict(boxstyle="round,pad=0.14", fc=PAL["white"], ec=PAL["gbdt"], lw=0.55),
                 arrowprops=dict(arrowstyle="->", color=PAL["gbdt"], lw=0.6),
             )
-            ax.text(2.30, 0.25, "Test only\n(val. n = 0)", fontsize=4.65, fontstyle="italic", color=PAL["muted"], ha="center", va="bottom")
-            ax.text(1.38, 0.61, "+0.11\nvs trees", fontsize=4.75, fontweight="bold", color=PAL["hero"], ha="center", va="bottom")
+            ax.text(2.30, 0.25, "Test only\n(val. n = 0)", fontsize=4.65, fontstyle="italic", color=PAL["ink"], ha="center", va="bottom")
+            ax.text(1.38, 0.61, "+0.11\nvs trees", fontsize=4.75, fontweight="bold", color=PAL["ink"], ha="center", va="bottom")
 
     # Compact legend strip above Panel a
     h_a = [
@@ -216,7 +216,7 @@ def main() -> None:
 
     yb = np.arange(len(b_rows))[::-1].astype(float)
     ax_b.axvline(0.0, color=PAL["ink"], lw=0.8, linestyle="--", zorder=2)
-    ax_b.axvspan(-0.07, 0.0, color="#FDECEC", alpha=0.45, zorder=0)
+    ax_b.axvspan(-0.07, 0.0, color=PAL["tint_fail"], alpha=0.60, zorder=0)
 
     for yi, (lbl, d2, d3, col, fam_pair) in zip(yb, b_rows):
         # Validation (+0.15) squares, Test (-0.15) triangles
@@ -226,11 +226,11 @@ def main() -> None:
         ax_b.scatter([d3["delta"]], [yi - 0.15], s=21, marker="^", color=col, edgecolor=PAL["white"], lw=0.35, zorder=6)
 
         if fam_pair is not None:
-            ax_b.text(d2["ci95_hi"] + 0.008, yi + 0.16, f"{fam_pair[0]} fam.", fontsize=4.6, color=PAL["muted"], va="center")
-            ax_b.text(d3["ci95_hi"] + 0.008, yi - 0.16, f"{fam_pair[1]} fam.", fontsize=4.6, fontweight="bold", color=col, va="center")
+            ax_b.text(d2["ci95_hi"] + 0.008, yi + 0.16, f"{fam_pair[0]} fam.", fontsize=4.6, color=PAL["ink"], va="center")
+            ax_b.text(d3["ci95_hi"] + 0.008, yi - 0.16, f"{fam_pair[1]} fam.", fontsize=4.6, fontweight="bold", color=PAL["ink"], va="center")
         else:
             ax_b.text(max(d2["ci95_hi"], d3["ci95_hi"]) + 0.008, yi - 0.02, f"+{d3['delta']:.3f}",
-                      fontsize=4.7, fontweight="bold", color=col, va="center")
+                      fontsize=4.7, fontweight="bold", color=PAL["ink"], va="center")
 
     ax_b.set_yticks(yb)
     ax_b.set_yticklabels([r[0] for r in b_rows], fontsize=5.25)
@@ -291,10 +291,10 @@ def main() -> None:
                       color=PAL["donor"], edgecolor=PAL["white"], lw=0.45, zorder=6)
 
         if mkey == "M6_HierBlockL2_v02":
-            ax_c1.text(t_mm0 + 0.02, yi + 0.14, f"{t_mm0:.2f}", fontsize=4.8, fontweight="bold", color=PAL["target"], va="center")
-            ax_c1.text(d_mm0 + 0.02, yi - 0.14, f"{d_mm0:.2f}", fontsize=4.8, fontweight="bold", color=PAL["donor"], va="center")
-            ax_c1.text(t_mm1 - 0.02, yi + 0.14, f"{t_mm1:.2f}", fontsize=4.5, color=PAL["target"], va="center", ha="right")
-            ax_c1.text(d_mm1 - 0.02, yi - 0.14, f"{d_mm1:.2f}", fontsize=4.5, color=PAL["donor"], va="center", ha="right")
+            ax_c1.text(t_mm0 + 0.02, yi + 0.14, f"{t_mm0:.2f}", fontsize=4.8, fontweight="bold", color=PAL["ink"], va="center")
+            ax_c1.text(d_mm0 + 0.02, yi - 0.14, f"{d_mm0:.2f}", fontsize=4.8, fontweight="bold", color=PAL["ink"], va="center")
+            ax_c1.text(t_mm1 - 0.02, yi + 0.14, f"{t_mm1:.2f}", fontsize=4.5, color=PAL["ink"], va="center", ha="right")
+            ax_c1.text(d_mm1 - 0.02, yi - 0.14, f"{d_mm1:.2f}", fontsize=4.5, color=PAL["ink"], va="center", ha="right")
 
     # Faint progression curve connecting matched guides across additive biophysical blocks
     ax_c1.plot(t_traj_x, t_traj_y, color=PAL["target"], lw=0.75, linestyle=":", alpha=0.55, zorder=2)
@@ -306,7 +306,7 @@ def main() -> None:
     ax_c1.set_ylim(-0.55, len(abl_rows) - 0.35)
     ax_c1.set_xticks([0.2, 0.4, 0.6, 0.8])
     ax_c1.set_xlabel("Dev. CV R² (○: single mm. — ●: matched)", fontsize=fs.AXIS_LABEL_FS - 0.45)
-    ax_c1.text(0.79, -0.46, "*matched-only CV", fontsize=4.45, fontstyle="italic", color=PAL["muted"], ha="right", va="bottom")
+    ax_c1.text(0.79, -0.46, "*matched-only CV", fontsize=4.45, fontstyle="italic", color=PAL["ink"], ha="right", va="bottom")
     h_c1 = [
         ax_c1.scatter([], [], s=16, color=PAL["target"], label="Target"),
         ax_c1.scatter([], [], s=16, color=PAL["donor"], label="Donor"),
@@ -329,14 +329,14 @@ def main() -> None:
         ax_c2.plot([lo, hi], [yi, yi], color=col, lw=1.35, zorder=3)
         ax_c2.scatter([val], [yi], s=22, color=col, edgecolor=PAL["white"], lw=0.4, zorder=5)
         ax_c2.text(hi + 0.0018, yi, f"+{val:.4f}", fontsize=4.6, fontweight="bold" if lo > 0 else "normal",
-                   color=col if lo > 0 else PAL["muted"], va="center")
+                   color=PAL["ink"], va="center")
     ax_c2.set_yticks(yl)
     ax_c2.set_yticklabels([x[0] for x in lobo_items], fontsize=5.0)
     ax_c2.set_xlim(-0.011, 0.064)
     ax_c2.set_ylim(-0.55, 3.55)
     ax_c2.set_xticks([0.0, 0.02, 0.04])
     ax_c2.set_xlabel("Nonlinear block ΔR²", fontsize=fs.AXIS_LABEL_FS - 0.2)
-    ax_c2.set_title("Leave-one-block-out", fontsize=5.7, fontstyle="italic", color=PAL["muted"], pad=2.5, loc="left")
+    ax_c2.set_title("Leave-one-block-out", fontsize=5.7, fontstyle="italic", color=PAL["ink"], pad=2.5, loc="left")
     fs.panel_label(ax_c1, "c", "Modular ThermoSpan ablations and nonlinear competition", x_letter=-0.50, y_letter=1.10, x_sub=-0.32, y_sub=1.09)
 
     # =========================================================================
@@ -376,18 +376,18 @@ def main() -> None:
         (ax_dd, "donor", "Donor yield", PAL["donor"]),
     ]:
         fs.clean_ax(ax, grid="both")
-        ax.set_title(title, fontsize=6.3, fontweight="bold", color=accent, pad=3.0, loc="left")
+        ax.set_title(title, fontsize=6.3, fontweight="bold", color=PAL["ink"], pad=3.0, loc="left")
         wl = field_bl[f"{scr}_dev"]["wetlab_top_k_mm0_cpm_enrichment"]
         rand_dead = wl["baseline_dead_guide_frac"] * 100.0
 
         # Quadrant tints: favorable upper-left (better than random on both axes) & worse-than-random lower-right
-        ax.axvspan(-4.0, rand_dead, ymin=1.0 / 6.6, ymax=1.0, color="#F0FDF4", alpha=0.45, zorder=0)
-        ax.axvspan(rand_dead, 74.0, ymin=0.0, ymax=1.0 / 6.6, color="#FDECEC", alpha=0.50, zorder=0)
+        ax.axvspan(-4.0, rand_dead, ymin=1.0 / 6.6, ymax=1.0, color=PAL["tint_sage"], alpha=0.60, zorder=0)
+        ax.axvspan(rand_dead, 74.0, ymin=0.0, ymax=1.0 / 6.6, color=PAL["tint_fail"], alpha=0.60, zorder=0)
         ax.axhline(1.0, color=PAL["muted"], lw=0.75, linestyle=":", zorder=1)
         ax.axvline(rand_dead, color=PAL["muted"], lw=0.75, linestyle=":", zorder=1)
         ax.scatter([rand_dead], [1.0], s=22, marker="X", color=PAL["muted"], edgecolor=PAL["white"], lw=0.4, zorder=4)
         ax.text(rand_dead - 1.5, 0.42, f"Random\n({rand_dead:.1f}%)", fontsize=4.25, fontstyle="italic",
-                color=PAL["muted"], ha="right", va="bottom")
+                color=PAL["ink"], ha="right", va="bottom")
 
         for lbl, mkey, col in method_order:
             m = wl["methods"][mkey]
@@ -412,7 +412,7 @@ def main() -> None:
                 txt, xy=(d1, f1), xytext=xy_txt,
                 fontsize=4.35 if mkey != "BiophysSIM_Hero_v02" else 4.7,
                 fontweight="bold" if mkey == "BiophysSIM_Hero_v02" else "normal",
-                color=col if mkey in ("BiophysSIM_Hero_v02", "BridgeEvaluator_RNAforester_Sim") else PAL["ink"],
+                color=PAL["ink"],
                 ha=ha, va=va,
                 bbox=dict(boxstyle="square,pad=0.04", fc=PAL["white"], ec="none", alpha=0.72) if mkey != "BiophysSIM_Hero_v02" else None,
                 arrowprops=dict(arrowstyle="-", color=col, lw=0.55, alpha=0.65) if use_arr else None,

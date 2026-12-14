@@ -76,14 +76,14 @@ def main() -> None:
     ax_a.text(
         0.04, 0.635,
         "WT 0.80 AUPRC bar:\nThermoSpan 11-bp: 0.850 (PASS)\nThermoSpan 14-bp: 0.660 (FAIL)",
-        transform=ax_a.transAxes, fontsize=4.1, fontweight="bold", color=PAL["fail"],
+        transform=ax_a.transAxes, fontsize=4.1, fontweight="bold", color=PAL["ink"],
         ha="left", va="center",
-        bbox=dict(boxstyle="round,pad=0.15", fc="#FEF2F2", ec=PAL["fail"], lw=0.45, alpha=0.94),
+        bbox=dict(boxstyle="round,pad=0.15", fc=PAL["white"], ec=PAL["fail"], lw=0.55, alpha=0.96),
     )
     ax_a.text(
         0.99, 0.98,
         "REP-concentrated\nnative loci",
-        transform=ax_a.transAxes, fontsize=4.2, fontstyle="italic", color=PAL["muted"],
+        transform=ax_a.transAxes, fontsize=4.2, fontstyle="italic", color=PAL["ink"],
         ha="right", va="top",
     )
 
@@ -115,7 +115,7 @@ def main() -> None:
     ]:
         fs.clean_ax(ax, grid="both")
         ax.set_title(subtitle, fontsize=5.6, fontweight="bold",
-                     color=PAL["hero_ext14"] if is_7bp else PAL["hero"], pad=2.5, loc="left")
+                     color=PAL["ink"], pad=2.5, loc="left")
         m_curves = curves[ckey]["models"]
         for key, lbl, col, ls, _ in b_models:
             is_hero_here = (key == "BiophysSIM_v02_TBL" and not is_7bp) or (key == "BiophysSIM_Ext14bp_TBL" and is_7bp)
@@ -131,32 +131,46 @@ def main() -> None:
         ax.set_yticks([0.0, 0.25, 0.50, 0.75, 1.0])
         p_sub = gdict["tbl_pooled"]
         m_sub = gdict["tbl_macro_per_construct"]
+
+        # Summary strip in place of a five-line number table: pooled (filled) and
+        # per-construct macro (open) AUPRC for the same five scorers, same colours.
+        axi = ax.inset_axes([0.405, 0.520, 0.575, 0.350])
+        axi.set_facecolor(PAL["white"])
+        axi.patch.set_alpha(0.93)
+        for sp in ("top", "right", "left"):
+            axi.spines[sp].set_visible(False)
+        axi.spines["bottom"].set_linewidth(0.45)
+        axi.spines["bottom"].set_color(PAL["mid_grey"])
+        axi.tick_params(axis="x", direction="out", width=0.4, length=1.5,
+                        colors=PAL["muted"], labelsize=3.6, pad=1.0)
+        axi.set_yticks([])
+
+        strip = sorted(
+            ((p_sub[k]["auprc"], m_sub[mk], c) for k, _l, c, _ls, mk in b_models),
+            key=lambda r: r[0],
+        )
+        for yi, (pooled, macro, col) in enumerate(strip):
+            axi.plot([0.0, 0.42], [yi, yi], color=PAL["light_grey"], lw=0.35,
+                     linestyle=(0, (1.0, 1.8)), zorder=1)
+            axi.plot([min(pooled, macro), max(pooled, macro)], [yi, yi],
+                     color=col, lw=0.7, alpha=0.65, zorder=3)
+            axi.scatter([macro], [yi], s=5.5, facecolor=PAL["white"], edgecolor=col, lw=0.6, zorder=4)
+            axi.scatter([pooled], [yi], s=6.5, color=col, edgecolor=PAL["white"], lw=0.25, zorder=5)
+        best = strip[-1]
+        axi.text(max(best[0], best[1]) + 0.016, len(strip) - 1, f"{best[0]:.3f}",
+                 fontsize=3.9, fontweight="bold", color=PAL["ink"], va="center", ha="left")
+
+        axi.set_xlim(0.0, 0.52)
+        axi.set_ylim(-0.75, len(strip) - 0.35)
+        axi.set_xticks([0.0, 0.2, 0.4])
+        axi.set_xticklabels(["0", "0.2", "0.4"])
+        axi.text(0.0, 1.10, "AUPRC: pooled ● / per-construct ○", transform=axi.transAxes,
+                 fontsize=3.9, color=PAL["ink"], ha="left", va="bottom")
+
         if not is_7bp:
             ax.set_ylabel("Precision", fontsize=fs.AXIS_LABEL_FS - 0.1)
-            box4 = (
-                f"Pooled (macro) AUPRC:\n"
-                f"ThermoSpan 11-bp: {p_sub['BiophysSIM_v02_TBL']['auprc']:.3f} ({m_sub['tbl_auprc_hero11']:.3f})\n"
-                f"ThermoSpan 14-bp: {p_sub['BiophysSIM_Ext14bp_TBL']['auprc']:.3f} ({m_sub['tbl_auprc_hero14_ext']:.3f})\n"
-                f"14-mer Lev.: {p_sub['Full14mer_NegLev']['auprc']:.3f} ({m_sub['tbl_auprc_full14']:.3f})\n"
-                f"Mononuc.: {p_sub['M0_B54_Base_TBL']['auprc']:.3f} ({m_sub['tbl_auprc_m0']:.3f})\n"
-                f"BridgeEval.: {p_sub['BridgeEvaluator_11mer_NegLev']['auprc']:.3f} ({m_sub['tbl_auprc_be11']:.3f})"
-            )
-            ax.text(0.97, 0.96, box4, transform=ax.transAxes, fontsize=4.0, color=PAL["ink"],
-                    ha="right", va="top",
-                    bbox=dict(boxstyle="round,pad=0.15", fc=PAL["white"], ec=PAL["light_grey"], lw=0.45, alpha=0.94))
         else:
             ax.set_yticklabels([])
-            box7 = (
-                f"Pooled (macro) AUPRC:\n"
-                f"ThermoSpan 14-bp: {p_sub['BiophysSIM_Ext14bp_TBL']['auprc']:.3f} ({m_sub['tbl_auprc_hero14_ext']:.3f})\n"
-                f"ThermoSpan 11-bp: {p_sub['BiophysSIM_v02_TBL']['auprc']:.3f} ({m_sub['tbl_auprc_hero11']:.3f})\n"
-                f"14-mer Lev.: {p_sub['Full14mer_NegLev']['auprc']:.3f} ({m_sub['tbl_auprc_full14']:.3f})\n"
-                f"Mononuc.: {p_sub['M0_B54_Base_TBL']['auprc']:.3f} ({m_sub['tbl_auprc_m0']:.3f})\n"
-                f"BridgeEval.: {p_sub['BridgeEvaluator_11mer_NegLev']['auprc']:.3f} ({m_sub['tbl_auprc_be11']:.3f})"
-            )
-            ax.text(0.97, 0.96, box7, transform=ax.transAxes, fontsize=4.0, color=PAL["ink"],
-                    ha="right", va="top",
-                    bbox=dict(boxstyle="round,pad=0.15", fc=PAL["white"], ec=PAL["light_grey"], lw=0.45, alpha=0.94))
 
     # Shared legend strip neatly above b1 & b2 (clear of panel titles)
     hb, lb = ax_b1.get_legend_handles_labels()
@@ -197,7 +211,7 @@ def main() -> None:
     ax_c1.set_yticks([0.0, 0.25, 0.50, 0.75, 1.0])
     ax_c1.set_xlabel("Recall", fontsize=fs.AXIS_LABEL_FS - 0.15)
     ax_c1.set_ylabel("Precision", fontsize=fs.AXIS_LABEL_FS - 0.15)
-    ax_c1.set_title("PR (AUPRC)", fontsize=5.6, fontstyle="italic", color=PAL["donor"], pad=2.5, loc="left")
+    ax_c1.set_title("PR (AUPRC)", fontsize=5.6, fontstyle="italic", color=PAL["ink"], pad=2.5, loc="left")
     leg_c1 = ax_c1.legend(loc="upper right", fontsize=3.95, handlelength=1.1, handletextpad=0.25, borderaxespad=0.15,
                           frameon=True, facecolor=PAL["white"], edgecolor=PAL["light_grey"], framealpha=0.92)
     leg_c1.get_frame().set_linewidth(0.45)
@@ -216,7 +230,7 @@ def main() -> None:
     ax_c2.set_yticks([0.0, 0.25, 0.50, 0.75, 1.0])
     ax_c2.set_xlabel("False-positive rate", fontsize=fs.AXIS_LABEL_FS - 0.15)
     ax_c2.set_ylabel("True-positive rate", fontsize=fs.AXIS_LABEL_FS - 0.15)
-    ax_c2.set_title("ROC (AUROC)", fontsize=5.6, fontstyle="italic", color=PAL["donor"], pad=2.5, loc="left")
+    ax_c2.set_title("ROC (AUROC)", fontsize=5.6, fontstyle="italic", color=PAL["ink"], pad=2.5, loc="left")
     leg_c2 = ax_c2.legend(loc="lower right", fontsize=3.95, handlelength=1.1, handletextpad=0.25, borderaxespad=0.15,
                           frameon=True, facecolor=PAL["white"], edgecolor=PAL["light_grey"], framealpha=0.92)
     leg_c2.get_frame().set_linewidth(0.45)
@@ -241,7 +255,7 @@ def main() -> None:
 
     yd = np.arange(len(boot_rows))[::-1].astype(float)
     ax_d.axvline(0.0, color=PAL["ink"], lw=0.75, linestyle="--", zorder=2)
-    ax_d.axvspan(-0.18, 0.0, color="#FDECEC", alpha=0.45, zorder=0)
+    ax_d.axvspan(-0.18, 0.0, color=PAL["tint_fail"], alpha=0.60, zorder=0)
 
     for yi, (lbl, b, col) in zip(yd, boot_rows):
         dp = b["delta_auprc_pool"]
@@ -250,7 +264,7 @@ def main() -> None:
         ax_d.scatter([dp], [yi], s=19, color=col, edgecolor=PAL["white"], lw=0.4, zorder=5)
         sign = "+" if dp >= 0 else ""
         ax_d.text(hi + 0.012, yi, f"{sign}{dp:.3f}", va="center", ha="left",
-                  fontsize=4.65, fontweight="bold" if lo > 0 else "normal", color=col)
+                  fontsize=4.65, fontweight="bold" if lo > 0 else "normal", color=PAL["ink"])
 
     ax_d.set_yticks(yd)
     ax_d.set_yticklabels([r[0] for r in boot_rows], fontsize=4.95)
@@ -279,7 +293,7 @@ def main() -> None:
         (
             "b)",
             "Programmed target-binding loop precision–recall curves across 149,738 post-correction genomic sites stratified into four 4-bp (left) and "
-            "four 7-bp (right) right-target guides. Both ThermoSpan modes (solid blue, 11-bp default; solid emerald, opt-in zero-parameter 14-bp "
+            "four 7-bp (right) right-target guides. Both ThermoSpan modes (solid slate-blue, 11-bp default; solid sage, opt-in zero-parameter 14-bp "
             "extension) outperform 14-mer Levenshtein, mononucleotide and BridgeEvaluator 11-mer on 4-bp right-target guides (11-bp: 0.148 pooled / "
             "0.238 macro; 14-bp: 0.195 / 0.242 versus 0.095 / 0.105 14-mer Levenshtein and 0.044 / 0.083 BridgeEvaluator) and lead all-eight "
             "macro-averaged precision (0.277 / 0.307 versus 0.165 and 0.117). On 7-bp right-target guides, ThermoSpan 14-bp lifts pooled AUPRC from "

@@ -8,6 +8,7 @@ import pathlib
 import sys
 
 import matplotlib.gridspec as gridspec
+import matplotlib.patheffects as pe
 from matplotlib.patches import FancyBboxPatch
 import numpy as np
 
@@ -88,7 +89,7 @@ def main() -> None:
         (ax_ad, "donor_anatomy", "Donor frozen weights", PAL["donor"], offsets_d, (-1.22, 0.02)),
     ]:
         fs.clean_ax(ax, grid="both")
-        ax.set_title(title, fontsize=6.4, fontweight="bold", color=accent, pad=3.0, loc="left")
+        ax.set_title(title, fontsize=6.4, fontweight="bold", color=PAL["ink"], pad=3.0, loc="left")
         tbl = mech[key]["mm12_chemistry_table"]
         corrs = mech[key]["uv_melting_correlations"]
         rho_s = corrs["hero_w_eff_vs_neg_sugimoto2000"]["spearman_rho"]
@@ -114,9 +115,12 @@ def main() -> None:
             ax.scatter([x_s], [w], s=26, marker="o", color=col, edgecolor=PAL["white"], lw=0.45, zorder=5)
             dx, dy = offs[pair]
             lbl = format_rna_dna_pair(pair)
+            # Thin surface halo keeps pair labels legible where they cross the OLS trend
+            # guide or a Watkins connector in the crowded purine-purine cluster.
             ax.text(x_s + dx, w + dy, lbl, fontsize=4.65,
                     fontweight="bold" if pair in ("rG:dT", "rT:dG", "rC:dC") else "normal",
-                    color=col, ha="left" if dx >= 0 else "right", va="center", zorder=6)
+                    color=PAL["ink"], ha="left" if dx >= 0 else "right", va="center", zorder=6,
+                    path_effects=[pe.withStroke(linewidth=1.1, foreground=PAL["white"])])
 
         # OLS trend guide on Sugimoto (2000)
         z = np.polyfit(xs_s, ys, 1)
@@ -136,7 +140,7 @@ def main() -> None:
         ax.text(
             0.97, 0.96, corr_txt, transform=ax.transAxes,
             fontsize=4.35, color=PAL["ink"], ha="right", va="top",
-            bbox=dict(boxstyle="round,pad=0.18", fc=PAL["white"], ec=PAL["light_grey"], lw=0.45, alpha=0.94),
+            bbox=dict(boxstyle="round,pad=0.18", fc=PAL["white"], ec=PAL["hairline"], lw=0.45, alpha=0.94),
         )
         if ax is ax_at:
             ax.set_ylabel("Frozen mismatch weight (η units)", fontsize=fs.AXIS_LABEL_FS)
@@ -168,17 +172,17 @@ def main() -> None:
 
     # Domain colour bands along p1..p14
     bands = [
-        (0.55, 5.45, "#EBF5FB", PAL["hero"], "LTG / LDG\np1–p5"),
-        (5.55, 7.45, "#E8F8F2", PAL["hero_ext14"], "HSG\np6–p7"),
-        (7.55, 9.45, "#FEF3C7", PAL["full14"], "CT core\np8–p9"),
-        (9.55, 11.45, "#F3E8FF", PAL["donor"], "RTG/RDG\np10–11"),
-        (11.55, 14.45, "#F3F4F6", PAL["mid_grey"], "Ext. arm\np12–14"),
+        (0.55, 5.45, PAL["tint_slate"], "LTG / LDG\np1–p5"),
+        (5.55, 7.45, PAL["tint_sage"], "HSG\np6–p7"),
+        (7.55, 9.45, PAL["tint_ochre"], "CT core\np8–p9"),
+        (9.55, 11.45, PAL["tint_plum"], "RTG/RDG\np10–11"),
+        (11.55, 14.45, PAL["neutral_band"], "Ext. arm\np12–14"),
     ]
-    for x0, x1, fc, ec, lbl in bands:
+    for x0, x1, fc, lbl in bands:
         rect = FancyBboxPatch(
             (x0, 0.30), x1 - x0, 2.75,
             boxstyle="round,pad=0.04,rounding_size=0.18",
-            facecolor=fc, edgecolor=ec, lw=0.65,
+            facecolor=fc, edgecolor="none", lw=0,
         )
         ax_b_top.add_patch(rect)
         ax_b_top.text((x0 + x1) / 2.0, 1.68, lbl, fontsize=4.45, fontweight="bold",
@@ -189,7 +193,7 @@ def main() -> None:
         (1.0, 3.10, 0.45, 9.5, "Y264/M265/M268\nouter wedge (p1)", PAL["ink"], "left"),
         (4.0, 3.10, 4.0, 5.4, "TBL G53\nrG·dT (p4)", PAL["hero"], "center"),
         (6.5, 3.10, 6.2, 9.5, "HSG ratchet\nA81–U82 / G166–U167", PAL["hero_ext14"], "center"),
-        (8.5, 3.10, 8.2, 5.4, "RuvC core\nG63/A61/N84", "#92400E", "center"),
+        (8.5, 3.10, 8.2, 5.4, "RuvC core\nG63/A61/N84", PAL["full14"], "center"),
         (9.5, 3.10, 9.9, 9.5, "Cleavage p9–10\nS241 + DEDD", PAL["fail"], "center"),
         (11.0, 3.10, 12.1, 5.4, "DBL U159–160\nbulge (p11)", PAL["donor"], "center"),
         (12.0, 3.10, 14.62, 9.5, "DBL G161 (p12)\n& wedge (p14)", PAL["muted"], "right"),
@@ -198,8 +202,8 @@ def main() -> None:
         ax_b_top.plot([xpin, xpin], [y0, ytxt - 1.1], color=col, lw=0.62, alpha=0.82)
         ax_b_top.scatter([xpin], [y0], s=8, color=col, zorder=5)
         ax_b_top.text(xtxt, ytxt, txt, fontsize=4.15, fontweight="bold",
-                      color=col, ha=ha, va="center",
-                      bbox=dict(boxstyle="round,pad=0.10", fc=PAL["white"], ec=col, lw=0.38, alpha=0.95))
+                      color=PAL["ink"], ha=ha, va="center",
+                      bbox=dict(boxstyle="round,pad=0.10", fc=PAL["white"], ec=col, lw=0.50, alpha=0.95))
     # Explicit pin from p14 outer wedge up to the p12/p14 label
     ax_b_top.plot([14.0, 14.0], [3.10, 8.3], color=PAL["muted"], lw=0.62, alpha=0.82)
     ax_b_top.scatter([14.0], [3.10], s=8, color=PAL["muted"], zorder=5)
@@ -214,8 +218,8 @@ def main() -> None:
 
     # Shade invariant CT core (p8-p9) and extended right arm (p12-p14)
     for ax_sub in (ax_b_mid, ax_b_bot):
-        ax_sub.axvspan(7.55, 9.45, color="#FEF3C7", alpha=0.45, zorder=0)
-        ax_sub.axvspan(11.55, 14.55, color="#F3F4F6", alpha=0.75, zorder=0)
+        ax_sub.axvspan(7.55, 9.45, color=PAL["tint_ochre"], alpha=0.65, zorder=0)
+        ax_sub.axvspan(11.55, 14.55, color=PAL["neutral_band"], alpha=0.75, zorder=0)
 
     # Plot left segment (p1..p7) and right segment (p10..p11) separately so line doesn't cross CT core
     left_mask = p_coords <= 7
@@ -232,7 +236,7 @@ def main() -> None:
     ax_b_mid.set_xticklabels([])
     ax_b_mid.set_ylabel("Mismatch Δy", fontsize=fs.AXIS_LABEL_FS - 0.5)
     ax_b_mid.text(13.05, -0.78, "Unvaried in\n11-bp screen", fontsize=4.4, fontstyle="italic",
-                  color=PAL["muted"], ha="center", va="center")
+                  color=PAL["ink"], ha="center", va="center")
     ax_b_mid.legend(loc="lower left", fontsize=4.7, ncol=2, handletextpad=0.22, columnspacing=0.6, borderaxespad=0.1)
 
     # Bottom: Positional local unpairedness weight (diverging stems + dots, zero bar charts)
@@ -246,7 +250,7 @@ def main() -> None:
     ax_b_bot.scatter(p_coords - 0.17, t_punp, s=15, color=PAL["target"], edgecolor=PAL["white"], lw=0.35, zorder=5)
     ax_b_bot.scatter(p_coords + 0.17, d_punp, s=15, marker="s", color=PAL["donor"], edgecolor=PAL["white"], lw=0.35, zorder=5)
     ax_b_bot.annotate("Sign flip\nat bulge", xy=(11.17, 0.022), xytext=(13.05, 0.014),
-                      fontsize=4.4, fontweight="bold", color=PAL["donor"], ha="center", va="center",
+                      fontsize=4.4, fontweight="bold", color=PAL["ink"], ha="center", va="center",
                       arrowprops=dict(arrowstyle="->", color=PAL["donor"], lw=0.6))
     ax_b_bot.set_xlim(0.3, 14.7)
     ax_b_bot.set_ylim(-0.095, 0.035)
@@ -278,8 +282,8 @@ def main() -> None:
     d_act = np.array([r["frac_above_1cpm"] for r in d_dec]) * 100.0
 
     # Shaded optimum (~5-6.5 kcal/mol) and high-occlusion cliff (> 8 kcal/mol)
-    ax_c.axvspan(5.0, 6.5, color="#E8F8F2", alpha=0.75, zorder=0)
-    ax_c.axvspan(8.0, 12.6, color="#FDECEC", alpha=0.55, zorder=0)
+    ax_c.axvspan(5.0, 6.5, color=PAL["tint_sage"], alpha=0.80, zorder=0)
+    ax_c.axvspan(8.0, 12.6, color=PAL["tint_fail"], alpha=0.65, zorder=0)
     ax_c.axvline(5.0, color=PAL["hero_ext14"], lw=0.65, linestyle=":", zorder=1)
     ax_c.axvline(8.0, color=PAL["fail"], lw=0.75, linestyle="--", zorder=1)
 
@@ -293,22 +297,22 @@ def main() -> None:
     ax_c.plot(d_x, d_yp, "--s", color=PAL["donor"], lw=1.0, ms=3.0, markerfacecolor=PAL["white"], markeredgecolor=PAL["donor"],
               alpha=0.85, label="Donor predicted", zorder=4)
 
-    ax_c.text(5.75, 1.38, "Optimum\n5–6.5", fontsize=4.85, fontweight="bold", color=PAL["hero_ext14"], ha="center", va="top")
-    ax_c.text(10.25, 1.38, "High-occlusion cliff\n(> 8 kcal/mol)", fontsize=4.85, fontweight="bold", color=PAL["fail"], ha="center", va="top")
+    ax_c.text(5.75, 1.38, "Optimum\n5–6.5", fontsize=4.85, fontweight="bold", color=PAL["ink"], ha="center", va="top")
+    ax_c.text(10.25, 1.38, "High-occlusion cliff\n(> 8 kcal/mol)", fontsize=4.85, fontweight="bold", color=PAL["ink"], ha="center", va="top")
 
     # Annotate Donor active fraction drop 75% -> 31% and Target peak -> cliff
     ax_c.annotate(
         f"Donor active: {d_act[0]:.0f}% → {d_act[-1]:.0f}%\nin top decile",
         xy=(d_x[-1], d_yo[-1]), xytext=(6.65, 0.54),
-        fontsize=4.75, fontweight="bold", color=PAL["donor"], ha="center", va="center",
-        bbox=dict(boxstyle="round,pad=0.16", fc=PAL["white"], ec=PAL["donor"], lw=0.45),
+        fontsize=4.75, fontweight="bold", color=PAL["ink"], ha="center", va="center",
+        bbox=dict(boxstyle="round,pad=0.16", fc=PAL["white"], ec=PAL["donor"], lw=0.55),
         arrowprops=dict(arrowstyle="->", color=PAL["donor"], lw=0.7),
     )
     ax_c.annotate(
         f"Target active:\n{t_act[5]:.0f}% → {t_act[-1]:.0f}%",
         xy=(t_x[-1], t_yo[-1]), xytext=(10.5, 1.03),
-        fontsize=4.65, color=PAL["target"], ha="center", va="center",
-        bbox=dict(boxstyle="round,pad=0.15", fc=PAL["white"], ec=PAL["target"], lw=0.45),
+        fontsize=4.65, color=PAL["ink"], ha="center", va="center",
+        bbox=dict(boxstyle="round,pad=0.15", fc=PAL["white"], ec=PAL["target"], lw=0.55),
         arrowprops=dict(arrowstyle="->", color=PAL["target"], lw=0.7),
     )
 
@@ -341,11 +345,11 @@ def main() -> None:
 
     ax_d1.text(0.50, t_iso - 0.045,
                f"Target loop (nt 34–98)\n+0.00004 kcal/mol\n0.0% > 1 kcal  •  r = 0.9999999",
-               ha="center", va="top", fontsize=4.35, color=PAL["target"], fontweight="bold")
+               ha="center", va="top", fontsize=4.35, color=PAL["ink"], fontweight="bold")
     ax_d1.text(0.50, d_177 + 0.042,
                f"Donor loop (nt 109–177)\n+{cis_d['mean_cis_cross_loop_penalty_kcal']:.3f} kcal/mol\n"
                f"{cis_d['frac_with_gt_1kcal_cis_penalty']*100:.1f}% > 1 kcal  •  r = {cis_d['corr_iso_vs_177']:.3f}",
-               ha="center", va="bottom", fontsize=4.35, color=PAL["donor"], fontweight="bold")
+               ha="center", va="bottom", fontsize=4.35, color=PAL["ink"], fontweight="bold")
 
     ax_d1.set_xticks([0.0, 1.0])
     ax_d1.set_xticklabels(["Isolated\ndomain", "Full\n177-nt"], fontsize=5.3)
@@ -355,7 +359,7 @@ def main() -> None:
     ax_d1.set_ylabel("Mean unfolding cost ΔG (kcal/mol)", fontsize=fs.AXIS_LABEL_FS - 0.15)
     ax_d1.set_title("177-nt vs isolated domain", fontsize=5.8, fontstyle="italic", color=PAL["ink"], pad=3.0, loc="left")
     ax_d1.text(0.03, 0.96, "Bare RNA folding\n(pre-RNP loading)", transform=ax_d1.transAxes,
-               fontsize=4.35, fontstyle="italic", color=PAL["muted"], ha="left", va="top")
+               fontsize=4.35, fontstyle="italic", color=PAL["ink"], ha="left", va="top")
 
     # d2: Guo et al. (2026) post-Csy4 split domain folding (paired cleavage trajectory)
     fs.clean_ax(ax_d2, grid="y")
@@ -390,13 +394,13 @@ def main() -> None:
         y_lbl_off = 5.5 if xi != 2 else -7.0
         va_lbl = "bottom" if xi != 2 else "top"
         ax_d2.text(xi, mval + y_lbl_off, f"{float(np.mean(vals)):.0f}",
-                   ha="center", va=va_lbl, fontsize=4.7, fontweight="bold", color=col)
+                   ha="center", va=va_lbl, fontsize=4.7, fontweight="bold", color=PAL["ink"])
 
     ax_d2.annotate(
         f"Csy4 split relieves\nprecursor fold\n(Delete-2bp: {del2_fc:.2f}×)",
         xy=(2.35, 58), xytext=(2.58, 117),
-        fontsize=4.45, fontweight="bold", color=PAL["hero_ext14"], ha="center", va="center",
-        bbox=dict(boxstyle="round,pad=0.16", fc="#E8F8F2", ec=PAL["hero_ext14"], lw=0.45),
+        fontsize=4.45, fontweight="bold", color=PAL["ink"], ha="center", va="center",
+        bbox=dict(boxstyle="round,pad=0.16", fc=PAL["white"], ec=PAL["hero_ext14"], lw=0.55),
         arrowprops=dict(arrowstyle="->", color=PAL["hero_ext14"], lw=0.65),
     )
     ax_d2.set_xticks(xg)
@@ -435,8 +439,8 @@ def main() -> None:
         ),
         (
             "c)",
-            "Matched-guide decile profiles across full-length 177-nt loop-unfolding cost showing a pronounced optimum near 5–6.5 kcal/mol (green band) "
-            "followed by a steep high-occlusion cliff above 8 kcal/mol (red band; Donor active fraction above 1 CPM drops from 75% to 31% in the top decile), "
+            "Matched-guide decile profiles across full-length 177-nt loop-unfolding cost showing a pronounced optimum near 5–6.5 kcal/mol (sage band) "
+            "followed by a steep high-occlusion cliff above 8 kcal/mol (terracotta band; Donor active fraction above 1 CPM drops from 75% to 31% in the top decile), "
             "closely tracked by frozen ThermoSpan predictions (dashed curves)."
         ),
         (

@@ -59,7 +59,7 @@ def main() -> None:
     ]
     mat_a = np.array([[r[key] for r in ordered] for _, key in row_specs], dtype=np.float64)
 
-    im = ax_a1.imshow(mat_a, cmap="YlGnBu", vmin=0.0, vmax=0.58, aspect="auto")
+    im = ax_a1.imshow(mat_a, cmap=fs.CMAP_AUTUMN_SEQ, vmin=0.0, vmax=0.58, aspect="auto")
 
     # Winning target-channel row (rows 0..3) in each column gets a bold gold/dark highlight box
     for col_i in range(mat_a.shape[1]):
@@ -79,8 +79,8 @@ def main() -> None:
     ax_a1.axhline(3.5, color=PAL["white"], lw=2.0, zorder=5)
     ax_a1.axhline(3.5, color=PAL["ink"], lw=0.75, zorder=6)
 
-    ax_a1.text(1.5, -0.66, "4-bp right-target guides", ha="center", va="bottom", fontsize=5.1, fontweight="bold", color=PAL["hero"])
-    ax_a1.text(5.5, -0.66, "7-bp right-target guides", ha="center", va="bottom", fontsize=5.1, fontweight="bold", color=PAL["hero_ext14"])
+    ax_a1.text(1.5, -0.66, "4-bp right-target guides", ha="center", va="bottom", fontsize=5.1, fontweight="bold", color=PAL["ink"])
+    ax_a1.text(5.5, -0.66, "7-bp right-target guides", ha="center", va="bottom", fontsize=5.1, fontweight="bold", color=PAL["ink"])
 
     ax_a1.set_xticks(range(len(ordered)))
     ax_a1.set_xticklabels([pretty_construct(r["construct"]) for r in ordered], fontsize=4.8)
@@ -114,8 +114,8 @@ def main() -> None:
         ax_a2.plot([0.0, 1.0], [v_pre, v_post], color=col, lw=1.65, linestyle=ls, zorder=3)
         ax_a2.scatter([0.0], [v_pre], s=22, marker="o", color=PAL["white"], edgecolor=col, lw=1.0, zorder=5)
         ax_a2.scatter([1.0], [v_post], s=26, marker="o", color=col, edgecolor=PAL["white"], lw=0.45, zorder=6)
-        ax_a2.text(-0.07, v_pre, f"{v_pre:.3f}", ha="right", va="center", fontsize=4.5, color=PAL["muted"])
-        ax_a2.text(1.07, v_post, f"{v_post:.3f}  {lbl}", ha="left", va="center", fontsize=4.55, fontweight="bold", color=col)
+        ax_a2.text(-0.07, v_pre, f"{v_pre:.3f}", ha="right", va="center", fontsize=4.5, color=PAL["ink"])
+        ax_a2.text(1.07, v_post, f"{v_post:.3f}  {lbl}", ha="left", va="center", fontsize=4.55, fontweight="bold", color=PAL["ink"])
 
     ax_a2.set_xticks([0.0, 1.0])
     ax_a2.set_xticklabels(["Before fix\n(4 leaked)", "After fix\n(0 leaked)"], fontsize=4.95)
@@ -157,9 +157,9 @@ def main() -> None:
 
         if row["variant"] in ("Delete-2bp", "Retain-6bp", "Retain-2bp", "Retain-0bp", "Delete-R2-2bp"):
             ax_b.text(max(max(reps), mfc) + 0.09, yi, f"{mfc:.2f}×", va="center", ha="left", fontsize=4.65,
-                      fontweight="bold" if row["variant"] == "Delete-2bp" else "normal", color=col)
+                      fontweight="bold" if row["variant"] == "Delete-2bp" else "normal", color=PAL["ink"])
         elif row["variant"] in ("Linker", "Delete-R1-2bp"):
-            ax_b.text(min(min(reps), mfc) - 0.06, yi, f"{mfc:.2f}×", va="center", ha="right", fontsize=4.4, color=PAL["muted"])
+            ax_b.text(min(min(reps), mfc) - 0.06, yi, f"{mfc:.2f}×", va="center", ha="right", fontsize=4.4, color=PAL["ink"])
 
     ax_b.set_yticks(yb)
     ax_b.set_yticklabels([r["variant"].replace("-", " ") for r in stems], fontsize=4.95)
@@ -196,7 +196,7 @@ def main() -> None:
         mat[i, 2] = r2d["spearman_m0_b54"]
         mat[i, 3] = r2f["spearman_m0_b54"]
 
-    ax_c1.imshow(mat, cmap="RdBu_r", vmin=-0.85, vmax=0.85, aspect="auto")
+    ax_c1.imshow(mat, cmap=fs.CMAP_SLATE_TERRA_DIV, vmin=-0.85, vmax=0.85, aspect="auto")
     for i in range(mat.shape[0]):
         for j in range(mat.shape[1]):
             val = mat[i, j]
@@ -215,7 +215,7 @@ def main() -> None:
         ax_c1.spines[sp].set_color(PAL["ink"])
     ax_c1.set_title("Human loci Spearman ρ (n = 8)", fontsize=5.6, fontstyle="italic", color=PAL["ink"], pad=3.0, loc="left")
     ax_c1.text(0.5, -0.20, "*177-nt core proxy for 280-nt split scaffold", transform=ax_c1.transAxes,
-               fontsize=4.35, fontstyle="italic", color=PAL["muted"], ha="center", va="top")
+               fontsize=4.35, fontstyle="italic", color=PAL["ink"], ha="center", va="top")
 
     # c2: OXA1L GUIDE-seq AUROC as chance-anchored (0.50) lollipop
     fs.clean_ax(ax_c2, grid="y")
@@ -226,15 +226,15 @@ def main() -> None:
     ]
     xo = np.arange(len(oxa_items)).astype(float)
     ax_c2.axhline(0.50, color=PAL["fail"], lw=0.9, linestyle="--", zorder=2)
-    ax_c2.axhspan(0.35, 0.50, color="#FDECEC", alpha=0.40, zorder=0)
+    ax_c2.axhspan(0.35, 0.50, color=PAL["tint_fail"], alpha=0.55, zorder=0)
     for xi, (lbl, au, col) in zip(xo, oxa_items):
         ax_c2.plot([xi, xi], [0.50, au], color=col, lw=2.0, alpha=0.85, zorder=3)
         ax_c2.scatter([xi], [au], s=36, color=col, edgecolor=PAL["white"], lw=0.55, zorder=5)
-        ax_c2.text(xi, au + 0.025, f"{au:.3f}", ha="center", va="bottom", fontsize=4.75, fontweight="bold", color=col)
+        ax_c2.text(xi, au + 0.025, f"{au:.3f}", ha="center", va="bottom", fontsize=4.75, fontweight="bold", color=PAL["ink"])
     ax_c2.text(1.0, 0.96, "No CT-core motif\nenrichment above\nno-guide control", ha="center", va="top",
-               fontsize=4.35, fontstyle="italic", color=PAL["muted"],
-               bbox=dict(boxstyle="round,pad=0.14", fc="#F8FAFC", ec=PAL["light_grey"], lw=0.4))
-    ax_c2.text(2.42, 0.48, "0.50 chance", ha="right", va="top", fontsize=4.25, color=PAL["fail"], fontstyle="italic")
+               fontsize=4.35, fontstyle="italic", color=PAL["ink"],
+               bbox=dict(boxstyle="round,pad=0.14", fc=PAL["panel_bg"], ec="none", lw=0))
+    ax_c2.text(2.42, 0.48, "0.50 chance", ha="right", va="top", fontsize=4.25, color=PAL["ink"], fontstyle="italic")
     ax_c2.set_xticks(xo)
     ax_c2.set_xticklabels([x[0] for x in oxa_items], fontsize=4.8)
     ax_c2.set_xlim(-0.52, 2.52)

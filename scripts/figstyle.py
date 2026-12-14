@@ -25,6 +25,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.lines as mlines
 from matplotlib.backends.backend_agg import FigureCanvasAgg
+from matplotlib.colors import LinearSegmentedColormap
 import numpy as np
 
 # Physical geometry constants
@@ -47,47 +48,75 @@ ANNOT_FS = 5.8
 PANEL_LETTER_FS = 9.0
 PANEL_SUBTITLE_FS = 6.8
 
-# Semantic CVD-safe colour palette (bound consistently across all figures)
+# Semantic CVD-safe muted autumnal colour palette (bound consistently across all figures)
 PAL = {
     # Neutral inks & hairlines
-    "ink": "#1A1D24",
-    "muted": "#525A68",
-    "slate": "#64748B",
-    "light_grey": "#DCE1E8",
-    "mid_grey": "#9AA3B2",
+    "ink": "#1F1E1C",
+    "muted": "#5E5A54",
+    "slate": "#6C7680",
+    "light_grey": "#E2DDD6",
+    "mid_grey": "#A39D95",
     "hairline": "#BDBDBD",
-    "panel_bg": "#F8FAFC",
+    "panel_bg": "#F7F4EE",
     "white": "#FFFFFF",
 
-    # Hero & model colours (Okabe-Ito / Tol CVD-safe)
-    "hero": "#0072B2",        # Deep royal blue: ThermoSpan (11-bp)
-    "hero_light": "#56B4E9",  # Sky blue tint
-    "hero_ext14": "#009E73",  # Emerald teal: Opt-in 14-bp biophysical extension
-    "hero_tscale": "#117733", # Forest green: 14-bp target-slope scaling
-    "m0": "#64748B",          # Cool slate grey: Mononucleotide baseline
-    "gbdt": "#D55E00",        # Burnt vermilion: 455-feature gradient-boosted trees
-    "be": "#882255",          # Deep plum: BridgeEvaluator (RNAforester / 11-mer Lev)
-    "crispr": "#CC79A7",      # Muted rose/orchid: CRISPRoff-adapted physical dG
-    "full14": "#E69F00",      # Warm amber gold: 14-mer Levenshtein baseline
-    "designer": "#94A3B8",    # Light cool grey: BridgeRNADesigner rules
+    # Hero & model colours (washed-out autumnal CVD-safe)
+    "hero": "#48748C",        # Washed-out slate-teal blue: ThermoSpan (11-bp)
+    "hero_light": "#9DB7C4",  # Misty slate-blue tint
+    "hero_ext14": "#5E8C71",  # Dusty sage green: Opt-in 14-bp biophysical extension
+    "hero_tscale": "#3E6650", # Deep muted moss green: 14-bp target-slope scaling
+    "m0": "#7A746C",          # Warm taupe-stone: Mononucleotide baseline
+    "gbdt": "#B86B43",        # Muted burnt sienna / terracotta: 455-feature GBDT
+    "be": "#7B4453",          # Muted burgundy-plum: BridgeEvaluator (RNAforester / 11-mer Lev)
+    "crispr": "#B68590",      # Dusty rose-mauve: CRISPRoff-adapted physical dG
+    "full14": "#C49545",      # Warm muted ochre / harvest amber: 14-mer Levenshtein baseline
+    "designer": "#A6A098",    # Warm light stone: BridgeRNADesigner rules
 
     # Loop / screen colours
-    "target": "#0072B2",      # Deep royal blue: Target (TBL)
-    "donor": "#6A3D9A",       # Deep violet-purple: Donor (DBL)
-    "donor_light": "#B39DDB", # Soft lavender tint
+    "target": "#48748C",      # Washed-out slate-teal blue: Target (TBL)
+    "donor": "#7C607E",       # Muted mauve-plum: Donor (DBL)
+    "donor_light": "#C2B1C3", # Soft washed mauve tint
 
     # Mismatch strata colours
-    "mm0": "#0072B2",         # Matched guides
-    "mm1": "#D55E00",         # Single mismatches
-    "mm2": "#6A3D9A",         # Double mismatches
-    "ctrl": "#94A3B8",        # Negative controls
+    "mm0": "#48748C",         # Matched guides
+    "mm1": "#B86B43",         # Single mismatches
+    "mm2": "#7C607E",         # Double mismatches
+    "ctrl": "#A6A098",        # Negative controls
 
-    # Status / governance semantic accents
-    "pass": "#009E73",
-    "fail": "#C0392B",
-    "warn": "#D97706",
-    "neutral_band": "#EEF2F6",
+    # Status / governance semantic accents & soft single-cue tints
+    "pass": "#5E8C71",
+    "fail": "#A95046",
+    "warn": "#C49545",
+    "neutral_band": "#EFECE6",
+    "tint_slate": "#EDF2F4",
+    "tint_sage": "#EDF2EE",
+    "tint_ochre": "#F6EFE0",
+    "tint_terra": "#F6ECE6",
+    "tint_fail": "#F5EAE7",
+    "tint_plum": "#F2EDF2",
 }
+
+# Muted autumnal colormaps (sequential & zero-centered diverging)
+CMAP_PLUM_SEQ = LinearSegmentedColormap.from_list(
+    "autumn_plum_seq",
+    ["#F7F4EE", "#D7C9D6", "#9D809E", "#5A3F5C"],
+)
+CMAP_AUTUMN_SEQ = LinearSegmentedColormap.from_list(
+    "autumn_seq",
+    [(0.0, "#F7F3EA"), (0.34, "#E2C999"), (0.55, "#C1986B"), (0.66, "#8D513A"), (1.0, "#4B291E")],
+)
+CMAP_SLATE_TERRA_DIV = LinearSegmentedColormap.from_list(
+    "slate_terra_div",
+    [
+        (0.00, "#385368"),
+        (0.22, "#5E7B91"),
+        (0.36, "#B2C1CD"),
+        (0.50, "#F7F4EE"),
+        (0.64, "#DBB4A1"),
+        (0.78, "#AA644F"),
+        (1.00, "#7D3729"),
+    ],
+)
 
 WS_ROOT = pathlib.Path(__file__).resolve().parent.parent
 REPO_ROOT = WS_ROOT

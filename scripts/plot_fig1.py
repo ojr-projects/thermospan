@@ -81,18 +81,18 @@ def draw_panel_a_schematic(ax) -> None:
     box_c = FancyBboxPatch(
         (0.8, 67.5), 98.4, 30.5,
         boxstyle="round,pad=0.5,rounding_size=2.0",
-        facecolor="#F8F9FB", edgecolor=PAL["light_grey"], linewidth=0.7,
+        facecolor=PAL["panel_bg"], edgecolor="none", linewidth=0,
     )
     ax.add_patch(box_c)
     ax.text(3.0, 96.2, "CRISPR–Cas9: single-strand displaced R-loop", fontsize=6.1,
-            fontweight="bold", color=PAL["muted"], va="top", ha="left")
+            fontweight="bold", color=PAL["ink"], va="top", ha="left")
 
     # Top DNA strand (displaced ssDNA bubble)
     xs_top = np.linspace(14, 86, 80)
     ys_top = np.where((xs_top > 30) & (xs_top < 70),
                       79.2 + 5.8 * np.sin(np.pi * (xs_top - 30) / 40.0), 79.2)
     ax.plot(xs_top, ys_top, color=PAL["slate"], lw=1.3, solid_capstyle="round")
-    ax.text(50, 86.2, "Displaced non-target ssDNA", fontsize=5.15, color=PAL["muted"],
+    ax.text(50, 86.2, "Displaced non-target ssDNA", fontsize=5.15, color=PAL["ink"],
             ha="center", va="bottom", fontstyle="italic")
 
     # Bottom DNA strand + single sgRNA strand hybridised
@@ -100,21 +100,21 @@ def draw_panel_a_schematic(ax) -> None:
     ax.plot([31, 69], [76.2, 76.2], color=PAL["crispr"], lw=1.75, solid_capstyle="round")
     for xtick in np.linspace(33, 67, 13):
         ax.plot([xtick, xtick], [73.4, 75.8], color=PAL["crispr"], lw=0.65, alpha=0.85)
-    ax.text(28.5, 76.2, "sgRNA", fontsize=5.3, fontweight="bold", color=PAL["crispr"], ha="right", va="center")
-    ax.text(87.2, 79.2, "3′", fontsize=4.9, color=PAL["muted"], va="center")
-    ax.text(87.2, 73.0, "5′", fontsize=4.9, color=PAL["muted"], va="center")
+    ax.text(28.5, 76.2, "sgRNA", fontsize=5.3, fontweight="bold", color=PAL["ink"], ha="right", va="center")
+    ax.text(87.2, 79.2, "3′", fontsize=4.9, color=PAL["ink"], va="center")
+    ax.text(87.2, 73.0, "5′", fontsize=4.9, color=PAL["ink"], va="center")
     ax.text(50, 68.4, "One RNA:DNA hybrid  •  one displaced strand", fontsize=5.15,
-            color=PAL["muted"], ha="center", va="bottom")
+            color=PAL["ink"], ha="center", va="bottom")
 
     # --- Middle box: IS621 dual-strand internal-loop pairing ---
     box_i = FancyBboxPatch(
         (0.8, 21.5), 98.4, 43.0,
         boxstyle="round,pad=0.5,rounding_size=2.0",
-        facecolor="#F2F7FB", edgecolor=PAL["hero_light"], linewidth=0.8,
+        facecolor=PAL["tint_slate"], edgecolor="none", linewidth=0,
     )
     ax.add_patch(box_i)
     ax.text(3.0, 63.0, "IS621 bridge RNA: simultaneous dual-strand pairing", fontsize=6.1,
-            fontweight="bold", color=PAL["hero"], va="top", ha="left")
+            fontweight="bold", color=PAL["ink"], va="top", ha="left")
 
     # DNA top strand (5'->3') and bottom strand (3'->5') unwound around central CT core
     ax.plot([8, 20], [49.0, 49.0], color=PAL["slate"], lw=1.25)
@@ -132,11 +132,11 @@ def draw_panel_a_schematic(ax) -> None:
     core_rect = FancyBboxPatch(
         (51.8, 30.0), 8.8, 23.8,
         boxstyle="round,pad=0.2,rounding_size=1.2",
-        facecolor="#FEF3C7", edgecolor=PAL["full14"], linewidth=0.75, zorder=2,
+        facecolor=PAL["tint_ochre"], edgecolor="none", linewidth=0, zorder=2,
     )
     ax.add_patch(core_rect)
     ax.text(56.2, 41.9, "CT\ncore\np8–p9", fontsize=4.95, fontweight="bold",
-            color="#92400E", ha="center", va="center", zorder=4)
+            color=PAL["ink"], ha="center", va="center", zorder=4)
 
     # Left arm: bottom strand RNA:DNA hybrid (LTG/LDG p1-p5 + HSG p6-p7)
     ax.plot([21.5, 41.0], [36.0, 36.0], color=PAL["hero"], lw=2.0, solid_capstyle="round", zorder=3)
@@ -145,10 +145,10 @@ def draw_panel_a_schematic(ax) -> None:
         ax.plot([xtick, xtick], [32.2, 35.6], color=PAL["hero"], lw=0.75, zorder=3)
     for xtick in [44.8, 48.6]:
         ax.plot([xtick, xtick], [32.2, 35.6], color=PAL["hero_ext14"], lw=0.85, zorder=3)
-    ax.text(31.2, 38.0, "LTG / LDG", fontsize=5.1, fontweight="bold", color=PAL["hero"], ha="center", va="bottom")
-    ax.text(31.2, 29.8, "p1–p5", fontsize=4.85, color=PAL["muted"], ha="center", va="top")
-    ax.text(46.7, 38.0, "HSG", fontsize=5.1, fontweight="bold", color=PAL["hero_ext14"], ha="center", va="bottom")
-    ax.text(46.7, 29.8, "p6–p7", fontsize=4.85, color=PAL["hero_ext14"], ha="center", va="top")
+    ax.text(31.2, 38.0, "LTG / LDG", fontsize=5.1, fontweight="bold", color=PAL["ink"], ha="center", va="bottom")
+    ax.text(31.2, 29.8, "p1–p5", fontsize=4.85, color=PAL["ink"], ha="center", va="top")
+    ax.text(46.7, 38.0, "HSG", fontsize=5.1, fontweight="bold", color=PAL["ink"], ha="center", va="bottom")
+    ax.text(46.7, 29.8, "p6–p7", fontsize=4.85, color=PAL["ink"], ha="center", va="top")
 
     # Right arm: top strand RNA:DNA hybrid (RTG/RDG p10-p11 solid + p12-p14 dashed)
     ax.plot([61.8, 70.6], [47.8, 47.8], color=PAL["donor"], lw=2.0, solid_capstyle="round", zorder=3)
@@ -157,30 +157,30 @@ def draw_panel_a_schematic(ax) -> None:
         ax.plot([xtick, xtick], [48.2, 51.6], color=PAL["donor"], lw=0.85, zorder=3)
     for xtick in [73.8, 76.8, 79.8]:
         ax.plot([xtick, xtick], [48.2, 51.6], color=PAL["donor"], lw=0.65, alpha=0.65, linestyle=":", zorder=3)
-    ax.text(71.5, 45.4, "RTG / RDG", fontsize=5.1, fontweight="bold", color=PAL["donor"], ha="center", va="top")
-    ax.text(66.4, 53.5, "p10–11", fontsize=4.75, color=PAL["donor"], ha="center", va="bottom")
-    ax.text(77.2, 53.5, "p12–14", fontsize=4.75, color=PAL["muted"], ha="center", va="bottom")
+    ax.text(71.5, 45.4, "RTG / RDG", fontsize=5.1, fontweight="bold", color=PAL["ink"], ha="center", va="top")
+    ax.text(66.4, 53.5, "p10–11", fontsize=4.75, color=PAL["ink"], ha="center", va="bottom")
+    ax.text(77.2, 53.5, "p12–14", fontsize=4.75, color=PAL["ink"], ha="center", va="bottom")
 
     # Strand labels
-    ax.text(7.0, 49.0, "Top", fontsize=4.8, color=PAL["muted"], ha="right", va="center")
-    ax.text(7.0, 34.5, "Bot.", fontsize=4.8, color=PAL["muted"], ha="right", va="center")
-    ax.text(94.0, 49.0, "3′", fontsize=4.8, color=PAL["muted"], ha="left", va="center")
-    ax.text(94.0, 34.5, "5′", fontsize=4.8, color=PAL["muted"], ha="left", va="center")
+    ax.text(7.0, 49.0, "Top", fontsize=4.8, color=PAL["ink"], ha="right", va="center")
+    ax.text(7.0, 34.5, "Bot.", fontsize=4.8, color=PAL["ink"], ha="right", va="center")
+    ax.text(94.0, 49.0, "3′", fontsize=4.8, color=PAL["ink"], ha="left", va="center")
+    ax.text(94.0, 34.5, "5′", fontsize=4.8, color=PAL["ink"], ha="left", va="center")
     ax.text(50.0, 22.3, "177-nt bridge RNA internal loop pairs both DNA strands around CT",
-            fontsize=5.0, color=PAL["hero"], ha="center", va="bottom")
+            fontsize=5.0, color=PAL["ink"], ha="center", va="bottom")
 
     # --- Bottom compact architecture strip: 4 biophysical blocks -> eta -> g(eta) ---
     blocks = [
-        (1.0, 21.5, "177-nt loop\nunfolding", "#EBF5FB", PAL["hero"]),
-        (24.5, 22.5, "Dual-strand\nstacking", "#F3E8FF", PAL["donor"]),
-        (49.0, 22.0, "16-state\nmismatches", "#FEF3E7", PAL["gbdt"]),
-        (73.5, 25.5, "Latent index η\n→ spline g(η)", "#E8F8F2", PAL["hero_ext14"]),
+        (1.0, 21.5, "177-nt loop\nunfolding", PAL["tint_slate"]),
+        (24.5, 22.5, "Dual-strand\nstacking", PAL["tint_plum"]),
+        (49.0, 22.0, "16-state\nmismatches", PAL["tint_terra"]),
+        (73.5, 25.5, "Latent index η\n→ spline g(η)", PAL["tint_sage"]),
     ]
-    for x0, w, txt, fc, ec in blocks:
+    for x0, w, txt, fc in blocks:
         p = FancyBboxPatch(
             (x0, 2.0), w, 16.0,
             boxstyle="round,pad=0.35,rounding_size=1.5",
-            facecolor=fc, edgecolor=ec, linewidth=0.75,
+            facecolor=fc, edgecolor="none", linewidth=0,
         )
         ax.add_patch(p)
         ax.text(x0 + w / 2.0, 10.0, txt, fontsize=5.15, fontweight="bold",
@@ -223,7 +223,7 @@ def draw_panel_b_panorama(ax_t, ax_d, mm_t, y_t, mm_d, y_d, rep_qc, audit2, audi
         (ax_d, f"Donor × DBL (n = {n_tot:,})" if (n_tot := n_d_total) else "", n_d_total, mm_d, y_d, d_sb, d_r12, PAL["donor"]),
     ]:
         fs.clean_ax(ax, grid="y")
-        ax.set_title(screen_title, fontsize=6.5, fontweight="bold", color=accent, pad=3.5, loc="left")
+        ax.set_title(screen_title, fontsize=6.5, fontweight="bold", color=PAL["ink"], pad=3.5, loc="left")
 
         for idx, (mval, col) in enumerate(zip(strata_vals, strata_cols)):
             sub = y_arr[mm_arr == mval]
@@ -260,7 +260,7 @@ def draw_panel_b_panorama(ax_t, ax_d, mm_t, y_t, mm_d, y_d, rep_qc, audit2, audi
             ax.bar(idx, -z_h, bottom=-0.06, width=0.42, color=col, alpha=0.82, edgecolor=PAL["ink"], linewidth=0.45, zorder=3)
             ax.text(
                 idx, -0.06 - z_h - 0.08, f"{zero_frac * 100:.1f}%",
-                ha="center", va="top", fontsize=5.2, fontweight="bold", color=col,
+                ha="center", va="top", fontsize=5.2, fontweight="bold", color=PAL["ink"],
             )
 
             # Top annotation of reliability ceilings (2-rep SB vs single-rep r12^2)
@@ -268,8 +268,8 @@ def draw_panel_b_panorama(ax_t, ax_d, mm_t, y_t, mm_d, y_d, rep_qc, audit2, audi
                 lbl_c = f"SB {sb_vals[idx]:.2f}\nr²₁₂ {r12_vals[idx]:.2f}"
             else:
                 lbl_c = f"r²₁₂ {r12_vals[idx]:.2f}"
-            ax.text(idx, 3.68, lbl_c, ha="center", va="top", fontsize=4.85, color=PAL["muted"],
-                    bbox=dict(boxstyle="round,pad=0.16", fc="#F8FAFC", ec=PAL["light_grey"], lw=0.4))
+            ax.text(idx, 3.68, lbl_c, ha="center", va="top", fontsize=4.85, color=PAL["ink"],
+                    bbox=dict(boxstyle="round,pad=0.16", fc=PAL["panel_bg"], ec="none", lw=0))
 
         ax.axhline(0.0, color=PAL["ink"], lw=0.75, linestyle="-", zorder=3)
         ax.set_xticks([0, 1, 2])
@@ -279,7 +279,7 @@ def draw_panel_b_panorama(ax_t, ax_d, mm_t, y_t, mm_d, y_d, rep_qc, audit2, audi
         ax.set_yticks([0, 1, 2, 3])
         if ax is ax_t:
             ax.set_ylabel("Activity, log₁₀(CPM + 1)", fontsize=fs.AXIS_LABEL_FS)
-            ax.text(-0.50, -0.45, "Zero\nfloor", fontsize=5.0, fontweight="bold", color=PAL["muted"], ha="left", va="center")
+            ax.text(-0.50, -0.45, "Zero\nfloor", fontsize=5.0, fontweight="bold", color=PAL["ink"], ha="left", va="center")
         else:
             ax.set_yticklabels([])
 
@@ -322,28 +322,34 @@ def draw_panel_c_heuristics(ax_top, ax_bot, field_bl, audit2, audit3, cld319) ->
     markers = ["o", "s", "^"]
 
     ax_top.axvline(0.0, color=PAL["ink"], lw=0.75, linestyle="--", alpha=0.8)
-    ax_top.axvspan(-0.24, 0.0, color="#FDECEC", alpha=0.55, zorder=0)
+    ax_top.axvspan(-0.24, 0.0, color=PAL["tint_fail"], alpha=0.65, zorder=0)
 
     for yi, (lbl, t_vals, d_vals, col) in zip(y_pos, rows):
         # Target row (+0.16) and Donor row (-0.16): stem from 0.0 + split range + markers
         t_mean = float(np.mean(t_vals))
         d_mean = float(np.mean(d_vals))
-        ax_top.plot([0.0, t_mean], [yi + 0.16, yi + 0.16], color=PAL["target"], lw=1.15, alpha=0.65, zorder=3)
-        ax_top.plot([0.0, d_mean], [yi - 0.16, yi - 0.16], color=PAL["donor"], lw=1.15, alpha=0.65, zorder=3)
+        # Dot-and-range strip only: stems back to zero would read as bars and would let the
+        # 0.81 ThermoSpan rows swamp the small signed heuristic correlations that carry the point.
+        ax_top.plot([-0.26, 0.96], [yi + 0.16, yi + 0.16], color=PAL["light_grey"], lw=0.4,
+                    linestyle=(0, (1.0, 1.8)), zorder=1)
+        ax_top.plot([-0.26, 0.96], [yi - 0.16, yi - 0.16], color=PAL["light_grey"], lw=0.4,
+                    linestyle=(0, (1.0, 1.8)), zorder=1)
         if len(t_vals) > 1:
-            ax_top.plot([min(t_vals), max(t_vals)], [yi + 0.16, yi + 0.16], color=PAL["target"], lw=2.3, alpha=0.35, zorder=3)
-            ax_top.plot([min(d_vals), max(d_vals)], [yi - 0.16, yi - 0.16], color=PAL["donor"], lw=2.3, alpha=0.35, zorder=3)
+            ax_top.plot([min(t_vals), max(t_vals)], [yi + 0.16, yi + 0.16], color=PAL["target"],
+                        lw=1.9, alpha=0.5, solid_capstyle="round", zorder=3)
+            ax_top.plot([min(d_vals), max(d_vals)], [yi - 0.16, yi - 0.16], color=PAL["donor"],
+                        lw=1.9, alpha=0.5, solid_capstyle="round", zorder=3)
         for k, v in enumerate(t_vals):
             ax_top.scatter([v], [yi + 0.16], s=20, marker=markers[k], color=PAL["target"], edgecolor=PAL["white"], lw=0.45, zorder=5)
         for k, v in enumerate(d_vals):
             ax_top.scatter([v], [yi - 0.16], s=20, marker=markers[k], color=PAL["donor"], edgecolor=PAL["white"], lw=0.45, zorder=5)
 
     # Direct annotations
-    ax_top.text(-0.025, 2.34, "Negative on Target\n(−0.11 to −0.15)", fontsize=4.45, fontweight="bold",
-                color=PAL["fail"], ha="right", va="bottom")
-    ax_top.text(0.20, 1.80, "+0.12 to +0.16\n(Donor)", fontsize=4.8, color=PAL["donor"], ha="left", va="center")
-    ax_top.text(t_hero_rho + 0.025, 0.16, f"{t_hero_rho:.2f}", fontsize=5.2, fontweight="bold", color=PAL["target"], va="center")
-    ax_top.text(d_hero_rho + 0.025, -0.16, f"{d_hero_rho:.2f}", fontsize=5.2, fontweight="bold", color=PAL["donor"], va="center")
+    ax_top.text(-0.015, 2.40, "Negative on Target\n(−0.11 to −0.15)", fontsize=4.45, fontweight="bold",
+                color=PAL["ink"], ha="right", va="bottom")
+    ax_top.text(0.20, 1.80, "+0.12 to +0.16\n(Donor)", fontsize=4.8, color=PAL["ink"], ha="left", va="center")
+    ax_top.text(t_hero_rho + 0.025, 0.16, f"{t_hero_rho:.2f}", fontsize=5.2, fontweight="bold", color=PAL["ink"], va="center")
+    ax_top.text(d_hero_rho + 0.025, -0.16, f"{d_hero_rho:.2f}", fontsize=5.2, fontweight="bold", color=PAL["ink"], va="center")
 
     ax_top.set_yticks(y_pos)
     ax_top.set_yticklabels([r[0] for r in rows], fontsize=5.6)
@@ -381,27 +387,27 @@ def draw_panel_c_heuristics(ax_top, ax_bot, field_bl, audit2, audit3, cld319) ->
         ("ThermoSpan", dead_hero, PAL["hero"]),
     ]
     yb = np.arange(len(items_dead))[::-1].astype(float)
-    ax_bot.axvspan(dead_rand, 82.0, color="#FDECEC", alpha=0.45, zorder=0)
-    ax_bot.axvspan(0.0, dead_rand, color="#F0FDF4", alpha=0.35, zorder=0)
+    ax_bot.axvspan(dead_rand, 82.0, color=PAL["tint_fail"], alpha=0.55, zorder=0)
+    ax_bot.axvspan(0.0, dead_rand, color=PAL["tint_sage"], alpha=0.55, zorder=0)
     ax_bot.axvline(dead_rand, color=PAL["muted"], lw=0.85, linestyle="--", zorder=2)
 
     for yi, (lbl, val, col) in zip(yb, items_dead):
         if lbl == "Random guide":
             ax_bot.scatter([val], [yi], s=28, marker="D", color=PAL["white"], edgecolor=PAL["muted"], lw=1.1, zorder=5)
             ax_bot.text(val + 2.2, yi, f"{val:.1f}% (baseline)", va="center", ha="left", fontsize=5.0,
-                        fontstyle="italic", color=PAL["muted"])
+                        fontstyle="italic", color=PAL["ink"])
         else:
             ax_bot.plot([dead_rand, val], [yi, yi], color=col, lw=1.75, alpha=0.88, zorder=3)
             ax_bot.scatter([val], [yi], s=32, marker="o", color=col, edgecolor=PAL["white"], lw=0.55, zorder=5)
             if val > dead_rand:
-                ax_bot.text(val + 2.0, yi, f"{val:.1f}%", va="center", ha="left", fontsize=5.3, fontweight="bold", color=col)
+                ax_bot.text(val + 2.0, yi, f"{val:.1f}%", va="center", ha="left", fontsize=5.3, fontweight="bold", color=PAL["ink"])
             else:
                 # Place percentage cleanly to the left or right of dot depending on room
                 if val >= 15.0:
-                    ax_bot.text(val - 2.2, yi, f"{val:.1f}%", va="center", ha="right", fontsize=5.2, color=col)
+                    ax_bot.text(val - 2.2, yi, f"{val:.1f}%", va="center", ha="right", fontsize=5.2, color=PAL["ink"])
                 else:
                     ax_bot.text(val + 1.5, yi + 0.16, f"{val:.1f}%", va="bottom", ha="left", fontsize=5.2,
-                                fontweight="bold" if lbl == "ThermoSpan" else "normal", color=col)
+                                fontweight="bold" if lbl == "ThermoSpan" else "normal", color=PAL["ink"])
 
     ax_bot.set_yticks(yb)
     ax_bot.set_yticklabels([x[0] for x in items_dead], fontsize=5.5)
@@ -411,8 +417,8 @@ def draw_panel_c_heuristics(ax_top, ax_bot, field_bl, audit2, audit3, cld319) ->
     ax_bot.text(
         80.5, 0.15,
         f"BridgeRNADesigner rules:\nR² = {b0_t['r2_mm0']:.2f} (matched)",
-        fontsize=4.9, color=PAL["muted"], ha="right", va="bottom",
-        bbox=dict(boxstyle="round,pad=0.2", fc="#F8FAFC", ec=PAL["light_grey"], lw=0.45),
+        fontsize=4.9, color=PAL["ink"], ha="right", va="bottom",
+        bbox=dict(boxstyle="round,pad=0.2", fc=PAL["panel_bg"], ec="none", lw=0),
     )
 
 
@@ -438,14 +444,14 @@ def draw_panel_d_spline(ax_t, ax_d, go_models, v02_sum, mm_t, y_t, hero_t, mm_d,
 
     for ax, title, mdict, eta, mm_arr, y_arr, accent, mono_note, collapse_note in specs:
         fs.clean_ax(ax, grid="both")
-        ax.set_title(title, fontsize=6.4, fontweight="bold", color=accent, pad=3.0, loc="left")
+        ax.set_title(title, fontsize=6.4, fontweight="bold", color=PAL["ink"], pad=3.0, loc="left")
         sm = mdict["sim_model"]
         knots = list(sm["link"]["knots"])
         g_raw = list(sm["link"]["g_raw"])
         y_mean, y_std = float(sm["y_mean"]), float(sm["y_std"])
 
         # Shade sub-floor saturation zone
-        ax.axvspan(-3.0, -0.8, color="#F3F4F6", alpha=0.8, zorder=0)
+        ax.axvspan(-3.0, -0.8, color=PAL["neutral_band"], alpha=0.8, zorder=0)
 
         # Scatter stratified subsample (all mm=2, subsample mm=0/1)
         for mval, col, lbl, nmax, alph in [
@@ -475,21 +481,21 @@ def draw_panel_d_spline(ax_t, ax_d, go_models, v02_sum, mm_t, y_t, hero_t, mm_d,
         if ax is ax_t:
             ax.set_ylabel("Observed log₁₀(CPM + 1)", fontsize=fs.AXIS_LABEL_FS)
             ax.text(-2.50, 2.85, mono_note, fontsize=4.9, color=PAL["ink"], va="top", ha="left",
-                    bbox=dict(boxstyle="round,pad=0.2", fc=PAL["white"], ec=PAL["light_grey"], lw=0.45, alpha=0.92))
+                    bbox=dict(boxstyle="round,pad=0.2", fc=PAL["white"], ec=PAL["hairline"], lw=0.45, alpha=0.92))
             if collapse_note:
                 ax.annotate(
                     collapse_note, xy=(-1.55, 0.16), xytext=(-2.48, 1.55),
-                    fontsize=4.8, fontweight="bold", color=PAL["gbdt"], ha="left", va="center",
-                    bbox=dict(boxstyle="round,pad=0.18", fc="#FFF7ED", ec=PAL["gbdt"], lw=0.5),
+                    fontsize=4.8, fontweight="bold", color=PAL["ink"], ha="left", va="center",
+                    bbox=dict(boxstyle="round,pad=0.18", fc=PAL["white"], ec=PAL["gbdt"], lw=0.55),
                     arrowprops=dict(arrowstyle="->", color=PAL["gbdt"], lw=0.75, connectionstyle="arc3,rad=0.15"),
                 )
         else:
             ax.set_yticklabels([])
-            ax.text(-2.50, 3.45, mono_note, fontsize=4.9, color=PAL["donor"], va="top", ha="left",
-                    bbox=dict(boxstyle="round,pad=0.2", fc=PAL["white"], ec=PAL["light_grey"], lw=0.45, alpha=0.92))
+            ax.text(-2.50, 3.45, mono_note, fontsize=4.9, color=PAL["ink"], va="top", ha="left",
+                    bbox=dict(boxstyle="round,pad=0.2", fc=PAL["white"], ec=PAL["hairline"], lw=0.45, alpha=0.92))
             ax.annotate(
                 "Floor-censoring\nsaturation zone", xy=(-1.40, 0.14), xytext=(-1.22, 1.38),
-                fontsize=4.8, fontstyle="italic", color=PAL["muted"], ha="center", va="center",
+                fontsize=4.8, fontstyle="italic", color=PAL["ink"], ha="center", va="center",
                 arrowprops=dict(arrowstyle="->", color=PAL["muted"], lw=0.65),
             )
             h_leg = [
@@ -570,7 +576,7 @@ def main() -> None:
         ),
         (
             "c)",
-            "Performance of existing heuristic scorers. Top: Cleveland range-and-dot strip of matched-guide Spearman rank correlation across "
+            "Performance of existing heuristic scorers. Top: dot-and-range strip of matched-guide Spearman rank correlation across "
             "development (circles), frozen validation (squares) and frozen test (triangles) sets shows BridgeEvaluator native-fold similarity "
             "correlates negatively with Target activity (−0.11 to −0.15) despite weak positive correlation on Donor (+0.12 to +0.16), whereas "
             "unfitted CRISPRoff physical ΔG captures only modest rank signal relative to ThermoSpan. Bottom: random-anchored diverging lollipop "

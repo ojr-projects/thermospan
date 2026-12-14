@@ -81,7 +81,7 @@ def main() -> None:
     pair_xy = load_donor_rep_parity()
     if pair_xy is not None:
         x_pub, y_rec = pair_xy
-        hb = ax_a1.hexbin(x_pub, y_rec, gridsize=34, bins="log", cmap="Purples", mincnt=1, linewidths=0.15, zorder=2)
+        hb = ax_a1.hexbin(x_pub, y_rec, gridsize=34, bins="log", cmap=fs.CMAP_PLUM_SEQ, mincnt=1, linewidths=0.15, zorder=2)
     ax_a1.plot([0, 3.6], [0, 3.6], color=PAL["ink"], lw=0.8, linestyle="--", alpha=0.8, zorder=4)
     ax_a1.set_xlim(-0.1, 3.75)
     ax_a1.set_ylim(-0.1, 3.75)
@@ -92,8 +92,8 @@ def main() -> None:
     ax_a1.text(
         0.04, 0.95,
         f"n = {rep_qc['dev_n']:,} (100% dev.)\nPearson r = {rep_qc['parity_pearson_r']:.3f}\nSpearman ρ = {rep_qc['parity_spearman_rho']:.3f}",
-        transform=ax_a1.transAxes, fontsize=4.75, fontweight="bold", color=PAL["donor"], ha="left", va="top",
-        bbox=dict(boxstyle="round,pad=0.18", fc=PAL["white"], ec=PAL["donor"], lw=0.45, alpha=0.92),
+        transform=ax_a1.transAxes, fontsize=4.75, fontweight="bold", color=PAL["ink"], ha="left", va="top",
+        bbox=dict(boxstyle="round,pad=0.18", fc=PAL["white"], ec=PAL["donor"], lw=0.55, alpha=0.94),
     )
 
     # a2: Vertical Cleveland dumbbell from single-rep r12^2 -> 2-rep Spearman-Brown ceiling
@@ -105,8 +105,8 @@ def main() -> None:
 
     for xi, r12v, sbv in zip(xs, r12_vals, sb_vals):
         ax_a2.plot([xi, xi], [r12v, sbv], color=PAL["donor_light"], lw=2.2, zorder=3)
-        ax_a2.text(xi, r12v - 0.032, f"{r12v:.2f}", ha="center", va="top", fontsize=4.5, color=PAL["muted"])
-        ax_a2.text(xi, sbv + 0.030, f"{sbv:.2f}", ha="center", va="bottom", fontsize=4.65, fontweight="bold", color=PAL["donor"])
+        ax_a2.text(xi, r12v - 0.032, f"{r12v:.2f}", ha="center", va="top", fontsize=4.5, color=PAL["ink"])
+        ax_a2.text(xi, sbv + 0.030, f"{sbv:.2f}", ha="center", va="bottom", fontsize=4.65, fontweight="bold", color=PAL["ink"])
 
     ax_a2.scatter(xs, r12_vals, s=26, marker="o", color=PAL["white"], edgecolor=PAL["donor"], lw=1.05, zorder=5,
                   label="Single-rep. r²₁₂")
@@ -136,8 +136,8 @@ def main() -> None:
         (ax_bd, "donor", "Donor shifts", PAL["donor"]),
     ]:
         fs.clean_ax(ax, grid="x")
-        ax.set_title(title, fontsize=6.2, fontweight="bold", color=accent, pad=3.0, loc="left")
-        ax.axvspan(-0.20, 0.20, color="#EEF2F6", alpha=0.75, zorder=0)
+        ax.set_title(title, fontsize=6.2, fontweight="bold", color=PAL["ink"], pad=3.0, loc="left")
+        ax.axvspan(-0.20, 0.20, color=PAL["neutral_band"], alpha=0.75, zorder=0)
         ax.axvline(0.0, color=PAL["ink"], lw=0.7, linestyle="--", zorder=2)
 
         c_val = audit2["covariate_shape_shift_vs_dev"][scr]["covariates"]
@@ -159,7 +159,7 @@ def main() -> None:
                 x_lbl = -0.80 if s_v < 0 else 0.80
                 ax.text(x_lbl, yi + 0.34, f"{sign}{s_v:.2f} (KS {ks_v:.2f})",
                         ha="left" if s_v < 0 else "right", va="bottom",
-                        fontsize=4.2, fontweight="bold", color=PAL["fail"])
+                        fontsize=4.2, fontweight="bold", color=PAL["ink"])
 
         ax.set_yticks(yb)
         if scr == "target":
@@ -208,20 +208,20 @@ def main() -> None:
                           label="Half-sample refitted folds (10×)" if yi == 4 else None)
             ax_c1.scatter([full_rate], [yi], s=32, marker="o", color=col, edgecolor=PAL["white"], lw=0.55, zorder=6,
                           label="Full-dev. matched-size resamples" if yi == 4 else None)
-            ax_c1.text(half_rate - 2.5, yi, f"{half_rate:.0f}%", va="center", ha="right", fontsize=4.65, color=PAL["muted"])
-            ax_c1.text(full_rate + 2.5, yi, f"{full_rate:.0f}%", va="center", ha="left", fontsize=4.8, fontweight="bold", color=col)
+            ax_c1.text(half_rate - 2.5, yi, f"{half_rate:.0f}%", va="center", ha="right", fontsize=4.65, color=PAL["ink"])
+            ax_c1.text(full_rate + 2.5, yi, f"{full_rate:.0f}%", va="center", ha="left", fontsize=4.8, fontweight="bold", color=PAL["ink"])
         else:
             ax_c1.scatter([half_rate], [yi], s=38, marker="o", color=PAL["white"], edgecolor=col, lw=1.15, zorder=5,
                           label="Half-sample refitted folds (10×)" if yi == 4 else None)
             ax_c1.scatter([full_rate], [yi], s=22, marker="o", color=col, edgecolor=PAL["white"], lw=0.4, zorder=6,
                           label="Full-dev. matched-size resamples" if yi == 4 else None)
-            ax_c1.text(full_rate + 2.8, yi, f"{full_rate:.0f}% (both)", va="center", ha="left", fontsize=4.7, fontweight="bold", color=col)
+            ax_c1.text(full_rate + 2.8, yi, f"{full_rate:.0f}% (both)", va="center", ha="left", fontsize=4.7, fontweight="bold", color=PAL["ink"])
 
     ax_c1.annotate(
         "~26 half-sample\nDonor mm. families",
         xy=(50.0, 0.85), xytext=(24.0, 1.0),
-        fontsize=4.4, fontstyle="italic", color=PAL["donor"], ha="center", va="center",
-        bbox=dict(boxstyle="round,pad=0.14", fc="#F5F3FF", ec=PAL["donor"], lw=0.42),
+        fontsize=4.4, fontstyle="italic", color=PAL["ink"], ha="center", va="center",
+        bbox=dict(boxstyle="round,pad=0.14", fc=PAL["white"], ec=PAL["donor"], lw=0.55),
         arrowprops=dict(arrowstyle="->", color=PAL["donor"], lw=0.6),
     )
     ax_c1.text(81.5, -0.48, "80% target", fontsize=4.5, color=PAL["ink"], ha="left", va="bottom")
@@ -244,9 +244,9 @@ def main() -> None:
     ax_c2.plot(xf, d_fams, "-s", color=PAL["donor"], lw=1.75, ms=4.8, markeredgecolor=PAL["white"], markeredgewidth=0.5,
                label="Donor single mm.", zorder=4)
     for i in range(3):
-        ax_c2.text(xf[i], t_fams[i] * 1.15, f"{t_fams[i]}", ha="center", va="bottom", fontsize=4.85, fontweight="bold", color=PAL["target"])
-        ax_c2.text(xf[i], d_fams[i] * 0.84, f"{d_fams[i]}", ha="center", va="top", fontsize=4.85, fontweight="bold", color=PAL["donor"])
-    ax_c2.text(1.0, 95.0, "~10×–13× fewer\nDonor families", ha="center", va="center", fontsize=4.5, fontstyle="italic", color=PAL["muted"])
+        ax_c2.text(xf[i], t_fams[i] * 1.15, f"{t_fams[i]}", ha="center", va="bottom", fontsize=4.85, fontweight="bold", color=PAL["ink"])
+        ax_c2.text(xf[i], d_fams[i] * 0.84, f"{d_fams[i]}", ha="center", va="top", fontsize=4.85, fontweight="bold", color=PAL["ink"])
+    ax_c2.text(1.0, 95.0, "~10×–13× fewer\nDonor families", ha="center", va="center", fontsize=4.5, fontstyle="italic", color=PAL["ink"])
     ax_c2.set_yscale("log")
     ax_c2.set_xticks(xf)
     ax_c2.set_xticklabels(["Development", "Validation", "Test"], fontsize=5.4)
