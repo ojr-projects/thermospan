@@ -7,7 +7,7 @@
 
 ## Front Matter
 
-- **Title (Sentence case):** Loop unfolding, dual-strand heteroduplex competition and mismatch chemistry shape IS621 bridge RNA insertion efficiency and bacterial off-target specificity
+- **Title (Sentence case):** ThermoSpan: dual-strand thermodynamic scoring of IS621 bridge RNA insertion efficiency and bacterial off-target risk
 - **Author:** Oliver J. Rimington
 - **Date:** December 2026
 
