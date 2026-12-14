@@ -1,0 +1,218 @@
+{
+  "split": "DEV_DRY_RUN",
+  "screens": {
+    "target": {
+      "n_total": 9016,
+      "n_families": 1531,
+      "n_mm0": 3260,
+      "n_mm1": 4598,
+      "n_mm2": 930,
+      "n_mm1_families": 574,
+      "Hero_v02": {
+        "r2_all": 0.7757181810012324,
+        "r2_mm0": 0.6996405634282814,
+        "r2_mm1": 0.49790804943528244,
+        "r2_mm2": 0.03735069178450534
+      },
+      "M0_B54_Base": {
+        "r2_all": 0.6164366819545832,
+        "r2_mm0": 0.4458673827059163,
+        "r2_mm1": 0.25350627462653985,
+        "r2_mm2": 0.024071293351528467
+      },
+      "Hero_PlusCtrl": {
+        "r2_all": 0.7763047825571895,
+        "r2_mm0": 0.7004973000938797,
+        "r2_mm1": 0.49905009961401436
+      },
+      "GBDT_Seq72_Plus_BiophysCtrl": {
+        "r2_all": 0.8677225673341347,
+        "r2_mm0": 0.8513217499078921,
+        "r2_mm1": 0.6145901815268606,
+        "r2_mm2": 0.10200097657465623
+      },
+      "ZeroShot_Field_Spearman": {
+        "BridgeEvaluator_RNAforester_sim_mm0": -0.11933261736955893,
+        "CRISPRoff_NegDGphys_all": 0.3579891798464325,
+        "CRISPRoff_NegDGphys_mm0": 0.29595473560166424
+      },
+      "Bootstrap_1000_Deltas": {
+        "Hero_minus_M0_mm0": {
+          "delta": 0.2537731807223651,
+          "ci95_lo": 0.22834290461592197,
+          "ci95_hi": 0.2789175948747144
+        },
+        "Hero_minus_M0_mm1": {
+          "delta": 0.2444017748087426,
+          "ci95_lo": 0.20653691076321282,
+          "ci95_hi": 0.28312058207338764
+        },
+        "Hero_minus_GBDT_mm1": {
+          "delta": -0.11668213209157818,
+          "ci95_lo": -0.1494025986758223,
+          "ci95_hi": -0.08869125468178872
+        },
+        "Hero_minus_GBDT_all": {
+          "delta": -0.09200438633290231,
+          "ci95_lo": -0.10127910459524019,
+          "ci95_hi": -0.08276869163225985
+        }
+      }
+    },
+    "donor": {
+      "n_total": 10603,
+      "n_families": 2533,
+      "n_mm0": 4202,
+      "n_mm1": 5940,
+      "n_mm2": 432,
+      "n_mm1_families": 52,
+      "Hero_v02": {
+        "r2_all": 0.7442031434437741,
+        "r2_mm0": 0.7290870054371577,
+        "r2_mm1": 0.5277886223461783,
+        "r2_mm2": 0.04822548470361665
+      },
+      "M0_B54_Base": {
+        "r2_all": 0.577304098093085,
+        "r2_mm0": 0.5134701037250964,
+        "r2_mm1": 0.3073151163717026,
+        "r2_mm2": -0.017366115074468835
+      },
+      "Hero_PlusCtrl": {
+        "r2_all": 0.7498045067221257,
+        "r2_mm0": 0.7355952738189561,
+        "r2_mm1": 0.5366738688919532
+      },
+      "GBDT_Seq72_Plus_BiophysCtrl": {
+        "r2_all": 0.8605958468055854,
+        "r2_mm0": 0.8623055491259946,
+        "r2_mm1": 0.7181163612427786,
+        "r2_mm2": 0.4834021218148705
+      },
+      "ZeroShot_Field_Spearman": {
+        "BridgeEvaluator_RNAforester_sim_mm0": 0.1365117995865918,
+        "CRISPRoff_NegDGphys_all": 0.30171307346444753,
+        "CRISPRoff_NegDGphys_mm0": 0.04612829832188136
+      },
+      "Bootstrap_1000_Deltas": {
+        "Hero_minus_M0_mm0": {
+          "delta": 0.21561690171206127,
+          "ci95_lo": 0.19234734013443716,
+          "ci95_hi": 0.2427435383439795
+        },
+        "Hero_minus_M0_mm1": {
+          "delta": 0.22047350597447568,
+          "ci95_lo": 0.19140606713104605,
+          "ci95_hi": 0.2538779742677853
+        },
+        "Hero_minus_GBDT_mm1": {
+          "delta": -0.19032773889660026,
+          "ci95_lo": -0.22410348888855675,
+          "ci95_hi": -0.15700405321416971
+        },
+        "Hero_minus_GBDT_all": {
+          "delta": -0.11639270336181129,
+          "ci95_lo": -0.12796192095202052,
+          "ci95_hi": -0.10491753886227964
+        }
+      }
+    }
+  },
+  "endpoints": {
+    "E1_target_mm0": {
+      "delta_vs_m0": 0.2537731807223651,
+      "ci95": [
+        0.22834290461592197,
+        0.2789175948747144
+      ],
+      "pass": true
+    },
+    "E2_target_mm1": {
+      "delta_vs_m0": 0.2444017748087426,
+      "delta_vs_gbdt": -0.11668213209157818,
+      "ci95_vs_gbdt": [
+        -0.1494025986758223,
+        -0.08869125468178872
+      ],
+      "pass": false
+    },
+    "E3_donor_mm0": {
+      "delta_vs_m0": 0.21561690171206127,
+      "ci95": [
+        0.19234734013443716,
+        0.2427435383439795
+      ],
+      "pass": true
+    },
+    "E4_donor_mm1_noninf": {
+      "delta_vs_m0": 0.22047350597447568,
+      "ci95_vs_m0": [
+        0.19140606713104605,
+        0.2538779742677853
+      ],
+      "delta_vs_gbdt": -0.19032773889660026,
+      "ci95_vs_gbdt": [
+        -0.22410348888855675,
+        -0.15700405321416971
+      ],
+      "pass": false
+    },
+    "E5_target_all_vs_gbdt_ctrl": {
+      "delta_all_vs_gbdt": -0.09200438633290231,
+      "ci95_vs_gbdt": [
+        -0.10127910459524019,
+        -0.08276869163225985
+      ],
+      "abs_ctrl_drift_mm0": 0.0008567366655982678,
+      "pass": false
+    },
+    "E6_cross_loop_invariant": {
+      "t2d_zero_shot_rho": 0.46307983512495404,
+      "t2d_frozen_recal_r2": 0.25175516903841366,
+      "d2t_zero_shot_rho": 0.5533414862624841,
+      "d2t_frozen_recal_r2": 0.38241593818006836,
+      "pass": true
+    }
+  },
+  "n_endpoints_passed": 3,
+  "confirmation_verdict": "FALSIFIED",
+  "go_python_parity_max_diff": 4.998864877592268e-09,
+  "provenance": {
+    "git_sha": "f6826997f2ebc8b57cb45fc3f7404723bba46bc0",
+    "track_dirty": true,
+    "track_dirty_lines": [
+      "M docs/audit/HANDOFF_11_BRIDGE_RNA_BIOPHYSICS_AUDIT_1.md",
+      " M workspaces/11_bridge_rna_biophysics/LAB_NOTEBOOK.md",
+      " M workspaces/11_bridge_rna_biophysics/PROSPECTUS.md",
+      " M workspaces/11_bridge_rna_biophysics/README.md",
+      " M workspaces/11_bridge_rna_biophysics/STATUS.md",
+      " M workspaces/11_bridge_rna_biophysics/go_probe/donor_umi.go",
+      " M workspaces/11_bridge_rna_biophysics/go_probe/eval_v02.go",
+      " M workspaces/11_bridge_rna_biophysics/go_probe/main.go",
+      " M workspaces/11_bridge_rna_biophysics/go_probe/probe_test.go",
+      " M workspaces/11_bridge_rna_biophysics/results/DATA_QC.md",
+      " M workspaces/11_bridge_rna_biophysics/results/M4_PRE_VERDICT.md",
+      " M workspaces/11_bridge_rna_biophysics/results/results.tsv",
+      " M workspaces/11_bridge_rna_biophysics/scripts/eval_invivo_validation.py",
+      " M workspaces/11_bridge_rna_biophysics/scripts/gbdt_shadow_vault_dev.py",
+      " M workspaces/11_bridge_rna_biophysics/scripts/verify_audit1_parity.py",
+      "?? workspaces/11_bridge_rna_biophysics/results/v03_field_baselines.json",
+      "?? workspaces/11_bridge_rna_biophysics/results/v03_frozen_gbdt.joblib",
+      "?? workspaces/11_bridge_rna_biophysics/results/v03_go_frozen_models.json",
+      "?? workspaces/11_bridge_rna_biophysics/results/v03_invivo_validation.json",
+      "?? workspaces/11_bridge_rna_biophysics/results/v03_lobo_nonlin.json",
+      "?? workspaces/11_bridge_rna_biophysics/results/v03_shadow_vault_power.json",
+      "?? workspaces/11_bridge_rna_biophysics/scripts/eval_field_baselines_dev.py",
+      "?? workspaces/11_bridge_rna_biophysics/scripts/field_baselines_lib.py",
+      "?? workspaces/11_bridge_rna_biophysics/scripts/run_confirmatory_eval.py",
+      "?? workspaces/11_bridge_rna_biophysics/splits/PREREG_CONFIRMATORY.md"
+    ],
+    "repo_dirty": true,
+    "script_sha256": "0e7739c17f9f9198a4701747df9d7e195c09893dead97ba1deb2e0248481f8ec",
+    "extract_lib_sha256": "c32a473848b5f08ebd86e0a683872f7c714a220b8a4474e08c0cd2e27beaa296",
+    "go_models_sha256": "d82f454582359726a530679234918db08a7cbe679fd1fa2e80761bd9c9187382",
+    "gbdt_models_sha256": "22984a1a087167e22fd4b640036b5310c39fefb8855ebe13995aa7b58a1da0e4",
+    "timestamp_utc": "2026-12-13T18:22:35Z"
+  },
+  "compute_sec": 403.1000738143921
+}

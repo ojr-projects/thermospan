@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thermospan"
+version = "1.0.0"
+description = "Dual-strand thermodynamic scoring and two-channel bacterial off-target scanning for IS621 bridge RNAs"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.24",
+    "ViennaRNA>=2.6",
+]
+
+[project.scripts]
+thermospan = "thermospan.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["thermospan*"]
+
+[tool.setuptools.package-data]
+thermospan = ["weights/v03_go_frozen_models.json"]

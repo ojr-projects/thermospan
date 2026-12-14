@@ -1,0 +1,39 @@
+iter	approach	commit	metric_r2_all	metric_r2_mm0	metric_r2_mm1	delta_mm0	status	hypothesis
+0a	B0_BridgeDesigner_TargetDEV	eb8b00b	0.1104	-0.2255	-0.6620	-0.6475	DISCARD	Published rule-based heuristic comparator (no RNAfold or calibrated weights); fails on DEV.
+0b	B3_AdditiveSIM_54feat_TargetDEV	eb8b00b	0.5987	0.4220	0.2092	0.0000	KEEP	Monotone cubic-spline SIM on 54 mononucleotide+coarse-mismatch features; inherited DEV baseline (R2_rep ceiling: 0.7801 all / 0.7713 mm0 / 0.4164 mm1).
+1a	M0_B54_Base_TargetDEV	6c9421b	0.5987	0.4222	0.2085	0.0000	KEEP	Exact L-BFGS ridge-SIM verification of B3_AdditiveSIM_54feat on Target DEV (lam=1e-4).
+1b	M1_B54_Ctrl_TargetDEV	6c9421b	0.6061	0.4255	0.2529	0.0033	DISCARD	GC/homopolymer/WT-Hamming/promoter negative control adds ~0 on mm=0 (+0.0033, CI [-0.0025,+0.0096]).
+1c	M2_B54_Fold_TargetDEV	6c9421b	0.6439	0.5144	0.2021	0.0922	KEEP	177-nt ViennaRNA ensemble dG_open + bpp loop occlusion + 31bp DNA MFE closes +0.0922 on mm=0.
+1d	M3a_B54_RloopThermo_TargetDEV	6c9421b	0.6561	0.5114	0.3052	0.0892	KEEP	Sugimoto RNA:DNA vs SantaLucia DNA:DNA dG37 + global dinucs add +0.0892 mm0 & +0.0967 mm1.
+1e	M3_B54_RloopFull_TargetDEV	6c9421b	0.7048	0.5881	0.3845	0.1659	KEEP	Adding 7 local RNA:DNA dinucleotide stacking steps hits 0.5881 mm0 & 0.3845 mm1 (92% of mm1 ceiling).
+1f	M4_B54_HSG_TargetDEV	6c9421b	0.6213	0.4608	0.2340	0.0386	DISCARD	Standalone p6/p7 HSG block helps (+0.0386), but redundant with R-loop step5 (p6,p7) in M6 LOBO.
+1g	M5_B54_MM16_TargetDEV	6c9421b	0.6105	0.4223	0.2987	0.0001	KEEP	Strand-exact 16-state non-canonical base pairing + flanking context jumps mm1 by +0.0902 over M0.
+1h	M6_FullBiophysSIM_TargetDEV	6c9421b	0.7366	0.6521	0.3802	0.2299	KEEP	Full biophysical SIM (Fold+Rloop+HSG+MM16): +0.2299 mm0 [0.2029,0.2573] & +0.1717 mm1 [0.1211,0.2195]; beats GBDT (0.7173/0.6438/0.2989).
+1i	M6_PlusCtrl_TargetDEV	6c9421b	0.7370	0.6528	0.3812	0.2306	KEEP	Controls add only +0.0007 on top of M6, confirming physical specificity.
+1j	PureBiophys_NoB54_TargetDEV	6c9421b	0.7346	0.6514	0.3680	0.2292	KEEP	Zero mononucleotide one-hots; pure physics + dinucleotides matches M6 within 0.002.
+2a	M0_B54_Base_DonorDEV	6c9421b	0.5463	0.4886	0.2285	0.0000	KEEP	Donor DEV inherited baseline (N=10,603).
+2b	M2_B54_Fold_DonorDEV	6c9421b	0.6204	0.6026	0.2822	0.1139	KEEP	177-nt DBL ViennaRNA folding alone gains +0.1139 on Donor mm=0.
+2c	M6_FullBiophysSIM_DonorDEV	6c9421b	0.6866	0.6845	0.3786	0.1959	KEEP	Donor full biophysical SIM gains +0.1959 mm0 [0.1699,0.2273] & +0.1502 mm1 [0.0990,0.2101] (GBDT ceiling: 0.6916 all / 0.7142 mm0 / 0.3446 mm1).
+3a	M6_Pruned_BlockL2_TargetDEV	52b05c0	0.7378	0.6530	0.3876	0.2308	KEEP	Pruned 300-col block-L2 SIM lifts mm1 from 0.3802 -> 0.3876.
+3b	M6_HingeInteract_TargetDEV	52b05c0	0.7431	0.6613	0.3953	0.2391	KEEP	+dg_open hinges, dg_open*dg_rnadna, quadratics: +0.0083 mm0 [+0.0036,+0.0134] over M6_Pruned; mm1=0.3953 (95% of R2_rep=0.4164).
+3c	Tobit_M6_Pruned_TargetDEV	52b05c0	0.7344	0.6523	0.3723	0.2301	DISCARD	Left-censored Tobit on Target DEV (pi_zero=0.015) trails Gaussian R2 slightly (AUC=0.7124 vs 0.7130).
+3d	M6_Pruned_BlockL2_DonorDEV	52b05c0	0.6838	0.6801	0.3771	0.1915	KEEP	Pruned 300-col block-L2 SIM on Donor DEV.
+3e	M6_HingeInteract_DonorDEV	52b05c0	0.6886	0.6860	0.3843	0.1974	KEEP	Donor M6_HingeInteract hits 0.6860 mm0 (matching single-rep R2_rep=0.6885) & 0.3843 mm1 (96% of R2_rep=0.3984).
+3f	Tobit_M6_Pruned_DonorDEV	52b05c0	0.6787	0.6778	0.3625	0.1892	KEEP	Tobit improves Donor zero-vs-active discrimination (ActiveAUROC 0.6796 -> 0.6918 under pi_zero=0.260), though Gaussian R2 leads.
+3g	InVivo_Ecoli_Prog_NZCP053602	52b05c0	0.1123	0.7915	0.0647	0.0410	KEEP	Zero-shot canonical TBL off-targets (325,820 sites, 88 pos): BiophysSIM AUPRC=0.1123 (Top50=14) vs M0=0.0647 (8) vs Levenshtein=0.0410 (9).
+3h	InVivo_Ecoli_WT_NZCP053602	52b05c0	0.8160	0.9593	0.4303	0.4407	KEEP	Zero-shot WT IS621 (15,656 sites, 169 pos): BiophysSIM AUPRC=0.8160 (Top20=19/20, Top50=47/50) vs M0=0.4303 (5/50) vs Levenshtein=0.4407 (23/50).
+4a	M6_FullRank_231_TargetDEV	4f9dad9	0.7337	0.6522	0.3573	0.2300	DISCARD	231-col dummy-T full-rank basis degrades mm=1 (-0.038 vs v0.1) & stalls L-BFGS (maxNit=554); breaks symmetric ridge prior.
+4b	M6_FullRank_RepWeighted_TargetDEV	4f9dad9	0.7341	0.6524	0.3603	0.2302	DISCARD	Ctrl-coverage sample weighting adds +0.0002 mm=0 noise within bootstrap CI.
+4c	M6_HierBlockL2_v02_TargetDEV	4f9dad9	0.7422	0.6613	0.3890	0.2391	KEEP	299-col Hierarchical Block-L2 + Unclipped Exact Newton (maxNit=19 CV, 17 full-DEV, 100% conv, 0.0 thread diff).
+4d	M6_HierBlockL2_v02_DonorDEV	4f9dad9	0.6888	0.6886	0.3789	0.2000	KEEP	Donor 299-col Hierarchical Block-L2 + Exact Newton matches single-rep R2_rep=0.6885 on mm=0 (maxNit=19 CV, 17 full-DEV).
+4e	ShadowVault_BatteryB_MatchedN	4f9dad9	0.9833	1.0000	1.0000	0.2254	KEEP	59/60 endpoints pass >=80% at VAULT_FINAL-matched-N (E1,E2,E3,E5,E6 10/10; E4 9/10; 4190 Target / 4117 Donor).
+4f	InVivo_v02_AuditFixed	4f9dad9	0.1056	0.7905	0.0647	0.0410	KEEP	Fixed brna_d & MOESM5 tebRNA: Prog canonical AUPRC=0.1056 (Top20=7, Top50=14); WT=0.8153 (47/50); 2Ch(0.05) AUROC=0.8218; OXA1L tbRNA rho=+0.503.
+5a	LOBO_NoNonlin_TargetDonorDEV	7f1ae84	0.7352	0.6524	0.3701	0.0089	KEEP	Claim 3 LOBO: Hero_299 vs NoNonlin_294 gains +0.0089 Target mm0 [0.0040,0.0140], +0.0189 mm1 [0.0015,0.0390], +0.0036 Donor mm0 [0.0007,0.0066].
+5b	BridgeEvaluator_RNAforester_DEV	7f1ae84	0.0022	0.0064	-0.6881	0.6549	KEEP	Patel 2026 BridgeEvaluator MFE+RNAforester gets WithinMM0 R2=0.0064 Target / 0.0597 Donor; M0+BE=0.4678/0.5075 vs Hero 0.6613/0.6886.
+5c	CRISPRoff_3Term_PhysDG_DEV	7f1ae84	0.1981	0.1927	-0.6719	0.4686	KEEP	Alkan 2018 / Watkins 2011 CRISPRoff 3-term spline gets WithinMM0 R2=0.1927 Target / 0.0863 Donor (unfitted zero-shot rho=0.358/0.302).
+5d	InVivo_v03_OutcomeBlind_2Ch	7f1ae84	0.1291	0.8499	0.0491	0.3911	KEEP	Outcome-blind CT & h<=4: WT AUPRC=0.8499 (47/50) vs BE_11=0.4588 (25/50); Prog TBL=0.1291 (AUROC 0.972) vs BE_11=0.0543; separate DBL AUROC=0.8728.
+5e	ShadowVault_v03_Nested_BatBC	7f1ae84	0.9500	1.0000	0.9500	0.2260	KEEP	Battery C 90%-OOF VAL_DEV-matched inner-CI power: E1=100%, E2=100%, E3=100%, E4=95%, E5=100%; Battery B nested half-DEV E1/E3/E5/E6 10/10 (E2=7/10, E4=5/10 from half-N lambda shift & 26-family split).
+6a	AUDIT2_VAL_DEV_Confirmatory	eb68dce	0.7572	0.6900	0.4139	0.1942	KEEP	Single-shot VAL_DEV CONFIRMED 6/6: Target mm0/mm1=0.6900/0.4139 (+0.1942 M0, +0.0861 GBDT mm1); Donor mm0/mm1=0.7339/0.5344 (+0.1936 M0, +0.1055 GBDT mm1); E6 T<->D rho=0.4547/0.5743; VAULT_FINAL sealed.
+7a	AUDIT3_VAULT_FINAL_Confirmatory	63d84a6	0.7636	0.6694	0.4021	0.2129	KEEP	Single-shot VAULT_FINAL CONFIRMED 6/6: Target mm0/mm1=0.6694/0.4021 (+0.2129 M0, +0.1034 GBDT mm1); Donor mm0/mm1/mm2=0.7344/0.5765/0.1925 (+0.1613 M0, +0.1137 GBDT mm1 CI95_lo=+0.0391); E6 T<->D rho=0.4157/0.5813.
+8a	M02_P2a_Ecoli_Bugfix_Ext14	8f08eb7	0.1430	0.2772	0.3578	0.0878	KEEP	[T11-D8] fixed (0 leaked): TBL=0.1430 pooled / 0.2772 macro (vs BE11 0.0553/0.1173, Full14 0.1442/0.1655); zero-param p12-14 lifts 7bp-RTG TBL 0.1512->0.3578 & DBL 0.0491->0.1463(T-scale) but drops 4bp WT 0.850->0.660 (--extended-14bp flagged experimental).
+8b	M02_P1_MechAnatomy_P4_Pkg	8f08eb7	0.8741	0.9161	0.6084	0.6364	KEEP	UV-melting bar PASS (hero_w_eff vs Sugimoto2000 rho=0.874/0.916 p=1e-4, Watkins 0.608/0.636); cis DBL penalty +0.215 kcal (TBL 0); Donor mm0 GBDT top seq_loop_g6_C(0.358)+fold_punp_core; bridgebiophys pip pkg 466 LOC <1e-8 parity PASS.

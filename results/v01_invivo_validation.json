@@ -1,0 +1,922 @@
+{
+  "ecoli_nz_cp053602_validation": {
+    "per_construct": [
+      {
+        "construct": "bridge_RNA_1-4bp-RTG_D-WT",
+        "n_cands": 39183,
+        "n_pos_all": 13,
+        "n_pos_canon": 10,
+        "auprc_canon_lev": 0.04408996800301148,
+        "auprc_canon_m0_b54": 0.173690159727764,
+        "auprc_canon_biophys": 0.23117760328689138,
+        "auprc_all_lev": 0.034207548473255384,
+        "auprc_all_m0_b54": 0.13469931899148402,
+        "auprc_all_biophys_tbl": 0.1789387917864765,
+        "auprc_all_biophys_2ch": 0.02144173565653086
+      },
+      {
+        "construct": "bridge_RNA_1_7bp_RTG_D-WT",
+        "n_cands": 39182,
+        "n_pos_all": 13,
+        "n_pos_canon": 11,
+        "auprc_canon_lev": 0.058771255249744817,
+        "auprc_canon_m0_b54": 0.12810408934973058,
+        "auprc_canon_biophys": 0.12899660484507616,
+        "auprc_all_lev": 0.049787038790922916,
+        "auprc_all_m0_b54": 0.10847174858937264,
+        "auprc_all_biophys_tbl": 0.10925497967221465,
+        "auprc_all_biophys_2ch": 0.08444508920980555
+      },
+      {
+        "construct": "bridge_RNA_2_4bp_RTG_D-WT",
+        "n_cands": 43474,
+        "n_pos_all": 44,
+        "n_pos_canon": 22,
+        "auprc_canon_lev": 0.012182237320674628,
+        "auprc_canon_m0_b54": 0.043854450478348565,
+        "auprc_canon_biophys": 0.11901543993500595,
+        "auprc_all_lev": 0.006605695829486604,
+        "auprc_all_m0_b54": 0.0224502995968623,
+        "auprc_all_biophys_tbl": 0.0600860756897414,
+        "auprc_all_biophys_2ch": 0.060250067880104854
+      },
+      {
+        "construct": "bridge_RNA_2_7bp_RTG_D-WT",
+        "n_cands": 43460,
+        "n_pos_all": 26,
+        "n_pos_canon": 9,
+        "auprc_canon_lev": 0.04370849180729298,
+        "auprc_canon_m0_b54": 0.047595124468040116,
+        "auprc_canon_biophys": 0.22938303569728227,
+        "auprc_all_lev": 0.01549379590462111,
+        "auprc_all_m0_b54": 0.01687930121366718,
+        "auprc_all_biophys_tbl": 0.07984569005451551,
+        "auprc_all_biophys_2ch": 0.06351401606378156
+      },
+      {
+        "construct": "bridge_RNA_3_4bp_RTG_D-WT",
+        "n_cands": 37772,
+        "n_pos_all": 24,
+        "n_pos_canon": 10,
+        "auprc_canon_lev": 0.12920935863945993,
+        "auprc_canon_m0_b54": 0.21992367081563277,
+        "auprc_canon_biophys": 0.16135352211437545,
+        "auprc_all_lev": 0.05421870587160288,
+        "auprc_all_m0_b54": 0.09202048150380285,
+        "auprc_all_biophys_tbl": 0.06769783512324262,
+        "auprc_all_biophys_2ch": 0.06504103023875797
+      },
+      {
+        "construct": "bridge_RNA_3_7bp_RTG_D-WT",
+        "n_cands": 37765,
+        "n_pos_all": 10,
+        "n_pos_canon": 5,
+        "auprc_canon_lev": 0.4616071428571428,
+        "auprc_canon_m0_b54": 0.5984057971014494,
+        "auprc_canon_biophys": 0.5451817621688232,
+        "auprc_all_lev": 0.23093429199223678,
+        "auprc_all_m0_b54": 0.29935397381828666,
+        "auprc_all_biophys_tbl": 0.2727612896101551,
+        "auprc_all_biophys_2ch": 0.010476082285117084
+      },
+      {
+        "construct": "bridge_RNA_4_4bp_RTG_D-WT",
+        "n_cands": 42528,
+        "n_pos_all": 16,
+        "n_pos_canon": 11,
+        "auprc_canon_lev": 0.03507342696046822,
+        "auprc_canon_m0_b54": 0.04309537971355833,
+        "auprc_canon_biophys": 0.15553915536848784,
+        "auprc_all_lev": 0.024277790871287983,
+        "auprc_all_m0_b54": 0.02981036741631993,
+        "auprc_all_biophys_tbl": 0.10722273007161089,
+        "auprc_all_biophys_2ch": 0.005992598888217903
+      },
+      {
+        "construct": "bridge_RNA_4_7bp_RTG_D-WT",
+        "n_cands": 42528,
+        "n_pos_all": 14,
+        "n_pos_canon": 10,
+        "auprc_canon_lev": 0.019045744224255572,
+        "auprc_canon_m0_b54": 0.07462976070930175,
+        "auprc_canon_biophys": 0.16795978194744463,
+        "auprc_all_lev": 0.014080221521862259,
+        "auprc_all_m0_b54": 0.05364144485391587,
+        "auprc_all_biophys_tbl": 0.12013441160713503,
+        "auprc_all_biophys_2ch": 0.0054859506172133055
+      }
+    ],
+    "pooled_canonical_tbl_offtargets": {
+      "n_total": 325820,
+      "n_pos": 88,
+      "Neg_Levenshtein_TBL": {
+        "auprc": 0.04096057904377259,
+        "auroc": 0.827996809703013,
+        "top20_hits": 4,
+        "top50_hits": 9
+      },
+      "Neg_Hamming_TBL": {
+        "auprc": 0.041219726510784864,
+        "auroc": 0.7830538916264681,
+        "top20_hits": 2,
+        "top50_hits": 7
+      },
+      "M0_B54_Base_TBL": {
+        "auprc": 0.0646921334212544,
+        "auroc": 0.7849332426657498,
+        "top20_hits": 4,
+        "top50_hits": 8
+      },
+      "BiophysSIM_v01_TBL": {
+        "auprc": 0.11225551039586645,
+        "auroc": 0.7915110497977701,
+        "top20_hits": 6,
+        "top50_hits": 14
+      }
+    },
+    "pooled_all_offtargets_incl_halfmatch": {
+      "n_total": 325892,
+      "n_pos": 160,
+      "Neg_Levenshtein_TBL": {
+        "auprc": 0.022794243414228862,
+        "auroc": 0.5694949951186865,
+        "top20_hits": 1,
+        "top50_hits": 7
+      },
+      "Neg_MinLev_TBL_DBL": {
+        "auprc": 0.03401804048124601,
+        "auroc": 0.7555599388454312,
+        "top20_hits": 5,
+        "top50_hits": 6
+      },
+      "M0_B54_Base_TBL": {
+        "auprc": 0.035940282857466206,
+        "auroc": 0.5543606208478135,
+        "top20_hits": 4,
+        "top50_hits": 8
+      },
+      "BiophysSIM_v01_TBL": {
+        "auprc": 0.06212718016165917,
+        "auroc": 0.597247430402908,
+        "top20_hits": 6,
+        "top50_hits": 14
+      },
+      "BiophysSIM_v01_2Ch_LSE": {
+        "auprc": 0.02476027258783126,
+        "auroc": 0.735022829350509,
+        "top20_hits": 4,
+        "top50_hits": 5
+      }
+    },
+    "wt_is621_173_sites": {
+      "n_total": 15656,
+      "n_pos": 169,
+      "Neg_Levenshtein_TBL": {
+        "auprc": 0.44065185960680453,
+        "auroc": 0.9620838703046609,
+        "top20_hits": 7,
+        "top50_hits": 23
+      },
+      "M0_B54_Base_TBL": {
+        "auprc": 0.4303428355724943,
+        "auroc": 0.9466723952098783,
+        "top20_hits": 3,
+        "top50_hits": 5
+      },
+      "BiophysSIM_v01_TBL": {
+        "auprc": 0.8160041101768722,
+        "auroc": 0.9592737256634025,
+        "top20_hits": 19,
+        "top50_hits": 47
+      },
+      "pos_spearman_neg_lev": 0.4433059219577908,
+      "pos_spearman_m0": 0.3096422853263721,
+      "pos_spearman_biophys": 0.43859307674157744
+    },
+    "quantitative_read_pct_spearman": {
+      "n_pos_offtargets": 160,
+      "spearman_neg_lev_tbl": 0.07312838858743748,
+      "spearman_m0_b54_tbl": -0.010297545909246987,
+      "spearman_biophys_tbl": 0.031599011954306894,
+      "spearman_biophys_2ch_lse": 0.09241798514149192
+    },
+    "ontarget_8construct_spearman": -0.14638501094227999
+  },
+  "human_enis621_guo2026_validation": {
+    "endogenous_human_loci_transfer": [
+      {
+        "sheet": "Fig. 2d",
+        "condition": "IS621-bRNA",
+        "mode": "target",
+        "n_loci": 8,
+        "spearman_vs_pct": -0.38095238095238104,
+        "spearman_m0_b54": -0.6428571428571429,
+        "pearson_log_pct": -0.6851065799688753,
+        "sites": [
+          {
+            "site": "AAVS1 site1",
+            "obs_pct": 0.7070533333333334,
+            "pred_mu": 0.9068164646642625,
+            "pred_m0": 1.302906332810111
+          },
+          {
+            "site": "AAVS1 site2",
+            "obs_pct": 0.3822296666666667,
+            "pred_mu": 0.7757035220163535,
+            "pred_m0": 0.7187354753104598
+          },
+          {
+            "site": "AAVS1 site4",
+            "obs_pct": 0.508562,
+            "pred_mu": 1.483648385323038,
+            "pred_m0": 0.44513468027795494
+          },
+          {
+            "site": "OXA1L site1",
+            "obs_pct": 0.5591524999999999,
+            "pred_mu": 0.4758676374824183,
+            "pred_m0": 0.9760159203251915
+          },
+          {
+            "site": "OXA1L site2",
+            "obs_pct": 0.071097,
+            "pred_mu": 2.1988878682558046,
+            "pred_m0": 2.0556654460831254
+          },
+          {
+            "site": "OXA1L site3",
+            "obs_pct": 0.25041766666666665,
+            "pred_mu": 1.227430921184088,
+            "pred_m0": 1.987563610682285
+          },
+          {
+            "site": "B2M site2",
+            "obs_pct": 0.37052733333333326,
+            "pred_mu": 0.6244704096301823,
+            "pred_m0": 1.343468318788458
+          },
+          {
+            "site": "B2M site3",
+            "obs_pct": 0.4800706666666667,
+            "pred_mu": 1.575686404050193,
+            "pred_m0": 0.9762849677668148
+          }
+        ]
+      },
+      {
+        "sheet": "Fig. 2d",
+        "condition": "IS621-ebRNA",
+        "mode": "donor",
+        "n_loci": 8,
+        "spearman_vs_pct": -0.2380952380952381,
+        "spearman_m0_b54": -0.11904761904761905,
+        "pearson_log_pct": -0.09172438875103706,
+        "sites": [
+          {
+            "site": "AAVS1 site1",
+            "obs_pct": 0.16898449999999998,
+            "pred_mu": 1.1234051214327623,
+            "pred_m0": 0.5679444652811777
+          },
+          {
+            "site": "AAVS1 site2",
+            "obs_pct": 0.080259,
+            "pred_mu": 2.128305604676192,
+            "pred_m0": 0.4492168447450827
+          },
+          {
+            "site": "AAVS1 site4",
+            "obs_pct": 0.7180513333333334,
+            "pred_mu": 0.369485569402998,
+            "pred_m0": 0.0864053531401539
+          },
+          {
+            "site": "OXA1L site1",
+            "obs_pct": 0.7060853333333333,
+            "pred_mu": 0.725771799186289,
+            "pred_m0": 0.11548753075508605
+          },
+          {
+            "site": "OXA1L site2",
+            "obs_pct": 0.018569000000000002,
+            "pred_mu": 0.8724674589079577,
+            "pred_m0": 0.9335511761745561
+          },
+          {
+            "site": "OXA1L site3",
+            "obs_pct": 0.17241766666666666,
+            "pred_mu": 0.17395521928609675,
+            "pred_m0": 0.5494130104244683
+          },
+          {
+            "site": "B2M site2",
+            "obs_pct": 0.6313676666666667,
+            "pred_mu": 0.42114332379135067,
+            "pred_m0": 0.5972952242130004
+          },
+          {
+            "site": "B2M site3",
+            "obs_pct": 1.1881756666666667,
+            "pred_mu": 1.9749535892032393,
+            "pred_m0": 1.7003983972177792
+          }
+        ]
+      },
+      {
+        "sheet": "Fig. 2d",
+        "condition": "enIS621-bRNA",
+        "mode": "target",
+        "n_loci": 8,
+        "spearman_vs_pct": -0.19047619047619052,
+        "spearman_m0_b54": -0.3333333333333334,
+        "pearson_log_pct": -0.33231559087368123,
+        "sites": [
+          {
+            "site": "AAVS1 site1",
+            "obs_pct": 11.346419333333335,
+            "pred_mu": 0.9068164646642625,
+            "pred_m0": 1.302906332810111
+          },
+          {
+            "site": "AAVS1 site2",
+            "obs_pct": 1.199187,
+            "pred_mu": 0.7757035220163535,
+            "pred_m0": 0.7187354753104598
+          },
+          {
+            "site": "AAVS1 site4",
+            "obs_pct": 2.0076943333333332,
+            "pred_mu": 1.483648385323038,
+            "pred_m0": 0.44513468027795494
+          },
+          {
+            "site": "OXA1L site1",
+            "obs_pct": 2.9127880000000004,
+            "pred_mu": 0.4758676374824183,
+            "pred_m0": 0.9760159203251915
+          },
+          {
+            "site": "OXA1L site2",
+            "obs_pct": 0.778924,
+            "pred_mu": 2.1988878682558046,
+            "pred_m0": 2.0556654460831254
+          },
+          {
+            "site": "OXA1L site3",
+            "obs_pct": 1.6220883333333331,
+            "pred_mu": 1.227430921184088,
+            "pred_m0": 1.987563610682285
+          },
+          {
+            "site": "B2M site2",
+            "obs_pct": 1.9763883333333336,
+            "pred_mu": 0.6244704096301823,
+            "pred_m0": 1.343468318788458
+          },
+          {
+            "site": "B2M site3",
+            "obs_pct": 4.782340666666666,
+            "pred_mu": 1.575686404050193,
+            "pred_m0": 0.9762849677668148
+          }
+        ]
+      },
+      {
+        "sheet": "Fig. 2d",
+        "condition": "enIS621-ebRNA",
+        "mode": "donor",
+        "n_loci": 8,
+        "spearman_vs_pct": -0.19047619047619052,
+        "spearman_m0_b54": -0.30952380952380953,
+        "pearson_log_pct": -0.2951016513031893,
+        "sites": [
+          {
+            "site": "AAVS1 site1",
+            "obs_pct": 6.1281566666666665,
+            "pred_mu": 1.1234051214327623,
+            "pred_m0": 0.5679444652811777
+          },
+          {
+            "site": "AAVS1 site2",
+            "obs_pct": 0.34737833333333334,
+            "pred_mu": 2.128305604676192,
+            "pred_m0": 0.4492168447450827
+          },
+          {
+            "site": "AAVS1 site4",
+            "obs_pct": 5.584050666666666,
+            "pred_mu": 0.369485569402998,
+            "pred_m0": 0.0864053531401539
+          },
+          {
+            "site": "OXA1L site1",
+            "obs_pct": 18.077512333333335,
+            "pred_mu": 0.725771799186289,
+            "pred_m0": 0.11548753075508605
+          },
+          {
+            "site": "OXA1L site2",
+            "obs_pct": 0.271527,
+            "pred_mu": 0.8724674589079577,
+            "pred_m0": 0.9335511761745561
+          },
+          {
+            "site": "OXA1L site3",
+            "obs_pct": 1.555091,
+            "pred_mu": 0.17395521928609675,
+            "pred_m0": 0.5494130104244683
+          },
+          {
+            "site": "B2M site2",
+            "obs_pct": 5.727374,
+            "pred_mu": 0.42114332379135067,
+            "pred_m0": 0.5972952242130004
+          },
+          {
+            "site": "B2M site3",
+            "obs_pct": 5.138032333333334,
+            "pred_mu": 1.9749535892032393,
+            "pred_m0": 1.7003983972177792
+          }
+        ]
+      },
+      {
+        "sheet": "Fig. 2d",
+        "condition": "enIS621-tbRNA",
+        "mode": "target",
+        "n_loci": 8,
+        "spearman_vs_pct": -0.4285714285714286,
+        "spearman_m0_b54": -0.8095238095238096,
+        "pearson_log_pct": -0.3384931078058867,
+        "sites": [
+          {
+            "site": "AAVS1 site1",
+            "obs_pct": 4.764478333333333,
+            "pred_mu": 0.9068164646642625,
+            "pred_m0": 1.302906332810111
+          },
+          {
+            "site": "AAVS1 site2",
+            "obs_pct": 3.7221960000000003,
+            "pred_mu": 0.7757035220163535,
+            "pred_m0": 0.7187354753104598
+          },
+          {
+            "site": "AAVS1 site4",
+            "obs_pct": 8.974774666666667,
+            "pred_mu": 1.483648385323038,
+            "pred_m0": 0.44513468027795494
+          },
+          {
+            "site": "OXA1L site1",
+            "obs_pct": 7.295798333333333,
+            "pred_mu": 0.4758676374824183,
+            "pred_m0": 0.9760159203251915
+          },
+          {
+            "site": "OXA1L site2",
+            "obs_pct": 2.872472,
+            "pred_mu": 2.1988878682558046,
+            "pred_m0": 2.0556654460831254
+          },
+          {
+            "site": "OXA1L site3",
+            "obs_pct": 2.793264,
+            "pred_mu": 1.227430921184088,
+            "pred_m0": 1.987563610682285
+          },
+          {
+            "site": "B2M site2",
+            "obs_pct": 3.711297333333333,
+            "pred_mu": 0.6244704096301823,
+            "pred_m0": 1.343468318788458
+          },
+          {
+            "site": "B2M site3",
+            "obs_pct": 3.1467793333333334,
+            "pred_mu": 1.575686404050193,
+            "pred_m0": 0.9762849677668148
+          }
+        ]
+      },
+      {
+        "sheet": "Fig. 2d",
+        "condition": "enIS621-tebRNA",
+        "mode": "donor",
+        "n_loci": 8,
+        "spearman_vs_pct": -0.6904761904761906,
+        "spearman_m0_b54": -0.4523809523809524,
+        "pearson_log_pct": -0.5539917751908296,
+        "sites": [
+          {
+            "site": "AAVS1 site1",
+            "obs_pct": 3.1606916666666667,
+            "pred_mu": 1.1234051214327623,
+            "pred_m0": 0.5679444652811777
+          },
+          {
+            "site": "AAVS1 site2",
+            "obs_pct": 0.5745766666666667,
+            "pred_mu": 2.128305604676192,
+            "pred_m0": 0.4492168447450827
+          },
+          {
+            "site": "AAVS1 site4",
+            "obs_pct": 11.188496666666667,
+            "pred_mu": 0.369485569402998,
+            "pred_m0": 0.0864053531401539
+          },
+          {
+            "site": "OXA1L site1",
+            "obs_pct": 12.457413333333333,
+            "pred_mu": 0.725771799186289,
+            "pred_m0": 0.11548753075508605
+          },
+          {
+            "site": "OXA1L site2",
+            "obs_pct": 0.6053856666666667,
+            "pred_mu": 0.8724674589079577,
+            "pred_m0": 0.9335511761745561
+          },
+          {
+            "site": "OXA1L site3",
+            "obs_pct": 5.339067666666666,
+            "pred_mu": 0.17395521928609675,
+            "pred_m0": 0.5494130104244683
+          },
+          {
+            "site": "B2M site2",
+            "obs_pct": 10.549203,
+            "pred_mu": 0.42114332379135067,
+            "pred_m0": 0.5972952242130004
+          },
+          {
+            "site": "B2M site3",
+            "obs_pct": 5.058232333333334,
+            "pred_mu": 1.9749535892032393,
+            "pred_m0": 1.7003983972177792
+          }
+        ]
+      },
+      {
+        "sheet": "Fig. 2f",
+        "condition": "IS621-bRNA",
+        "mode": "target",
+        "n_loci": 8,
+        "spearman_vs_pct": -0.11904761904761905,
+        "spearman_m0_b54": -0.4523809523809524,
+        "pearson_log_pct": -0.01568846950994447,
+        "sites": [
+          {
+            "site": "AAVS1 site1",
+            "obs_pct": 0.06019433333333333,
+            "pred_mu": 0.9068164646642625,
+            "pred_m0": 1.302906332810111
+          },
+          {
+            "site": "AAVS1 site2",
+            "obs_pct": 0.02163533333333333,
+            "pred_mu": 0.7757035220163535,
+            "pred_m0": 0.7187354753104598
+          },
+          {
+            "site": "AAVS1 site4",
+            "obs_pct": 0.7046429999999999,
+            "pred_mu": 1.483648385323038,
+            "pred_m0": 0.44513468027795494
+          },
+          {
+            "site": "OXA1L site1",
+            "obs_pct": 0.7993636666666667,
+            "pred_mu": 0.4758676374824183,
+            "pred_m0": 0.9760159203251915
+          },
+          {
+            "site": "OXA1L site2",
+            "obs_pct": 0.116923,
+            "pred_mu": 2.1988878682558046,
+            "pred_m0": 2.0556654460831254
+          },
+          {
+            "site": "OXA1L site3",
+            "obs_pct": 0.008845,
+            "pred_mu": 1.227430921184088,
+            "pred_m0": 1.987563610682285
+          },
+          {
+            "site": "B2M site2",
+            "obs_pct": 0.318122,
+            "pred_mu": 0.6244704096301823,
+            "pred_m0": 1.343468318788458
+          },
+          {
+            "site": "B2M site3",
+            "obs_pct": 0.4173313333333333,
+            "pred_mu": 1.575686404050193,
+            "pred_m0": 0.9762849677668148
+          }
+        ]
+      },
+      {
+        "sheet": "Fig. 2f",
+        "condition": "IS621-ebRNA",
+        "mode": "donor",
+        "n_loci": 8,
+        "spearman_vs_pct": 0.14285714285714288,
+        "spearman_m0_b54": -0.14285714285714288,
+        "pearson_log_pct": 0.3243814300096292,
+        "sites": [
+          {
+            "site": "AAVS1 site1",
+            "obs_pct": 0.11714633333333331,
+            "pred_mu": 1.1234051214327623,
+            "pred_m0": 0.5679444652811777
+          },
+          {
+            "site": "AAVS1 site2",
+            "obs_pct": 0.28226433333333334,
+            "pred_mu": 2.128305604676192,
+            "pred_m0": 0.4492168447450827
+          },
+          {
+            "site": "AAVS1 site4",
+            "obs_pct": 0.8505286666666666,
+            "pred_mu": 0.369485569402998,
+            "pred_m0": 0.0864053531401539
+          },
+          {
+            "site": "OXA1L site1",
+            "obs_pct": 0.15673533333333334,
+            "pred_mu": 0.725771799186289,
+            "pred_m0": 0.11548753075508605
+          },
+          {
+            "site": "OXA1L site2",
+            "obs_pct": 0.02537333333333333,
+            "pred_mu": 0.8724674589079577,
+            "pred_m0": 0.9335511761745561
+          },
+          {
+            "site": "OXA1L site3",
+            "obs_pct": 0.011671,
+            "pred_mu": 0.17395521928609675,
+            "pred_m0": 0.5494130104244683
+          },
+          {
+            "site": "B2M site2",
+            "obs_pct": 0.47186733333333336,
+            "pred_mu": 0.42114332379135067,
+            "pred_m0": 0.5972952242130004
+          },
+          {
+            "site": "B2M site3",
+            "obs_pct": 0.5639213333333334,
+            "pred_mu": 1.9749535892032393,
+            "pred_m0": 1.7003983972177792
+          }
+        ]
+      },
+      {
+        "sheet": "Fig. 2f",
+        "condition": "enIS621-bRNA",
+        "mode": "target",
+        "n_loci": 8,
+        "spearman_vs_pct": -0.2380952380952381,
+        "spearman_m0_b54": -0.30952380952380953,
+        "pearson_log_pct": 0.025914185412917165,
+        "sites": [
+          {
+            "site": "AAVS1 site1",
+            "obs_pct": 0.9687033333333334,
+            "pred_mu": 0.9068164646642625,
+            "pred_m0": 1.302906332810111
+          },
+          {
+            "site": "AAVS1 site2",
+            "obs_pct": 1.0162573333333333,
+            "pred_mu": 0.7757035220163535,
+            "pred_m0": 0.7187354753104598
+          },
+          {
+            "site": "AAVS1 site4",
+            "obs_pct": 0.8152636666666667,
+            "pred_mu": 1.483648385323038,
+            "pred_m0": 0.44513468027795494
+          },
+          {
+            "site": "OXA1L site1",
+            "obs_pct": 0.21772366666666665,
+            "pred_mu": 0.4758676374824183,
+            "pred_m0": 0.9760159203251915
+          },
+          {
+            "site": "OXA1L site2",
+            "obs_pct": 0.5741926666666667,
+            "pred_mu": 2.1988878682558046,
+            "pred_m0": 2.0556654460831254
+          },
+          {
+            "site": "OXA1L site3",
+            "obs_pct": 0.026759666666666668,
+            "pred_mu": 1.227430921184088,
+            "pred_m0": 1.987563610682285
+          },
+          {
+            "site": "B2M site2",
+            "obs_pct": 0.9747366666666668,
+            "pred_mu": 0.6244704096301823,
+            "pred_m0": 1.343468318788458
+          },
+          {
+            "site": "B2M site3",
+            "obs_pct": 0.9243186666666666,
+            "pred_mu": 1.575686404050193,
+            "pred_m0": 0.9762849677668148
+          }
+        ]
+      },
+      {
+        "sheet": "Fig. 2f",
+        "condition": "enIS621-ebRNA",
+        "mode": "donor",
+        "n_loci": 8,
+        "spearman_vs_pct": -0.30952380952380953,
+        "spearman_m0_b54": -0.14285714285714288,
+        "pearson_log_pct": -0.2536987731142319,
+        "sites": [
+          {
+            "site": "AAVS1 site1",
+            "obs_pct": 0.4774176666666667,
+            "pred_mu": 1.1234051214327623,
+            "pred_m0": 0.5679444652811777
+          },
+          {
+            "site": "AAVS1 site2",
+            "obs_pct": 0.025728333333333336,
+            "pred_mu": 2.128305604676192,
+            "pred_m0": 0.4492168447450827
+          },
+          {
+            "site": "AAVS1 site4",
+            "obs_pct": 1.563379333333333,
+            "pred_mu": 0.369485569402998,
+            "pred_m0": 0.0864053531401539
+          },
+          {
+            "site": "OXA1L site1",
+            "obs_pct": 3.034679,
+            "pred_mu": 0.725771799186289,
+            "pred_m0": 0.11548753075508605
+          },
+          {
+            "site": "OXA1L site2",
+            "obs_pct": 0.20125,
+            "pred_mu": 0.8724674589079577,
+            "pred_m0": 0.9335511761745561
+          },
+          {
+            "site": "OXA1L site3",
+            "obs_pct": 0.050742333333333334,
+            "pred_mu": 0.17395521928609675,
+            "pred_m0": 0.5494130104244683
+          },
+          {
+            "site": "B2M site2",
+            "obs_pct": 2.1987886666666667,
+            "pred_mu": 0.42114332379135067,
+            "pred_m0": 0.5972952242130004
+          },
+          {
+            "site": "B2M site3",
+            "obs_pct": 1.5162853333333333,
+            "pred_mu": 1.9749535892032393,
+            "pred_m0": 1.7003983972177792
+          }
+        ]
+      },
+      {
+        "sheet": "Fig. 2f",
+        "condition": "enIS621-tbRNA",
+        "mode": "target",
+        "n_loci": 8,
+        "spearman_vs_pct": -0.28571428571428575,
+        "spearman_m0_b54": 0.04761904761904763,
+        "pearson_log_pct": -0.24542686539857117,
+        "sites": [
+          {
+            "site": "AAVS1 site1",
+            "obs_pct": 5.438081,
+            "pred_mu": 0.9068164646642625,
+            "pred_m0": 1.302906332810111
+          },
+          {
+            "site": "AAVS1 site2",
+            "obs_pct": 1.7621093333333333,
+            "pred_mu": 0.7757035220163535,
+            "pred_m0": 0.7187354753104598
+          },
+          {
+            "site": "AAVS1 site4",
+            "obs_pct": 2.459609,
+            "pred_mu": 1.483648385323038,
+            "pred_m0": 0.44513468027795494
+          },
+          {
+            "site": "OXA1L site1",
+            "obs_pct": 5.856239333333334,
+            "pred_mu": 0.4758676374824183,
+            "pred_m0": 0.9760159203251915
+          },
+          {
+            "site": "OXA1L site2",
+            "obs_pct": 3.0136819999999997,
+            "pred_mu": 2.1988878682558046,
+            "pred_m0": 2.0556654460831254
+          },
+          {
+            "site": "OXA1L site3",
+            "obs_pct": 0.6797143333333334,
+            "pred_mu": 1.227430921184088,
+            "pred_m0": 1.987563610682285
+          },
+          {
+            "site": "B2M site2",
+            "obs_pct": 2.6395856666666666,
+            "pred_mu": 0.6244704096301823,
+            "pred_m0": 1.343468318788458
+          },
+          {
+            "site": "B2M site3",
+            "obs_pct": 1.9581609999999998,
+            "pred_mu": 1.575686404050193,
+            "pred_m0": 0.9762849677668148
+          }
+        ]
+      },
+      {
+        "sheet": "Fig. 2f",
+        "condition": "enIS621-tebRNA",
+        "mode": "donor",
+        "n_loci": 8,
+        "spearman_vs_pct": -0.3333333333333334,
+        "spearman_m0_b54": -0.2142857142857143,
+        "pearson_log_pct": -0.4906196924452198,
+        "sites": [
+          {
+            "site": "AAVS1 site1",
+            "obs_pct": 3.4124086666666664,
+            "pred_mu": 1.1234051214327623,
+            "pred_m0": 0.5679444652811777
+          },
+          {
+            "site": "AAVS1 site2",
+            "obs_pct": 0.35799,
+            "pred_mu": 2.128305604676192,
+            "pred_m0": 0.4492168447450827
+          },
+          {
+            "site": "AAVS1 site4",
+            "obs_pct": 5.059344666666667,
+            "pred_mu": 0.369485569402998,
+            "pred_m0": 0.0864053531401539
+          },
+          {
+            "site": "OXA1L site1",
+            "obs_pct": 19.6322,
+            "pred_mu": 0.725771799186289,
+            "pred_m0": 0.11548753075508605
+          },
+          {
+            "site": "OXA1L site2",
+            "obs_pct": 2.233419,
+            "pred_mu": 0.8724674589079577,
+            "pred_m0": 0.9335511761745561
+          },
+          {
+            "site": "OXA1L site3",
+            "obs_pct": 1.353373333333333,
+            "pred_mu": 0.17395521928609675,
+            "pred_m0": 0.5494130104244683
+          },
+          {
+            "site": "B2M site2",
+            "obs_pct": 5.933496666666667,
+            "pred_mu": 0.42114332379135067,
+            "pred_m0": 0.5972952242130004
+          },
+          {
+            "site": "B2M site3",
+            "obs_pct": 2.995021,
+            "pred_mu": 1.9749535892032393,
+            "pred_m0": 1.7003983972177792
+          }
+        ]
+      }
+    ],
+    "oxa1l_guideseq_guided_vs_nobrna_auroc": 0.5875,
+    "oxa1l_guideseq_n_guided": 28,
+    "oxa1l_guideseq_n_nobrna": 20,
+    "oxa1l_guideseq_spearman_reads": 0.36710588852515064
+  },
+  "compute_sec": 197.22571396827698
+}

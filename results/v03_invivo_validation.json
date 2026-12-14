@@ -1,0 +1,376 @@
+{
+  "go_python_parity_max_diff": 4.920256646556709e-09,
+  "ecoli_nz_cp053602_validation": {
+    "candidate_pool_policy": "Strictly outcome-blind CT-core sequence predicates only (`CT & h_tbl <= 4` for TBL channel; `CT & h_dbl <= 4` for DBL channel); zero empirical-row injection (`or er is not None` removed). Total-recall-adjusted AUPRC penalizes out-of-filter empirical positives with score=-1e9.",
+    "decomposed_channel_1_programmed_tbl": {
+      "n_pool": 149742,
+      "n_pos_in_pool": 65,
+      "n_pos_out_of_filter": 95,
+      "n_pos_total_empirical": 160,
+      "BridgeEvaluator_11mer_NegLev": {
+        "auprc": 0.05431392671833977,
+        "auroc": 0.9268730461131431,
+        "top20_hits": 2,
+        "top50_hits": 5,
+        "total_recall_adjusted_auprc": 0.0226990550335628
+      },
+      "Full14mer_NegLev": {
+        "auprc": 0.13353779173516467,
+        "auroc": 0.9542445501878148,
+        "top20_hits": 9,
+        "top50_hits": 13,
+        "total_recall_adjusted_auprc": 0.05488375019664791
+      },
+      "Neg_Hamming_11mer": {
+        "auprc": 0.05478357373113521,
+        "auroc": 0.9235183351226564,
+        "top20_hits": 2,
+        "top50_hits": 5,
+        "total_recall_adjusted_auprc": 0.02288984913251095
+      },
+      "CRISPRoff_Unfitted_NegDGphys": {
+        "auprc": 0.004848208895848497,
+        "auroc": 0.8737330795903591,
+        "top20_hits": 0,
+        "top50_hits": 0,
+        "total_recall_adjusted_auprc": 0.002603607168175723
+      },
+      "M0_B54_Base_TBL": {
+        "auprc": 0.07852573598876844,
+        "auroc": 0.953485017224269,
+        "top20_hits": 4,
+        "top50_hits": 7,
+        "total_recall_adjusted_auprc": 0.03253510254967445
+      },
+      "BiophysSIM_v02_TBL": {
+        "auprc": 0.129059386966266,
+        "auroc": 0.971977761343529,
+        "top20_hits": 4,
+        "top50_hits": 13,
+        "total_recall_adjusted_auprc": 0.053064398259282844
+      }
+    },
+    "decomposed_channel_2_programmed_dbl_halfmatch": {
+      "n_pool": 180792,
+      "n_pos_in_pool": 51,
+      "n_pos_out_of_filter": 109,
+      "n_pos_total_empirical": 160,
+      "BridgeEvaluator_11mer_NegLev_DBL": {
+        "auprc": 0.051132882105008846,
+        "auroc": 0.8350676968050154,
+        "top20_hits": 4,
+        "top50_hits": 4,
+        "total_recall_adjusted_auprc": 0.016901145681532594
+      },
+      "Full14mer_NegLev_DBL": {
+        "auprc": 0.14189946340397527,
+        "auroc": 0.9108212043427759,
+        "top20_hits": 8,
+        "top50_hits": 16,
+        "total_recall_adjusted_auprc": 0.04583299347057814
+      },
+      "Neg_Hamming_11mer_DBL": {
+        "auprc": 0.051391573197194146,
+        "auroc": 0.8410274761057176,
+        "top20_hits": 4,
+        "top50_hits": 4,
+        "total_recall_adjusted_auprc": 0.01698360346716666
+      },
+      "CRISPRoff_Unfitted_NegDGphys_DBL": {
+        "auprc": 0.011558548517554912,
+        "auroc": 0.8293786982152231,
+        "top20_hits": 0,
+        "top50_hits": 1,
+        "total_recall_adjusted_auprc": 0.004286826850531654
+      },
+      "M0_B54_Base_DBL": {
+        "auprc": 0.05454820779628835,
+        "auroc": 0.8304704999278025,
+        "top20_hits": 4,
+        "top50_hits": 4,
+        "total_recall_adjusted_auprc": 0.017989780745627945
+      },
+      "BiophysSIM_v02_DBL": {
+        "auprc": 0.04905291423662601,
+        "auroc": 0.8728365071414614,
+        "top20_hits": 4,
+        "top50_hits": 4,
+        "total_recall_adjusted_auprc": 0.01623815592348557
+      }
+    },
+    "wt_is621_outcome_blind_tbl": {
+      "n_pool": 15649,
+      "n_pos_in_pool": 162,
+      "n_pos_out_of_filter": 11,
+      "n_pos_total_empirical": 173,
+      "BridgeEvaluator_11mer_NegLev": {
+        "auprc": 0.4587879283115786,
+        "auroc": 0.9905177341091334,
+        "top20_hits": 6,
+        "top50_hits": 25,
+        "total_recall_adjusted_auprc": 0.43031886810481773
+      },
+      "Full14mer_NegLev": {
+        "auprc": 0.3306263358230618,
+        "auroc": 0.9797498419622351,
+        "top20_hits": 13,
+        "top50_hits": 28,
+        "total_recall_adjusted_auprc": 0.31030627860690024
+      },
+      "CRISPRoff_Unfitted_NegDGphys": {
+        "auprc": 0.35346924305505345,
+        "auroc": 0.9486735988048915,
+        "top20_hits": 0,
+        "top50_hits": 1,
+        "total_recall_adjusted_auprc": 0.3316967466507305
+      },
+      "M0_B54_Base_TBL": {
+        "auprc": 0.4481967400318258,
+        "auroc": 0.9862112548397819,
+        "top20_hits": 4,
+        "top50_hits": 6,
+        "total_recall_adjusted_auprc": 0.420401107981581
+      },
+      "BiophysSIM_v02_TBL": {
+        "auprc": 0.8498720799193291,
+        "auroc": 0.9918131256242791,
+        "top20_hits": 19,
+        "top50_hits": 47,
+        "total_recall_adjusted_auprc": 0.7965363973560061
+      },
+      "pos_spearman_be_11mer_neg_lev": 0.3314756886496487,
+      "pos_spearman_crisproff_neg_dg": 0.2638126291711008,
+      "pos_spearman_m0": 0.17261093024879878,
+      "pos_spearman_biophys": 0.3588162496194552
+    },
+    "per_construct_summary": [
+      {
+        "construct": "bridge_RNA_1-4bp-RTG_D-WT",
+        "n_tbl_pool": 17809,
+        "n_tbl_pos": 11,
+        "n_tbl_missed_out_of_filter": 2,
+        "n_dbl_pool": 22599,
+        "n_dbl_pos": 3,
+        "n_dbl_missed_out_of_filter": 10,
+        "tbl_auprc_biophys": 0.1421361988689647,
+        "tbl_auprc_be11mer": 0.03933328485902268
+      },
+      {
+        "construct": "bridge_RNA_1_7bp_RTG_D-WT",
+        "n_tbl_pool": 17808,
+        "n_tbl_pos": 10,
+        "n_tbl_missed_out_of_filter": 3,
+        "n_dbl_pool": 22599,
+        "n_dbl_pos": 5,
+        "n_dbl_missed_out_of_filter": 8,
+        "tbl_auprc_biophys": 0.11789037525565282,
+        "tbl_auprc_be11mer": 0.06458672849358489
+      },
+      {
+        "construct": "bridge_RNA_2_4bp_RTG_D-WT",
+        "n_tbl_pool": 20857,
+        "n_tbl_pos": 12,
+        "n_tbl_missed_out_of_filter": 32,
+        "n_dbl_pool": 22599,
+        "n_dbl_pos": 13,
+        "n_dbl_missed_out_of_filter": 31,
+        "tbl_auprc_biophys": 0.1630280614751745,
+        "tbl_auprc_be11mer": 0.02133564362914038
+      },
+      {
+        "construct": "bridge_RNA_2_7bp_RTG_D-WT",
+        "n_tbl_pool": 20856,
+        "n_tbl_pos": 8,
+        "n_tbl_missed_out_of_filter": 18,
+        "n_dbl_pool": 22599,
+        "n_dbl_pos": 13,
+        "n_dbl_missed_out_of_filter": 13,
+        "tbl_auprc_biophys": 0.30388325205555045,
+        "tbl_auprc_be11mer": 0.049141632256190726
+      },
+      {
+        "construct": "bridge_RNA_3_4bp_RTG_D-WT",
+        "n_tbl_pool": 15214,
+        "n_tbl_pos": 6,
+        "n_tbl_missed_out_of_filter": 18,
+        "n_dbl_pool": 22599,
+        "n_dbl_pos": 8,
+        "n_dbl_missed_out_of_filter": 16,
+        "tbl_auprc_biophys": 0.2200108072951871,
+        "tbl_auprc_be11mer": 0.1882252725297084
+      },
+      {
+        "construct": "bridge_RNA_3_7bp_RTG_D-WT",
+        "n_tbl_pool": 15213,
+        "n_tbl_pos": 5,
+        "n_tbl_missed_out_of_filter": 5,
+        "n_dbl_pool": 22599,
+        "n_dbl_pos": 2,
+        "n_dbl_missed_out_of_filter": 8,
+        "tbl_auprc_biophys": 0.5582587064676616,
+        "tbl_auprc_be11mer": 0.4616071428571428
+      },
+      {
+        "construct": "bridge_RNA_4_4bp_RTG_D-WT",
+        "n_tbl_pool": 20993,
+        "n_tbl_pos": 7,
+        "n_tbl_missed_out_of_filter": 9,
+        "n_dbl_pool": 22599,
+        "n_dbl_pos": 4,
+        "n_dbl_missed_out_of_filter": 12,
+        "tbl_auprc_biophys": 0.17088940640307482,
+        "tbl_auprc_be11mer": 0.05302382540211816
+      },
+      {
+        "construct": "bridge_RNA_4_7bp_RTG_D-WT",
+        "n_tbl_pool": 20992,
+        "n_tbl_pos": 6,
+        "n_tbl_missed_out_of_filter": 8,
+        "n_dbl_pool": 22599,
+        "n_dbl_pos": 3,
+        "n_dbl_missed_out_of_filter": 11,
+        "tbl_auprc_biophys": 0.28475244248185594,
+        "tbl_auprc_be11mer": 0.03108006085535387
+      }
+    ],
+    "quantitative_read_pct_spearman_tbl_pool": {
+      "n_pos_in_tbl_pool": 65,
+      "spearman_be_11mer_neg_lev": 0.23540328938433094,
+      "spearman_crisproff_neg_dg": 0.33280857556494053,
+      "spearman_m0_b54_tbl": 0.16511967138915595,
+      "spearman_biophys_tbl": 0.2223789392740455
+    }
+  },
+  "human_enis621_guo2026_validation": {
+    "folding_scaffold_proxy": "177-nt bRNA/ebRNA proxy for 280-nt tbRNA/tebRNA constructs (trimming internal xrRNA/Csy4 insertions not parameterized by bacterial IS621)",
+    "endogenous_human_loci_transfer_boundary_n8": [
+      {
+        "sheet": "Fig. 2d",
+        "condition": "IS621-bRNA",
+        "mode": "target",
+        "n_loci": 8,
+        "spearman_vs_pct": -0.3571428571428572,
+        "spearman_m0_b54": -0.6428571428571429,
+        "scaffold_proxy_note": "exact 177-nt"
+      },
+      {
+        "sheet": "Fig. 2d",
+        "condition": "IS621-ebRNA",
+        "mode": "donor",
+        "n_loci": 8,
+        "spearman_vs_pct": -0.2380952380952381,
+        "spearman_m0_b54": -0.11904761904761905,
+        "scaffold_proxy_note": "exact 177-nt"
+      },
+      {
+        "sheet": "Fig. 2d",
+        "condition": "enIS621-bRNA",
+        "mode": "target",
+        "n_loci": 8,
+        "spearman_vs_pct": -0.2380952380952381,
+        "spearman_m0_b54": -0.3333333333333334,
+        "scaffold_proxy_note": "exact 177-nt"
+      },
+      {
+        "sheet": "Fig. 2d",
+        "condition": "enIS621-ebRNA",
+        "mode": "donor",
+        "n_loci": 8,
+        "spearman_vs_pct": -0.19047619047619052,
+        "spearman_m0_b54": -0.30952380952380953,
+        "scaffold_proxy_note": "exact 177-nt"
+      },
+      {
+        "sheet": "Fig. 2d",
+        "condition": "enIS621-tbRNA",
+        "mode": "target",
+        "n_loci": 8,
+        "spearman_vs_pct": -0.30952380952380953,
+        "spearman_m0_b54": -0.8095238095238096,
+        "scaffold_proxy_note": "177-nt bRNA/ebRNA proxy for 280-nt tbRNA/tebRNA"
+      },
+      {
+        "sheet": "Fig. 2d",
+        "condition": "enIS621-tebRNA",
+        "mode": "donor",
+        "n_loci": 8,
+        "spearman_vs_pct": -0.6904761904761906,
+        "spearman_m0_b54": -0.4523809523809524,
+        "scaffold_proxy_note": "177-nt bRNA/ebRNA proxy for 280-nt tbRNA/tebRNA"
+      },
+      {
+        "sheet": "Fig. 2f",
+        "condition": "IS621-bRNA",
+        "mode": "target",
+        "n_loci": 8,
+        "spearman_vs_pct": -0.09523809523809526,
+        "spearman_m0_b54": -0.4523809523809524,
+        "scaffold_proxy_note": "exact 177-nt"
+      },
+      {
+        "sheet": "Fig. 2f",
+        "condition": "IS621-ebRNA",
+        "mode": "donor",
+        "n_loci": 8,
+        "spearman_vs_pct": 0.14285714285714288,
+        "spearman_m0_b54": -0.14285714285714288,
+        "scaffold_proxy_note": "exact 177-nt"
+      },
+      {
+        "sheet": "Fig. 2f",
+        "condition": "enIS621-bRNA",
+        "mode": "target",
+        "n_loci": 8,
+        "spearman_vs_pct": -0.261904761904762,
+        "spearman_m0_b54": -0.30952380952380953,
+        "scaffold_proxy_note": "exact 177-nt"
+      },
+      {
+        "sheet": "Fig. 2f",
+        "condition": "enIS621-ebRNA",
+        "mode": "donor",
+        "n_loci": 8,
+        "spearman_vs_pct": -0.30952380952380953,
+        "spearman_m0_b54": -0.14285714285714288,
+        "scaffold_proxy_note": "exact 177-nt"
+      },
+      {
+        "sheet": "Fig. 2f",
+        "condition": "enIS621-tbRNA",
+        "mode": "target",
+        "n_loci": 8,
+        "spearman_vs_pct": -0.261904761904762,
+        "spearman_m0_b54": 0.04761904761904763,
+        "scaffold_proxy_note": "177-nt bRNA/ebRNA proxy for 280-nt tbRNA/tebRNA"
+      },
+      {
+        "sheet": "Fig. 2f",
+        "condition": "enIS621-tebRNA",
+        "mode": "donor",
+        "n_loci": 8,
+        "spearman_vs_pct": -0.3333333333333334,
+        "spearman_m0_b54": -0.2142857142857143,
+        "scaffold_proxy_note": "177-nt bRNA/ebRNA proxy for 280-nt tbRNA/tebRNA"
+      }
+    ],
+    "oxa1l_guideseq_tbrna_target_hero": {
+      "n_guided": 11,
+      "n_nobrna": 20,
+      "auroc_vs_nobrna": 0.6568181818181819,
+      "spearman_reads": 0.503433812384396
+    },
+    "oxa1l_guideseq_tebrna_donor_hero": {
+      "n_guided": 17,
+      "n_nobrna": 20,
+      "auroc_vs_nobrna": 0.5705882352941176,
+      "spearman_reads": -0.032736562938919196
+    },
+    "oxa1l_guideseq_pooled_matched_channel": {
+      "n_guided": 28,
+      "n_nobrna": 20,
+      "auroc_vs_nobrna": 0.6071428571428571,
+      "spearman_reads": 0.1699713703717774
+    }
+  },
+  "compute_sec": 153.3433518409729
+}

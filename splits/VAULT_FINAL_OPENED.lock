@@ -1,0 +1,14 @@
+{
+  "split": "VAULT_FINAL",
+  "opened_provenance": {
+    "git_sha": "63d84a61f28fd6c6af48cd902ee7fe3d2a32aa02",
+    "track_dirty": false,
+    "track_dirty_lines": [],
+    "repo_dirty": true,
+    "script_sha256": "0e7739c17f9f9198a4701747df9d7e195c09893dead97ba1deb2e0248481f8ec",
+    "extract_lib_sha256": "c32a473848b5f08ebd86e0a683872f7c714a220b8a4474e08c0cd2e27beaa296",
+    "go_models_sha256": "d82f454582359726a530679234918db08a7cbe679fd1fa2e80761bd9c9187382",
+    "gbdt_models_sha256": "22984a1a087167e22fd4b640036b5310c39fefb8855ebe13995aa7b58a1da0e4",
+    "timestamp_utc": "2026-12-13T18:54:05Z"
+  }
+}
