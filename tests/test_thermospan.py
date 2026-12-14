@@ -7,6 +7,7 @@ import json
 import pathlib
 import sys
 
+import tempfile
 import numpy as np
 
 WS = pathlib.Path(__file__).resolve().parent.parent
@@ -14,7 +15,7 @@ MULTICOLLIS = WS.parent / "Multicollis-maximalis"
 PROC_RAW = MULTICOLLIS / "scratch" / "cld319_bridge_rna_epistasis" / "processed"
 sys.path.insert(0, str(WS / "scripts"))
 
-from thermospan import cli, load_frozen_models, scan_sequence, score_guide  # noqa: E402
+from thermospan import SCOPE_NOTE, cli, design_guides, load_frozen_models, scan_sequence, score_guide  # noqa: E402
 from thermospan.scorer import compute_features  # noqa: E402
 
 
@@ -91,6 +92,71 @@ def test_score_guide_and_scan_sequence_smoke(capsys):
     assert abs(captured["pred_log10_cpm_plus1"] - out["pred_log10_cpm_plus1"]) < 1e-10
 
 
+def test_design_guides_and_cli_smoke(capsys):
+    flank = "ACACACACACACACACAC"  # 18 nt with zero CT/AG
+    site_a_14 = "GGGACCCCTAGGCA"  # + strand CT site
+    site_b_rc14 = "CGATAAGCGCAACG"  # - strand rc("CGTTGCGCTTATCG"), zero CT in forward strand
+    dbl_1mm_14 = "ACAGTCTCTTGTAT"  # 1-mm from WT donor ACAGTATCTTGTAT
+
+    locus_block = flank + site_a_14 + flank + site_b_rc14 + flank
+    contig1 = flank + locus_block + flank
+    contig2 = flank + site_a_14 + flank + dbl_1mm_14 + flank
+    contigs = [("contig1", contig1), ("contig2", contig2)]
+
+    # 1. Region scan in default 11-bp mode
+    reg = f"contig1:{len(flank) + 1}-{len(flank) + len(locus_block)}"
+    res = design_guides(contigs, region=reg, max_hamming=4, workers=1, top_on_target=10, top_k=10)
+    assert res["in_fasta"] is True
+    assert "Escherichia coli" in res["scope_note"] and SCOPE_NOTE == res["scope_note"]
+    by_key = {(c["tbl11"], c["strand"]): c for c in res["candidates"]}
+    assert ("GGGACCCCTAG", "+") in by_key
+    assert ("CGTTGCGCTTA", "-") in by_key
+
+    cand_a = by_key[("GGGACCCCTAG", "+")]
+    assert cand_a["n_tbl_offtargets"] >= 1
+    assert cand_a["tbl_safety_margin"] is not None
+    assert abs(cand_a["tbl_safety_margin"]) < 1e-6  # exact duplicate on contig2
+    assert cand_a["n_dbl_offtargets"] >= 1
+    assert cand_a["max_dbl_offtarget_eta"] is not None
+
+    cand_b = by_key[("CGTTGCGCTTA", "-")]
+    assert cand_b["n_tbl_offtargets"] == 0
+    assert cand_b["tbl_safety_margin"] is None
+    assert cand_b["pareto_optimal"] is True
+
+    # 2. Extended 14-bp mode keeps apples-to-apples scale parity for exact duplicate (margin == 0)
+    res14 = design_guides(contigs, region=reg, extended_14bp=True, max_hamming=4, workers=1, top_on_target=10, top_k=10)
+    cand_a14 = {(c["tbl11"], c["strand"]): c for c in res14["candidates"]}[("GGGACCCCTAG", "+")]
+    assert abs(cand_a14["tbl_safety_margin"]) < 1e-6
+
+    # 3. target-seq mode: FASTA-matched and synthetic unembedded target
+    res_seq = design_guides(contigs, target_seq=locus_block, max_hamming=4, workers=1, top_on_target=10, top_k=10)
+    assert res_seq["in_fasta"] is True and len(res_seq["candidates"]) == len(res["candidates"])
+
+    res_ext = design_guides(contigs, target_seq=flank + "CCTACCACTAA" + flank, max_hamming=4, workers=1, top_on_target=5, top_k=5)
+    assert res_ext["in_fasta"] is False
+    assert any(c["tbl11"] == "CCTACCACTAA" and c["strand"] == "+" for c in res_ext["candidates"])
+
+    # 4. CLI design subcommand (--format tsv and --format json)
+    with tempfile.NamedTemporaryFile("w", suffix=".fna", delete=False) as tf:
+        tf.write(f">contig1\n{contig1}\n>contig2\n{contig2}\n")
+        fasta_path = pathlib.Path(tf.name)
+    try:
+        rc_tsv = cli.main(["design", "--fasta", str(fasta_path), "--region", reg, "--workers", "1", "--format", "tsv"])
+        assert rc_tsv == 0
+        tsv_lines = capsys.readouterr().out.strip().splitlines()
+        assert len(tsv_lines) >= 3
+        assert tsv_lines[0].startswith("contig\tstart\tend\tcore_start\tstrand\ttbl11\ttbl14\t")
+
+        rc_json = cli.main(["design", "--fasta", str(fasta_path), "--target-seq", locus_block, "--workers", "1", "--format", "json"])
+        assert rc_json == 0
+        parsed = json.loads(capsys.readouterr().out)
+        assert parsed["n_locus_candidates"] == res["n_locus_candidates"]
+        assert parsed["candidates"][0]["pareto_optimal"] is True
+    finally:
+        fasta_path.unlink(missing_ok=True)
+
+
 if __name__ == "__main__":
     import contextlib
     import io
@@ -104,10 +170,14 @@ if __name__ == "__main__":
                 def __init__(self, out):
                     self.out = out
 
-            return _R(self.buf.getvalue())
+            val = self.buf.getvalue()
+            self.buf.truncate(0)
+            self.buf.seek(0)
+            return _R(val)
 
     test_parity_vs_frozen_v03_dev_50_target_and_donor()
     cap = _Cap()
     with contextlib.redirect_stdout(cap.buf):
         test_score_guide_and_scan_sequence_smoke(cap)
-    print("ALL THERMOSPAN TESTS PASSED (max|diff| < 1e-8 parity + scan + CLI)")
+        test_design_guides_and_cli_smoke(cap)
+    print("ALL THERMOSPAN TESTS PASSED (max|diff| < 1e-8 parity + score + scan + design + CLI)")
