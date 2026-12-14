@@ -138,17 +138,20 @@ def draw_panel_a_schematic(ax) -> None:
     ax.text(56.2, 41.9, "CT\ncore\np8–p9", fontsize=4.95, fontweight="bold",
             color=PAL["ink"], ha="center", va="center", zorder=4)
 
-    # Left arm: bottom strand RNA:DNA hybrid (LTG/LDG p1-p5 + HSG p6-p7)
-    ax.plot([21.5, 41.0], [36.0, 36.0], color=PAL["hero"], lw=2.0, solid_capstyle="round", zorder=3)
-    ax.plot([42.8, 50.6], [36.0, 36.0], color=PAL["hero_ext14"], lw=2.0, solid_capstyle="round", zorder=3)
-    for xtick in np.linspace(23.0, 39.8, 5):
+    # Left arm: bottom strand RNA:DNA hybrid spans ALL of p1-p7 (LTG/LDG);
+    # Top strand carries handshake guide HSG at p6-p7 (opposite p6-p7 of LTG/LDG)
+    ax.plot([21.5, 50.6], [36.0, 36.0], color=PAL["hero"], lw=2.0, solid_capstyle="round", zorder=3)
+    for xtick in np.linspace(23.2, 48.8, 7):
         ax.plot([xtick, xtick], [32.2, 35.6], color=PAL["hero"], lw=0.75, zorder=3)
-    for xtick in [44.8, 48.6]:
-        ax.plot([xtick, xtick], [32.2, 35.6], color=PAL["hero_ext14"], lw=0.85, zorder=3)
-    ax.text(31.2, 38.0, "LTG / LDG", fontsize=5.1, fontweight="bold", color=PAL["ink"], ha="center", va="bottom")
-    ax.text(31.2, 29.8, "p1–p5", fontsize=4.85, color=PAL["ink"], ha="center", va="top")
-    ax.text(46.7, 38.0, "HSG", fontsize=5.1, fontweight="bold", color=PAL["ink"], ha="center", va="bottom")
-    ax.text(46.7, 29.8, "p6–p7", fontsize=4.85, color=PAL["ink"], ha="center", va="top")
+    ax.text(36.0, 38.0, "LTG / LDG", fontsize=5.1, fontweight="bold", color=PAL["ink"], ha="center", va="bottom")
+    ax.text(36.0, 29.8, "p1–p7", fontsize=4.85, color=PAL["ink"], ha="center", va="top")
+
+    # Top strand handshake guide (HSG, p6-p7) paired with TOP DNA strand
+    ax.plot([42.6, 50.6], [47.8, 47.8], color=PAL["hero_ext14"], lw=2.0, solid_capstyle="round", zorder=3)
+    for xtick in [44.6, 48.6]:
+        ax.plot([xtick, xtick], [48.2, 51.6], color=PAL["hero_ext14"], lw=0.85, zorder=3)
+    ax.text(46.6, 45.4, "HSG", fontsize=5.1, fontweight="bold", color=PAL["ink"], ha="center", va="top")
+    ax.text(46.6, 53.5, "p6–p7", fontsize=4.75, color=PAL["ink"], ha="center", va="bottom")
 
     # Right arm: top strand RNA:DNA hybrid (RTG/RDG p10-p11 solid + p12-p14 dashed)
     ax.plot([61.8, 70.6], [47.8, 47.8], color=PAL["donor"], lw=2.0, solid_capstyle="round", zorder=3)
@@ -219,11 +222,11 @@ def draw_panel_b_panorama(ax_t, ax_d, mm_t, y_t, mm_d, y_d, rep_qc, audit2, audi
     strata_cols = [PAL["mm0"], PAL["mm1"], PAL["mm2"]]
 
     for ax, screen_title, n_tot, mm_arr, y_arr, sb_vals, r12_vals, accent in [
-        (ax_t, f"Target × TBL (n = {n_tot:,})" if (n_tot := n_t_total) else "", n_t_total, mm_t, y_t, t_sb, t_r12, PAL["target"]),
-        (ax_d, f"Donor × DBL (n = {n_tot:,})" if (n_tot := n_d_total) else "", n_d_total, mm_d, y_d, d_sb, d_r12, PAL["donor"]),
+        (ax_t, f"Target × TBL\n(dev. n = {len(y_t):,} of {n_t_total:,})", n_t_total, mm_t, y_t, t_sb, t_r12, PAL["target"]),
+        (ax_d, f"Donor × DBL\n(dev. n = {len(y_d):,} of {n_d_total:,})", n_d_total, mm_d, y_d, d_sb, d_r12, PAL["donor"]),
     ]:
         fs.clean_ax(ax, grid="y")
-        ax.set_title(screen_title, fontsize=6.5, fontweight="bold", color=PAL["ink"], pad=3.5, loc="left")
+        ax.set_title(screen_title, fontsize=5.9, fontweight="bold", color=PAL["ink"], pad=3.0, loc="left")
 
         for idx, (mval, col) in enumerate(zip(strata_vals, strata_cols)):
             sub = y_arr[mm_arr == mval]
@@ -345,15 +348,16 @@ def draw_panel_c_heuristics(ax_top, ax_bot, field_bl, audit2, audit3, cld319) ->
             ax_top.scatter([v], [yi - 0.16], s=20, marker=markers[k], color=PAL["donor"], edgecolor=PAL["white"], lw=0.45, zorder=5)
 
     # Direct annotations
-    ax_top.text(-0.015, 2.40, "Negative on Target\n(−0.11 to −0.15)", fontsize=4.45, fontweight="bold",
-                color=PAL["ink"], ha="right", va="bottom")
+    ax_top.text(-0.025, 2.40, "Negative on Target\n(−0.11 to −0.15)", fontsize=4.35, fontweight="bold",
+                color=PAL["ink"], ha="right", va="bottom", zorder=6,
+                bbox=dict(boxstyle="round,pad=0.14", fc=PAL["white"], ec="none", alpha=0.95))
     ax_top.text(0.20, 1.80, "+0.12 to +0.16\n(Donor)", fontsize=4.8, color=PAL["ink"], ha="left", va="center")
     ax_top.text(t_hero_rho + 0.025, 0.16, f"{t_hero_rho:.2f}", fontsize=5.2, fontweight="bold", color=PAL["ink"], va="center")
     ax_top.text(d_hero_rho + 0.025, -0.16, f"{d_hero_rho:.2f}", fontsize=5.2, fontweight="bold", color=PAL["ink"], va="center")
 
     ax_top.set_yticks(y_pos)
     ax_top.set_yticklabels([r[0] for r in rows], fontsize=5.6)
-    ax_top.set_xlim(-0.26, 0.96)
+    ax_top.set_xlim(-0.30, 0.96)
     ax_top.set_ylim(-0.48, 2.90)
     ax_top.set_xlabel("Matched-guide rank correlation (Spearman ρ)", fontsize=fs.AXIS_LABEL_FS - 0.2)
 
@@ -523,7 +527,7 @@ def main() -> None:
 
     # Independent sub-grids so Panel a uses full left width while Panel c has roomy y-tick margin
     gs_a = gridspec.GridSpec(1, 1, figure=fig, left=0.032, right=0.465, top=0.925, bottom=0.555)
-    gs_b = gridspec.GridSpec(1, 2, figure=fig, left=0.545, right=0.985, top=0.905, bottom=0.565, wspace=0.09)
+    gs_b = gridspec.GridSpec(1, 2, figure=fig, left=0.545, right=0.985, top=0.875, bottom=0.565, wspace=0.09)
     gs_c = gridspec.GridSpec(2, 1, figure=fig, left=0.145, right=0.465, top=0.440, bottom=0.068, height_ratios=[1.12, 0.96], hspace=0.48)
     gs_d = gridspec.GridSpec(1, 2, figure=fig, left=0.545, right=0.985, top=0.425, bottom=0.075, wspace=0.09)
 
@@ -536,7 +540,7 @@ def main() -> None:
     ax_b1 = fig.add_subplot(gs_b[0, 0])
     ax_b2 = fig.add_subplot(gs_b[0, 1])
     draw_panel_b_panorama(ax_b1, ax_b2, mm_t, y_t, mm_d, y_d, rep_qc, audit2, audit3)
-    fs.panel_label(ax_b1, "b", "Recombination landscape across 38,337 oligo pairs", x_letter=-0.28, y_letter=1.12, x_sub=-0.04, y_sub=1.11)
+    fs.panel_label(ax_b1, "b", "Recombination landscape (dev. of 38,337 pairs)", x_letter=-0.28, y_letter=1.15, x_sub=-0.04, y_sub=1.14)
 
     # Panel c: Heuristic failures (top correlation, bottom dead-guide rate)
     ax_c1 = fig.add_subplot(gs_c[0, 0])
@@ -563,16 +567,16 @@ def main() -> None:
         (
             "a)",
             "Structural contrast between a single-stranded CRISPR–Cas9 R-loop with a displaced DNA strand (top) and the IS621 177-nt bridge RNA internal loop (middle), "
-            "which base-pairs simultaneously to bottom-strand left guides (LTG or LDG, positions 1–5; handshake guide HSG, positions 6–7) and top-strand right guides "
+            "which base-pairs simultaneously to bottom-strand left guides (LTG or LDG, positions 1–7) and top-strand handshake guide (HSG, positions 6–7) and right guides "
             "(RTG or RDG, positions 10–11, with extended right-arm positions 12–14) flanking the central CT dinucleotide core (positions 8–9). "
             "Four biophysical energy blocks project onto a single latent thermodynamic index η mapped through a smooth cubic-spline link *g*(η) (bottom)."
         ),
         (
             "b)",
-            "Empirical recombination efficiency (log₁₀(CPM + 1)) across matched guides, single mismatches and double mismatches in the development set "
-            "(half-violins, interquartile bars, white medians and subsampled oligos), paired with below-axis bars showing detection-floor zero fractions "
-            "(Target: 0.4% to 2.4%; Donor: 13.8% to 62.0%). Boxes above each stratum report two-replicate Spearman–Brown reliability ceilings (SB) "
-            "alongside lower single-replicate pairwise noise floors (*r*²₁₂)."
+            "Empirical recombination efficiency (log₁₀(CPM + 1)) across matched guides, single mismatches and double mismatches in the development cohorts "
+            "(*n* = 9,016 of 17,400 Target; *n* = 10,603 of 20,937 Donor; half-violins, interquartile bars, white medians and subsampled oligos), paired with "
+            "below-axis bars showing development detection-floor zero fractions (Target: 0.4% to 2.4%; Donor: 13.8% to 62.0%). Boxes above each stratum report "
+            "development two-replicate Spearman–Brown reliability ceilings (SB) alongside pairwise inter-replicate *R*² (*r*²₁₂)."
         ),
         (
             "c)",
@@ -580,8 +584,8 @@ def main() -> None:
             "development (circles), frozen validation (squares) and frozen test (triangles) sets shows BridgeEvaluator native-fold similarity "
             "correlates negatively with Target activity (−0.11 to −0.15) despite weak positive correlation on Donor (+0.12 to +0.16), whereas "
             "unfitted CRISPRoff physical ΔG captures only modest rank signal relative to ThermoSpan. Bottom: random-anchored diverging lollipop "
-            "plot of inactive target-guide selection rates when picking the top-ranked guide from pools of 20 matched candidates (BridgeEvaluator "
-            "picks 64.7% dead guides versus 53.5% random and 4.1% for ThermoSpan; BridgeRNADesigner binary rules explain negative matched-guide "
+            "plot of inactive (< 10 CPM) target-guide selection rates when picking the top-ranked guide from pools of 20 matched candidates (BridgeEvaluator "
+            "picks 64.7% inactive (< 10 CPM) guides versus 53.5% random baseline and 4.1% for ThermoSpan; BridgeRNADesigner binary rules explain negative matched-guide "
             "variance, *R*² = −0.23)."
         ),
         (

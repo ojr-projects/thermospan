@@ -214,8 +214,9 @@ def main() -> None:
         ax_c1.spines[sp].set_linewidth(0.55)
         ax_c1.spines[sp].set_color(PAL["ink"])
     ax_c1.set_title("Human loci Spearman ρ (n = 8)", fontsize=5.6, fontstyle="italic", color=PAL["ink"], pad=3.0, loc="left")
-    ax_c1.text(0.5, -0.20, "*177-nt core proxy for 280-nt split scaffold", transform=ax_c1.transAxes,
-               fontsize=4.35, fontstyle="italic", color=PAL["ink"], ha="center", va="top")
+    ax_c1.text(0.5, -0.19,
+               "A1: 82-bp donor (Fig. 2d); A2: 2.3-kb plasmid donor (Fig. 2f)\n*177-nt core proxy for 280-nt split scaffold",
+               transform=ax_c1.transAxes, fontsize=4.1, fontstyle="italic", color=PAL["ink"], ha="center", va="top")
 
     # c2: OXA1L GUIDE-seq AUROC as chance-anchored (0.50) lollipop
     fs.clean_ax(ax_c2, grid="y")
@@ -271,10 +272,10 @@ def main() -> None:
             "c)",
             "Left: Spearman rank correlation matrix across eight endogenous human chromosomal loci (*n* = 8, severely underpowered) comparing "
             "wild-type IS621 and engineered cationic enIS621 recombinases across intact and 280-nt split scaffolds (tbRNA and tebRNA proxied via "
-            "177-nt cores) across two independent assays (Guo et al. 2026 Fig. 2d and Fig. 2f; *ρ* = −0.69 to +0.14), confirming absence of "
-            "zero-shot bacterial-to-human transfer. Right: chance-anchored (0.50 dashed line) lollipop plot of OXA1L GUIDE-seq AUROC versus "
-            "no-guide controls (0.657 Target, 0.571 Donor, 0.607 pooled), noting that Guo et al. demonstrated OXA1L GUIDE-seq lacked CT-core enrichment "
-            "above no-guide background."
+            "177-nt cores) across two independent assays (A1: 82-bp donor, Guo et al. 2026 Fig. 2d; A2: 2.3-kb plasmid donor, Guo et al. 2026 "
+            "Fig. 2f; *ρ* = −0.69 to +0.14), confirming absence of zero-shot bacterial-to-human transfer. Right: chance-anchored (0.50 dashed line) "
+            "lollipop plot of OXA1L GUIDE-seq AUROC versus no-guide controls (0.657 Target, 0.571 Donor, 0.607 pooled), noting that Guo et al. "
+            "demonstrated OXA1L GUIDE-seq lacked CT-core enrichment above no-guide background."
         ),
     ]
 

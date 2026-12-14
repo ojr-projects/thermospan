@@ -318,9 +318,10 @@ def main() -> None:
         ),
         (
             "b)",
-            "Split-scale Cleveland dot plot of the top ten permutation-importance drivers (mean ± s.d.) explaining the matched-donor development-set "
-            "residual of 455-feature gradient-boosted trees over ThermoSpan. Local structural-sequence interactions dominate—led by cytosine at donor "
-            "handshake-guide position 7 (DBL p7 = C, 0.358) and core-flanking unpairedness (0.093). Callout notes that high development training "
+            "Split-scale Cleveland dot plot of the top ten 5-repeat permutation-importance drivers (mean ± s.d.) of the 455-feature gradient-boosted "
+            "tree model predicting matched-donor development-set activity directly. Local structural-sequence interactions dominate—led by cytosine "
+            "at donor handshake-guide position 7 (DBL p7 = C, 0.358; reflecting strong cytosine depletion, ThermoSpan donor p7 DNA cytosine weight "
+            "−0.285 and pre-strand-exchange G166·dC7 locking) and core-flanking unpairedness (0.093). Callout notes that high development training "
             "explained variance (0.862 trees versus 0.729 ThermoSpan) translates into only a +0.033 held-out test margin (0.768 versus 0.734)."
         ),
         (

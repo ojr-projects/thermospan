@@ -192,11 +192,12 @@ def main() -> None:
     pins = [
         (1.0, 3.10, 0.45, 9.5, "Y264/M265/M268\nouter wedge (p1)", PAL["ink"], "left"),
         (4.0, 3.10, 4.0, 5.4, "TBL G53\nrG·dT (p4)", PAL["hero"], "center"),
-        (6.5, 3.10, 6.2, 9.5, "HSG ratchet\nA81–U82 / G166–U167", PAL["hero_ext14"], "center"),
-        (8.5, 3.10, 8.2, 5.4, "RuvC core\nG63/A61/N84", PAL["full14"], "center"),
-        (9.5, 3.10, 9.9, 9.5, "Cleavage p9–10\nS241 + DEDD", PAL["fail"], "center"),
-        (11.0, 3.10, 12.1, 5.4, "DBL U159–160\nbulge (p11)", PAL["donor"], "center"),
-        (12.0, 3.10, 14.62, 9.5, "DBL G161 (p12)\n& wedge (p14)", PAL["muted"], "right"),
+        (6.5, 3.10, 5.55, 9.5, "HSG ratchet\nA81–U82 / G166–U167", PAL["hero_ext14"], "center"),
+        (8.5, 3.10, 8.1, 5.4, "RuvC core\nG63/A61/N84", PAL["full14"], "center"),
+        (9.5, 3.10, 9.7, 9.5, "Cleavage p9–10\nS241 + DEDD", PAL["fail"], "center"),
+        (12.0, 3.10, 11.45, 5.4, "DBL G161\n(p12)", PAL["muted"], "center"),
+        (12.5, 3.10, 14.55, 9.5, "DBL U159–160\nbulge (p12–13)", PAL["donor"], "right"),
+        (14.0, 3.10, 14.62, 5.4, "Outer wedge\n(p14)", PAL["muted"], "right"),
     ]
     for xpin, y0, xtxt, ytxt, txt, col, ha in pins:
         ax_b_top.plot([xpin, xpin], [y0, ytxt - 1.1], color=col, lw=0.62, alpha=0.82)
@@ -204,9 +205,6 @@ def main() -> None:
         ax_b_top.text(xtxt, ytxt, txt, fontsize=4.15, fontweight="bold",
                       color=PAL["ink"], ha=ha, va="center",
                       bbox=dict(boxstyle="round,pad=0.10", fc=PAL["white"], ec=col, lw=0.50, alpha=0.95))
-    # Explicit pin from p14 outer wedge up to the p12/p14 label
-    ax_b_top.plot([14.0, 14.0], [3.10, 8.3], color=PAL["muted"], lw=0.62, alpha=0.82)
-    ax_b_top.scatter([14.0], [3.10], s=8, color=PAL["muted"], zorder=5)
 
     # Middle: Positional single-mismatch activity drop (p1-p7, p10-p11)
     fs.clean_ax(ax_b_mid, grid="y")
@@ -249,7 +247,7 @@ def main() -> None:
         ax_b_bot.plot([px + 0.17, px + 0.17], [0.0, dv], color=PAL["donor"], lw=1.45, alpha=0.85, zorder=3)
     ax_b_bot.scatter(p_coords - 0.17, t_punp, s=15, color=PAL["target"], edgecolor=PAL["white"], lw=0.35, zorder=5)
     ax_b_bot.scatter(p_coords + 0.17, d_punp, s=15, marker="s", color=PAL["donor"], edgecolor=PAL["white"], lw=0.35, zorder=5)
-    ax_b_bot.annotate("Sign flip\nat bulge", xy=(11.17, 0.022), xytext=(13.05, 0.014),
+    ax_b_bot.annotate("Sign flip\nnear bulge", xy=(11.17, 0.022), xytext=(13.05, 0.014),
                       fontsize=4.4, fontweight="bold", color=PAL["ink"], ha="center", va="center",
                       arrowprops=dict(arrowstyle="->", color=PAL["donor"], lw=0.6))
     ax_b_bot.set_xlim(0.3, 14.7)
@@ -425,8 +423,9 @@ def main() -> None:
             "Frozen effective linear mismatch weights across all 12 non-canonical RNA:DNA base pairs plotted against independent optical UV-melting "
             "penalties ΔΔG°₃₇ for Target (left) and Donor (right). Filled circles use Sugimoto (2000) values (Spearman *ρ* = 0.874 Target, 0.916 Donor; "
             "both permutation *p* = 1.0 × 10⁻⁴); dotted connectors to open triangles show Watkins (2011) homopair updates (*ρ* = 0.608 Target, *p* = 0.039; "
-            "*ρ* = 0.636 Donor, *p* = 0.031), revealing where solution homopairs (rG·dG, rA·dA) shift inside protein-bound synaptic pockets while preserving "
-            "the wobble hierarchy (rG·dT exceeding rU·dG and severe pyrimidine–pyrimidine clashes)."
+            "*ρ* = 0.636 Donor, *p* = 0.031), revealing where solution homopairs (rG·dG, rA·dA) shift inside protein-bound synaptic pockets. "
+            "Partial mismatch weights separate both wobbles (rG·dT, rU·dG) above all 10 non-wobble lesions (*ρ* = 0.874/0.916), whereas full "
+            "duplex-competition predictions resolve rG·dT >> rU·dG due to lower dA:dT versus dG:dC dsDNA opening cost."
         ),
         (
             "b)",
@@ -434,8 +433,8 @@ def main() -> None:
             "aligned to verified IS621 cryo-EM landmarks (top; PDB: 8WT6/8WT7/8WT8): distal transposase hydrophobic wedges (Y264, M265, M268) at outer "
             "duplex ends p1 and p14; native bridge RNA rG·dT wobble guide nucleotides TBL G53 (p4) and DBL G161 (p12, outside the 11-bp screen window); "
             "core-adjacent handshake-guide contacts (p6–p7: TBL A81–U82 and DBL G166–U167); RuvC dinucleotide-core readout (p8–p9: G63, A61, N84); "
-            "composite RuvC–Tnp top-strand cleavage (S241 plus D11/E60/D102/D105 between p9 and p10); and the flipped-out DBL U159–U160 bulge flanking "
-            "p11 where right-arm unpairedness flips positive."
+            "composite RuvC–Tnp top-strand cleavage (S241 plus D11/E60/D102/D105 between p9 and p10); and the flipped-out DBL U159–U160 bulge "
+            "between p12 and p13 (adjacent to p11 where right-arm unpairedness flips positive)."
         ),
         (
             "c)",
