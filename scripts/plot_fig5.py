@@ -15,13 +15,13 @@ import figstyle as fs
 from figstyle import PAL
 
 
-def plot_pr_step(ax, curve_dict: dict, color: str, lw: float = 1.4, ls: str = "-",
+def plot_pr_step(ax, curve_dict: dict, color: str, lw: float = 0.8, ls: str = "-",
                  label: str | None = None, shade: bool = False, zorder: int = 4) -> None:
     rec = np.asarray(curve_dict["recall"], dtype=np.float64)
     prec = np.asarray(curve_dict["precision"], dtype=np.float64)
     ax.step(rec, prec, where="pre", color=color, lw=lw, linestyle=ls, label=label, zorder=zorder)
     if shade:
-        ax.fill_between(rec, 0.0, prec, step="pre", color=color, alpha=0.09, zorder=zorder - 2)
+        ax.fill_between(rec, 0.0, prec, step="pre", color=color, alpha=0.08, zorder=zorder - 2)
 
 
 def main() -> None:
@@ -53,12 +53,12 @@ def main() -> None:
 
     wt_c = curves["wt_is621"]["models"]
     wt_specs = [
-        ("BiophysSIM_v02_TBL", "ThermoSpan 11-bp", PAL["hero"], 1.9, "-", True, wt_p2a["BiophysSIM_v02_TBL"], 6),
-        ("BiophysSIM_Ext14bp_TBL", "Opt-in 14-bp ext.", PAL["hero_ext14"], 1.4, "-", False, wt_p2a["BiophysSIM_Ext14bp_TBL"], 5),
-        ("BridgeEvaluator_11mer_NegLev", "BridgeEval. 11-mer", PAL["be"], 1.15, "-", False, wt_p2a["BridgeEvaluator_11mer_NegLev"], 4),
-        ("M0_B54_Base_TBL", "Mononucleotide", PAL["m0"], 1.05, "--", False, wt_v03["M0_B54_Base_TBL"], 3),
-        ("CRISPRoff_Unfitted_NegDGphys", "CRISPRoff ΔG", PAL["crispr"], 1.05, ":", False, wt_v03["CRISPRoff_Unfitted_NegDGphys"], 3),
-        ("Full14mer_NegLev", "14-mer Levenshtein", PAL["full14"], 1.15, "-.", False, wt_p2a["Full14mer_NegLev"], 4),
+        ("BiophysSIM_v02_TBL", "ThermoSpan 11-bp (default)", PAL["hero"], 1.05, "-", True, wt_p2a["BiophysSIM_v02_TBL"], 6),
+        ("BiophysSIM_Ext14bp_TBL", "ThermoSpan 14-bp (opt-in)", PAL["hero_ext14"], 0.90, "-", False, wt_p2a["BiophysSIM_Ext14bp_TBL"], 5),
+        ("BridgeEvaluator_11mer_NegLev", "BridgeEval. 11-mer", PAL["be"], 0.65, "-", False, wt_p2a["BridgeEvaluator_11mer_NegLev"], 4),
+        ("M0_B54_Base_TBL", "Mononucleotide", PAL["m0"], 0.65, "--", False, wt_v03["M0_B54_Base_TBL"], 3),
+        ("CRISPRoff_Unfitted_NegDGphys", "CRISPRoff ΔG", PAL["crispr"], 0.65, ":", False, wt_v03["CRISPRoff_Unfitted_NegDGphys"], 3),
+        ("Full14mer_NegLev", "14-mer Levenshtein", PAL["full14"], 0.65, "-.", False, wt_p2a["Full14mer_NegLev"], 4),
     ]
     for key, lbl, col, lw, ls, sh, stat, zo in wt_specs:
         au = stat["auprc"]
@@ -67,16 +67,16 @@ def main() -> None:
                      label=f"{lbl}: {au:.3f} ({t50}/50)")
 
     # Compact legend in lower-left open zone
-    leg_a = ax_a.legend(loc="lower left", bbox_to_anchor=(0.01, 0.01), fontsize=4.35,
+    leg_a = ax_a.legend(loc="lower left", bbox_to_anchor=(0.01, 0.01), fontsize=4.15,
                         handlelength=1.25, handletextpad=0.35, borderaxespad=0.15,
                         frameon=True, facecolor=PAL["white"], edgecolor=PAL["light_grey"], framealpha=0.92)
     leg_a.get_frame().set_linewidth(0.45)
 
     # Wild-type 0.80 retention threshold badge in clean open mid-left white gap (0.50..0.73)
     ax_a.text(
-        0.04, 0.625,
-        "WT 0.80 AUPRC bar:\n11-bp = 0.850 (PASS)\n14-bp = 0.660 (FAIL)",
-        transform=ax_a.transAxes, fontsize=4.35, fontweight="bold", color=PAL["fail"],
+        0.04, 0.635,
+        "WT 0.80 AUPRC bar:\nThermoSpan 11-bp: 0.850 (PASS)\nThermoSpan 14-bp: 0.660 (FAIL)",
+        transform=ax_a.transAxes, fontsize=4.1, fontweight="bold", color=PAL["fail"],
         ha="left", va="center",
         bbox=dict(boxstyle="round,pad=0.15", fc="#FEF2F2", ec=PAL["fail"], lw=0.45, alpha=0.94),
     )
@@ -102,11 +102,11 @@ def main() -> None:
     ax_b2 = fig.add_subplot(gs_b[0, 1])
 
     b_models = [
-        ("BiophysSIM_v02_TBL", "ThermoSpan 11-bp", PAL["hero"], 1.75, "-", "tbl_auprc_hero11"),
-        ("BiophysSIM_Ext14bp_TBL", "Opt-in 14-bp ext.", PAL["hero_ext14"], 1.75, "-", "tbl_auprc_hero14_ext"),
-        ("Full14mer_NegLev", "14-mer Levenshtein", PAL["full14"], 1.15, "-.", "tbl_auprc_full14"),
-        ("M0_B54_Base_TBL", "Mononucleotide", PAL["m0"], 1.0, "--", "tbl_auprc_m0"),
-        ("BridgeEvaluator_11mer_NegLev", "BridgeEval. 11-mer", PAL["be"], 1.05, ":", "tbl_auprc_be11"),
+        ("BiophysSIM_v02_TBL", "ThermoSpan 11-bp (default)", PAL["hero"], "-", "tbl_auprc_hero11"),
+        ("BiophysSIM_Ext14bp_TBL", "ThermoSpan 14-bp (opt-in)", PAL["hero_ext14"], "-", "tbl_auprc_hero14_ext"),
+        ("Full14mer_NegLev", "14-mer Levenshtein", PAL["full14"], "-.", "tbl_auprc_full14"),
+        ("M0_B54_Base_TBL", "Mononucleotide", PAL["m0"], "--", "tbl_auprc_m0"),
+        ("BridgeEvaluator_11mer_NegLev", "BridgeEval. 11-mer", PAL["be"], ":", "tbl_auprc_be11"),
     ]
 
     for ax, ckey, gdict, subtitle, is_7bp in [
@@ -117,10 +117,11 @@ def main() -> None:
         ax.set_title(subtitle, fontsize=5.6, fontweight="bold",
                      color=PAL["hero_ext14"] if is_7bp else PAL["hero"], pad=2.5, loc="left")
         m_curves = curves[ckey]["models"]
-        for key, lbl, col, lw, ls, _ in b_models:
-            shade = (key == "BiophysSIM_v02_TBL" and not is_7bp) or (key == "BiophysSIM_Ext14bp_TBL" and is_7bp)
-            zo = 6 if shade else (5 if "Biophys" in key else 3)
-            plot_pr_step(ax, m_curves[key], color=col, lw=lw, ls=ls, shade=shade, zorder=zo,
+        for key, lbl, col, ls, _ in b_models:
+            is_hero_here = (key == "BiophysSIM_v02_TBL" and not is_7bp) or (key == "BiophysSIM_Ext14bp_TBL" and is_7bp)
+            lw = 0.95 if is_hero_here else (0.80 if "Biophys" in key else 0.60)
+            zo = 6 if is_hero_here else (5 if "Biophys" in key else 3)
+            plot_pr_step(ax, m_curves[key], color=col, lw=lw, ls=ls, shade=is_hero_here, zorder=zo,
                          label=lbl if not is_7bp else None)
 
         ax.set_xlim(0.0, 1.01)
@@ -128,40 +129,39 @@ def main() -> None:
         ax.set_xticks([0.0, 0.25, 0.50, 0.75, 1.0])
         ax.set_xticklabels(["0", "0.25", "0.5", "0.75", "1"])
         ax.set_yticks([0.0, 0.25, 0.50, 0.75, 1.0])
+        p_sub = gdict["tbl_pooled"]
+        m_sub = gdict["tbl_macro_per_construct"]
         if not is_7bp:
             ax.set_ylabel("Precision", fontsize=fs.AXIS_LABEL_FS - 0.1)
-            # Clear AUPRC table in upper right
-            p4 = gdict["tbl_pooled"]
-            m4 = gdict["tbl_macro_per_construct"]
             box4 = (
                 f"Pooled (macro) AUPRC:\n"
-                f"11-bp: {p4['BiophysSIM_v02_TBL']['auprc']:.3f} ({m4['tbl_auprc_hero11']:.3f})\n"
-                f"14-bp: {p4['BiophysSIM_Ext14bp_TBL']['auprc']:.3f} ({m4['tbl_auprc_hero14_ext']:.3f})\n"
-                f"14-mer: {p4['Full14mer_NegLev']['auprc']:.3f} ({m4['tbl_auprc_full14']:.3f})\n"
-                f"BridgeE.: {p4['BridgeEvaluator_11mer_NegLev']['auprc']:.3f} ({m4['tbl_auprc_be11']:.3f})"
+                f"ThermoSpan 11-bp: {p_sub['BiophysSIM_v02_TBL']['auprc']:.3f} ({m_sub['tbl_auprc_hero11']:.3f})\n"
+                f"ThermoSpan 14-bp: {p_sub['BiophysSIM_Ext14bp_TBL']['auprc']:.3f} ({m_sub['tbl_auprc_hero14_ext']:.3f})\n"
+                f"14-mer Lev.: {p_sub['Full14mer_NegLev']['auprc']:.3f} ({m_sub['tbl_auprc_full14']:.3f})\n"
+                f"Mononuc.: {p_sub['M0_B54_Base_TBL']['auprc']:.3f} ({m_sub['tbl_auprc_m0']:.3f})\n"
+                f"BridgeEval.: {p_sub['BridgeEvaluator_11mer_NegLev']['auprc']:.3f} ({m_sub['tbl_auprc_be11']:.3f})"
             )
-            ax.text(0.97, 0.96, box4, transform=ax.transAxes, fontsize=4.25, color=PAL["ink"],
+            ax.text(0.97, 0.96, box4, transform=ax.transAxes, fontsize=4.0, color=PAL["ink"],
                     ha="right", va="top",
-                    bbox=dict(boxstyle="round,pad=0.16", fc=PAL["white"], ec=PAL["light_grey"], lw=0.45, alpha=0.93))
+                    bbox=dict(boxstyle="round,pad=0.15", fc=PAL["white"], ec=PAL["light_grey"], lw=0.45, alpha=0.94))
         else:
             ax.set_yticklabels([])
-            p7 = gdict["tbl_pooled"]
-            m7 = gdict["tbl_macro_per_construct"]
             box7 = (
-                f"Zero-param. 14-bp lift:\n"
-                f"0.151 → {p7['BiophysSIM_Ext14bp_TBL']['auprc']:.3f}\n"
-                f"(AUROC = {p7['BiophysSIM_Ext14bp_TBL']['auroc']:.3f})\n"
-                f"vs 14-mer: {p7['Full14mer_NegLev']['auprc']:.3f}\n"
-                f"All-8 macro: {all8['tbl_macro_per_construct']['tbl_auprc_hero11']:.3f}"
+                f"Pooled (macro) AUPRC:\n"
+                f"ThermoSpan 14-bp: {p_sub['BiophysSIM_Ext14bp_TBL']['auprc']:.3f} ({m_sub['tbl_auprc_hero14_ext']:.3f})\n"
+                f"ThermoSpan 11-bp: {p_sub['BiophysSIM_v02_TBL']['auprc']:.3f} ({m_sub['tbl_auprc_hero11']:.3f})\n"
+                f"14-mer Lev.: {p_sub['Full14mer_NegLev']['auprc']:.3f} ({m_sub['tbl_auprc_full14']:.3f})\n"
+                f"Mononuc.: {p_sub['M0_B54_Base_TBL']['auprc']:.3f} ({m_sub['tbl_auprc_m0']:.3f})\n"
+                f"BridgeEval.: {p_sub['BridgeEvaluator_11mer_NegLev']['auprc']:.3f} ({m_sub['tbl_auprc_be11']:.3f})"
             )
-            ax.text(0.97, 0.96, box7, transform=ax.transAxes, fontsize=4.3, fontweight="bold",
-                    color=PAL["hero_ext14"], ha="right", va="top",
-                    bbox=dict(boxstyle="round,pad=0.16", fc="#E8F8F2", ec=PAL["hero_ext14"], lw=0.45, alpha=0.94))
+            ax.text(0.97, 0.96, box7, transform=ax.transAxes, fontsize=4.0, color=PAL["ink"],
+                    ha="right", va="top",
+                    bbox=dict(boxstyle="round,pad=0.15", fc=PAL["white"], ec=PAL["light_grey"], lw=0.45, alpha=0.94))
 
     # Shared legend strip neatly above b1 & b2 (clear of panel titles)
     hb, lb = ax_b1.get_legend_handles_labels()
-    fig.legend(handles=hb, labels=lb, loc="upper left", bbox_to_anchor=(0.525, 0.935),
-               ncol=3, fontsize=4.45, handlelength=1.2, handletextpad=0.28, columnspacing=0.65, frameon=False)
+    fig.legend(handles=hb, labels=lb, loc="upper left", bbox_to_anchor=(0.522, 0.935),
+               ncol=3, fontsize=4.25, handlelength=1.2, handletextpad=0.25, columnspacing=0.55, frameon=False)
     fig.text(0.757, 0.502, "Recall (programmed target channel, 149,738 sites)",
              fontsize=fs.AXIS_LABEL_FS - 0.15, color=PAL["ink"], ha="center", va="bottom")
     fs.panel_label(ax_b1, "b", "Programmed target channel: 4-bp versus 7-bp regime split",
@@ -177,12 +177,12 @@ def main() -> None:
     dbl_p = all8["dbl_pooled"]
     dbl_m = all8["dbl_macro_per_construct"]
     dbl_specs = [
-        ("BiophysSIM_Ext14bp_TScale_DBL", "14-bp (T-slope)", PAL["hero_tscale"], 1.7, "-", dbl_p["BiophysSIM_Ext14bp_TScale_DBL"], dbl_m["dbl_auprc_hero14_tscale"], 6),
-        ("Full14mer_NegLev_DBL", "14-mer Lev.", PAL["full14"], 1.25, "-.", dbl_p["Full14mer_NegLev_DBL"], dbl_m["dbl_auprc_full14"], 5),
-        ("BiophysSIM_Ext14bp_DBL", "14-bp (D-slope)", PAL["hero_ext14"], 1.45, "-", dbl_p["BiophysSIM_Ext14bp_DBL"], dbl_m["dbl_auprc_hero14_ext"], 5),
-        ("M0_B54_Base_DBL", "Mononuc.", PAL["m0"], 1.0, "--", dbl_p["M0_B54_Base_DBL"], None, 3),
-        ("BridgeEvaluator_11mer_NegLev_DBL", "BridgeEval.", PAL["be"], 1.05, ":", dbl_p["BridgeEvaluator_11mer_NegLev_DBL"], dbl_m["dbl_auprc_be11"], 3),
-        ("BiophysSIM_v02_DBL", "ThermoSpan 11-bp", PAL["hero"], 1.25, "-", dbl_p["BiophysSIM_v02_DBL"], dbl_m["dbl_auprc_hero11"], 4),
+        ("BiophysSIM_Ext14bp_TScale_DBL", "ThermoSpan 14-bp (T-sl.)", PAL["hero_tscale"], 0.90, "-", dbl_p["BiophysSIM_Ext14bp_TScale_DBL"], dbl_m["dbl_auprc_hero14_tscale"], 6),
+        ("BiophysSIM_Ext14bp_DBL", "ThermoSpan 14-bp (D-sl.)", PAL["hero_ext14"], 0.80, "-", dbl_p["BiophysSIM_Ext14bp_DBL"], dbl_m["dbl_auprc_hero14_ext"], 5),
+        ("BiophysSIM_v02_DBL", "ThermoSpan 11-bp", PAL["hero"], 0.80, "-", dbl_p["BiophysSIM_v02_DBL"], dbl_m["dbl_auprc_hero11"], 4),
+        ("Full14mer_NegLev_DBL", "14-mer Lev.", PAL["full14"], 0.60, "-.", dbl_p["Full14mer_NegLev_DBL"], dbl_m["dbl_auprc_full14"], 5),
+        ("M0_B54_Base_DBL", "Mononuc.", PAL["m0"], 0.60, "--", dbl_p["M0_B54_Base_DBL"], None, 3),
+        ("BridgeEvaluator_11mer_NegLev_DBL", "BridgeEval.", PAL["be"], 0.60, ":", dbl_p["BridgeEvaluator_11mer_NegLev_DBL"], dbl_m["dbl_auprc_be11"], 3),
     ]
 
     # c1: Precision-Recall
@@ -198,13 +198,13 @@ def main() -> None:
     ax_c1.set_xlabel("Recall", fontsize=fs.AXIS_LABEL_FS - 0.15)
     ax_c1.set_ylabel("Precision", fontsize=fs.AXIS_LABEL_FS - 0.15)
     ax_c1.set_title("PR (AUPRC)", fontsize=5.6, fontstyle="italic", color=PAL["donor"], pad=2.5, loc="left")
-    leg_c1 = ax_c1.legend(loc="upper right", fontsize=4.15, handlelength=1.1, handletextpad=0.3, borderaxespad=0.15,
+    leg_c1 = ax_c1.legend(loc="upper right", fontsize=3.95, handlelength=1.1, handletextpad=0.25, borderaxespad=0.15,
                           frameon=True, facecolor=PAL["white"], edgecolor=PAL["light_grey"], framealpha=0.92)
     leg_c1.get_frame().set_linewidth(0.45)
 
     # c2: ROC curve
     fs.clean_ax(ax_c2, grid="both")
-    ax_c2.plot([0.0, 1.0], [0.0, 1.0], color=PAL["mid_grey"], lw=0.8, linestyle="--", zorder=1)
+    ax_c2.plot([0.0, 1.0], [0.0, 1.0], color=PAL["mid_grey"], lw=0.55, linestyle="--", zorder=1)
     for key, lbl, col, lw, ls, stat, _, zo in dbl_specs:
         cd = dbl_c[key]
         ax_c2.plot(cd["fpr"], cd["tpr"], color=col, lw=lw, linestyle=ls, zorder=zo,
@@ -217,11 +217,11 @@ def main() -> None:
     ax_c2.set_xlabel("False-positive rate", fontsize=fs.AXIS_LABEL_FS - 0.15)
     ax_c2.set_ylabel("True-positive rate", fontsize=fs.AXIS_LABEL_FS - 0.15)
     ax_c2.set_title("ROC (AUROC)", fontsize=5.6, fontstyle="italic", color=PAL["donor"], pad=2.5, loc="left")
-    leg_c2 = ax_c2.legend(loc="lower right", fontsize=4.15, handlelength=1.1, handletextpad=0.3, borderaxespad=0.15,
+    leg_c2 = ax_c2.legend(loc="lower right", fontsize=3.95, handlelength=1.1, handletextpad=0.25, borderaxespad=0.15,
                           frameon=True, facecolor=PAL["white"], edgecolor=PAL["light_grey"], framealpha=0.92)
     leg_c2.get_frame().set_linewidth(0.45)
 
-    fs.panel_label(ax_c1, "c", "Decomposed donor half-match channel (180,792 sites)",
+    fs.panel_label(ax_c1, "c", "Donor half-match channel: ThermoSpan vs baselines (180,792 sites)",
                    x_letter=-0.30, y_letter=1.12, x_sub=-0.04, y_sub=1.11)
 
     # =========================================================================
@@ -246,8 +246,8 @@ def main() -> None:
     for yi, (lbl, b, col) in zip(yd, boot_rows):
         dp = b["delta_auprc_pool"]
         lo, hi = b["ci95_pool"]
-        ax_d.plot([lo, hi], [yi, yi], color=col, lw=1.45, zorder=3)
-        ax_d.scatter([dp], [yi], s=22, color=col, edgecolor=PAL["white"], lw=0.4, zorder=5)
+        ax_d.plot([lo, hi], [yi, yi], color=col, lw=1.05, zorder=3)
+        ax_d.scatter([dp], [yi], s=19, color=col, edgecolor=PAL["white"], lw=0.4, zorder=5)
         sign = "+" if dp >= 0 else ""
         ax_d.text(hi + 0.012, yi, f"{sign}{dp:.3f}", va="center", ha="left",
                   fontsize=4.65, fontweight="bold" if lo > 0 else "normal", color=col)
@@ -258,7 +258,7 @@ def main() -> None:
     ax_d.set_ylim(-0.6, 5.65)
     ax_d.set_xticks([-0.1, 0.0, 0.1, 0.2, 0.3, 0.4])
     ax_d.set_xlabel("Paired bootstrap ΔAUPRC (95% CI)", fontsize=fs.AXIS_LABEL_FS - 0.2)
-    fs.panel_label(ax_d, "d", "Paired genomic precision gains", x_letter=-0.58, y_letter=1.12, x_sub=-0.40, y_sub=1.11)
+    fs.panel_label(ax_d, "d", "Paired ThermoSpan precision gains", x_letter=-0.58, y_letter=1.12, x_sub=-0.40, y_sub=1.11)
 
     # Canonical §6.4 baked-in legend
     title = "Fig. 5 | Outcome-blind *E. coli* genome-wide off-target ranking and the 14-bp right-arm extension regime split."
@@ -279,16 +279,19 @@ def main() -> None:
         (
             "b)",
             "Programmed target-binding loop precision–recall curves across 149,738 post-correction genomic sites stratified into four 4-bp (left) and "
-            "four 7-bp (right) right-target guides. Default 11-bp ThermoSpan leads 4-bp right-target guides over 14-mer Levenshtein and BridgeEvaluator "
-            "(0.148 pooled / 0.238 macro versus 0.095 / 0.105 and 0.044 / 0.083) and leads all-eight macro-averaged precision (0.277 versus 0.165 "
-            "and 0.117). On 7-bp right-target guides, the opt-in zero-parameter 14-bp extension lifts AUPRC from 0.151 to 0.358 (AUROC = 0.994)."
+            "four 7-bp (right) right-target guides. Both ThermoSpan modes (solid blue, 11-bp default; solid emerald, opt-in zero-parameter 14-bp "
+            "extension) outperform 14-mer Levenshtein, mononucleotide and BridgeEvaluator 11-mer on 4-bp right-target guides (11-bp: 0.148 pooled / "
+            "0.238 macro; 14-bp: 0.195 / 0.242 versus 0.095 / 0.105 14-mer Levenshtein and 0.044 / 0.083 BridgeEvaluator) and lead all-eight "
+            "macro-averaged precision (0.277 / 0.307 versus 0.165 and 0.117). On 7-bp right-target guides, ThermoSpan 14-bp lifts pooled AUPRC from "
+            "0.151 to 0.358 (0.372 macro, AUROC = 0.994), surpassing 14-mer Levenshtein (0.208 pooled / 0.226 macro)."
         ),
         (
             "c)",
-            "Decomposed donor-binding loop half-match channel (180,792 sites, 51 in-pool insertions) shown as precision–recall (left) and receiver "
-            "operating characteristic (right) curves. Default 11-bp ThermoSpan (AUPRC = 0.049, AUROC = 0.873) is lifted by the zero-parameter 14-bp "
-            "extension to 0.079 pooled (0.135 macro, AUROC = 0.906) using the development donor slope and to 0.146 pooled (0.240 macro, AUROC = 0.919) "
-            "using the target slope, matching 14-mer Levenshtein (0.142 pooled, 0.214 macro, AUROC = 0.911)."
+            "Decomposed donor-binding loop half-match channel (180,792 sites, 51 in-pool insertions) comparing ThermoSpan modes (solid curves) "
+            "against external baselines (dashed/dotted curves) via precision–recall (left) and receiver operating characteristic (right) curves. "
+            "Default 11-bp ThermoSpan (AUPRC = 0.049, AUROC = 0.873) is lifted by the zero-parameter 14-bp ThermoSpan extension to 0.079 pooled "
+            "(0.135 macro, AUROC = 0.906) using the development donor slope and to 0.146 pooled (0.240 macro, AUROC = 0.919) using the target slope, "
+            "matching 14-mer Levenshtein (0.142 pooled, 0.214 macro, AUROC = 0.911)."
         ),
         (
             "d)",
