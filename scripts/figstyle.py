@@ -15,6 +15,7 @@ Implements docs/GOVERNANCE.md §§5 & 6.2-6.4:
 
 from __future__ import annotations
 
+import io
 import math
 import pathlib
 import re
@@ -25,6 +26,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.lines as mlines
 from matplotlib.backends.backend_agg import FigureCanvasAgg
+from matplotlib.backends.backend_pdf import PdfFile, RendererPdf
 from matplotlib.colors import LinearSegmentedColormap
 import numpy as np
 
@@ -338,7 +340,7 @@ def _token_plain_text(tok: AtomicToken) -> str:
 
 
 class _TextMeasurer:
-    """Exact font metric measurer backed by a cached Matplotlib Agg renderer."""
+    """Exact font metric measurer using unhinted PDF + Agg advance widths."""
 
     def __init__(self, fontsize: float = LEGEND_FS):
         self.fontsize = fontsize
@@ -346,6 +348,9 @@ class _TextMeasurer:
         self._canvas = FigureCanvasAgg(self._fig)
         self._canvas.draw()
         self._renderer = self._canvas.get_renderer()
+        self._pdf_buf = io.BytesIO()
+        self._pdf_file = PdfFile(self._pdf_buf)
+        self._pdf_renderer = RendererPdf(self._pdf_file, 72, 1, 4)
         self._cache: dict[tuple[str, str, str], float] = {}
 
     def measure_run_pt(self, text: str, weight: str = "normal", style: str = "normal") -> float:
@@ -359,20 +364,26 @@ class _TextMeasurer:
             fontstyle=style,
             fontfamily=FONT_FAMILY,
         )
-        bb = t.get_window_extent(renderer=self._renderer)
+        fp = t.get_fontproperties()
+        w_pdf, _, _ = self._pdf_renderer.get_text_width_height_descent(text, fp, ismath=False)
+        w_agg, _, _ = self._renderer.get_text_width_height_descent(text, fp, ismath=False)
         t.remove()
-        w_pt = bb.width * 72.0 / DPI
+        w_pt = max(float(w_pdf), float(w_agg) * 72.0 / DPI)
         self._cache[key] = w_pt
         return w_pt
 
     def measure_token_pt(self, tok: AtomicToken) -> float:
         return sum(self.measure_run_pt(txt, wt, st) for txt, wt, st in tok)
 
-    def space_pt(self) -> float:
-        # Measure width difference between "a b" and "ab" for exact inter-word space
-        return max(1.2, self.measure_run_pt("a b") - self.measure_run_pt("ab"))
+    def space_pt(self, weight: str = "normal") -> float:
+        # Measure advance width difference between "a b" and "ab" for exact inter-word space
+        return max(1.4, self.measure_run_pt("a b", weight, "normal") - self.measure_run_pt("ab", weight, "normal"))
 
     def close(self) -> None:
+        try:
+            self._pdf_file.finalize()
+        except Exception:
+            pass
         plt.close(self._fig)
 
 
@@ -655,14 +666,15 @@ def attach_legend(
             for seg_txt, seg_wt, seg_st in merged_runs:
                 if not seg_txt:
                     continue
+                seg_sp_pt = measurer.space_pt(seg_wt)
                 if seg_txt == " ":
-                    cursor_x_pt += sp_pt
+                    cursor_x_pt += seg_sp_pt
                     continue
                 # Preserve exact leading/trailing spaces if any
                 lead_sp = len(seg_txt) - len(seg_txt.lstrip(" "))
                 trail_sp = len(seg_txt) - len(seg_txt.rstrip(" "))
                 core = seg_txt.strip(" ")
-                cursor_x_pt += lead_sp * sp_pt
+                cursor_x_pt += lead_sp * seg_sp_pt
                 if core:
                     fig.text(
                         cursor_x_pt / total_w_pt,
@@ -677,7 +689,7 @@ def attach_legend(
                         va="top",
                     )
                     cursor_x_pt += measurer.measure_run_pt(core, seg_wt, seg_st)
-                cursor_x_pt += trail_sp * sp_pt
+                cursor_x_pt += trail_sp * seg_sp_pt
 
         return total_h_mm
     finally:

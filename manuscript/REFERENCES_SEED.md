@@ -57,55 +57,71 @@
 - *Depth:* `STANDARD_BACKGROUND` (algorithmic reference for `RNAforester` executed live via `BridgeEvaluator` v1.0.0).
 - *Role:* Underlying tree-alignment structural similarity algorithm (`RNAforester`) used by `BridgeEvaluator`.
 
-[13] Farasat, I. & Salis, H. M. (2016). A biophysical model of CRISPR/Cas9 activity for rational design of genome editing and gene regulation. *PLoS Computational Biology* **12**(1), e1004724. https://doi.org/10.1371/journal.pcbi.1004724
+[13] Otwinowski, J., McCandlish, D. M. & Plotkin, J. B. (2018). Inferring the shape of global epistasis. *Proceedings of the National Academy of Sciences of the United States of America* **115**(32), E7550–E7558. https://doi.org/10.1073/pnas.1804015115
+- *Depth:* `STANDARD_BACKGROUND` (verified bibliographic metadata and DOI online).
+- *Role:* Foundational deep mutational scanning global epistasis regression framework separating an additive latent trait from a smooth nonlinear measurement map.
+
+[14] Tareen, A., Kooshkbaghi, M., Posfai, A., Ireland, W. T., McCandlish, D. M. & Kinney, J. B. (2022). MAVE-NN: learning genotype-phenotype maps from multiplex assays of variant effect. *Genome Biology* **23**, 98. https://doi.org/10.1186/s13059-022-02661-7
+- *Depth:* `STANDARD_BACKGROUND` (verified bibliographic metadata and DOI online).
+- *Role:* Quantitative latent-phenotype global epistasis modelling (`MAVE-NN`) showing assay floor/saturation nonlinearities induce spurious combinatorial epistasis.
+
+[15] Ichimura, H. (1993). Semiparametric least squares (SLS) and weighted SLS estimation of single-index models. *Journal of Econometrics* **58**(1–2), 71–120. https://doi.org/10.1016/0304-4076(93)90114-K
+- *Depth:* `STANDARD_BACKGROUND` (verified bibliographic metadata and DOI online).
+- *Role:* Semiparametric single-index model identification and joint linear-index / smooth-link estimation foundation from econometrics.
+
+[16] MacKinnon, J. G., Nielsen, M. Ø. & Webb, M. D. (2023). Cluster-robust inference: A guide to empirical practice. *Journal of Econometrics* **232**(2), 272–299. https://doi.org/10.1016/j.jeconom.2022.04.001
+- *Depth:* `STANDARD_BACKGROUND` (verified bibliographic metadata and DOI online).
+- *Role:* Finite-sample cluster-robust CR3 jackknife variance estimation across correlated sequence families.
+
+[17] Farasat, I. & Salis, H. M. (2016). A biophysical model of CRISPR/Cas9 activity for rational design of genome editing and gene regulation. *PLoS Computational Biology* **12**(1), e1004724. https://doi.org/10.1371/journal.pcbi.1004724
 - *Depth:* `FULL_TEXT` (`PMC4732943` cached at `scratch/11_bridge_rna_biophysics/literature/text/farasat2016_biophysical_crispr.txt`).
 - *Role:* Statistical-thermodynamic strand-exchange and plasmid/chromosomal supercoiling energetic modelling (`[KNOWN / BUILT ON]` foundation and plasmid-to-chromosome discussion).
 
-[14] Alkan, F., Wenzel, A., Anthon, C., Havgaard, J. H. & Gorodkin, J. (2018). CRISPR-Cas9 off-targeting assessment with nucleic acid duplex energy parameters. *Genome Biology* **19**, 177. https://doi.org/10.1186/s13059-018-1534-x
+[18] Alkan, F., Wenzel, A., Anthon, C., Havgaard, J. H. & Gorodkin, J. (2018). CRISPR-Cas9 off-targeting assessment with nucleic acid duplex energy parameters. *Genome Biology* **19**, 177. https://doi.org/10.1186/s13059-018-1534-x
 - *Depth:* `FULL_TEXT` (`PMC6203265` cached at `scratch/11_bridge_rna_biophysics/literature/text/alkan2018_crisproff.txt`).
 - *Role:* Foundational `CRISPRoff`/`CRISPRspec` three-term nucleic-acid strand-exchange free-energy model (guide unfolding, `Sugimoto`/`Watkins` RNA:DNA hybridisation, `SantaLucia` dsDNA opening); prior-art credit and unfitted/3-scalar physical baseline.
 
-[15] Zhang, D. et al. (2019). Unified energetics analysis unravels SpCas9 cleavage activity for optimal gRNA design. *Proceedings of the National Academy of Sciences of the United States of America* **116**(18), 8693–8698. https://doi.org/10.1073/pnas.1820523116
+[19] Zhang, D. et al. (2019). Unified energetics analysis unravels SpCas9 cleavage activity for optimal gRNA design. *Proceedings of the National Academy of Sciences of the United States of America* **116**(18), 8693–8698. https://doi.org/10.1073/pnas.1820523116
 - *Depth:* `ABSTRACT_ONLY` (`PMID:30988204` cached at `scratch/11_bridge_rna_biophysics/literature/text/zhang2019_ucrispr_abstract.txt`).
 - *Role:* `uCRISPR` unified physical free-energy framework jointly modelling on-target guide folding and off-target RNA:DNA mismatch energetics (`[KNOWN / BUILT ON]` foundation).
 
-[16] Xiang, X. et al. (2021). Enhancing CRISPR-Cas9 gRNA efficiency prediction by data integration and deep learning. *Nature Communications* **12**, 3238. https://doi.org/10.1038/s41467-021-23576-0
+[20] Xiang, X. et al. (2021). Enhancing CRISPR-Cas9 gRNA efficiency prediction by data integration and deep learning. *Nature Communications* **12**, 3238. https://doi.org/10.1038/s41467-021-23576-0
 - *Depth:* `ABSTRACT_ONLY` (cached at `scratch/11_bridge_rna_biophysics/literature/text/xiang2021_crispron_abstract.txt`).
 - *Role:* Thermo-guided deep-learning CRISPR-Cas9 gRNA efficiency model (`CRISPRon`) contextualising hybrid thermodynamic and data-driven guide scoring.
 
-[17] Sugimoto, N. et al. (1995). Thermodynamic parameters to predict stability of RNA/DNA hybrid duplexes. *Biochemistry* **34**(35), 11211–11216. https://doi.org/10.1021/bi00035a029
+[21] Sugimoto, N. et al. (1995). Thermodynamic parameters to predict stability of RNA/DNA hybrid duplexes. *Biochemistry* **34**(35), 11211–11216. https://doi.org/10.1021/bi00035a029
 - *Depth:* `STANDARD_BACKGROUND` (canonical `R_DNA_NN1` nearest-neighbor table verified character-for-character in `scripts/extract_biophysics_dev.py` against Biopython).
 - *Role:* Exact Watson–Crick `5'-RNA-3' / 3'-DNA-5'` heteroduplex nearest-neighbor enthalpy and entropy parameters.
 
-[18] Sugimoto, N., Nakano, M. & Nakano, S. (2000). Thermodynamics–structure relationship of single mismatches in RNA/DNA duplexes. *Biochemistry* **39**(37), 11270–11281. https://doi.org/10.1021/bi000819p
+[22] Sugimoto, N., Nakano, M. & Nakano, S. (2000). Thermodynamics–structure relationship of single mismatches in RNA/DNA duplexes. *Biochemistry* **39**(37), 11270–11281. https://doi.org/10.1021/bi000819p
 - *Depth:* `ABSTRACT_ONLY` (`PMID:10985772` cached at `scratch/11_bridge_rna_biophysics/literature/text/sugimoto2000_rnadna_mismatch_abstract.txt`).
-- *Role:* Abstract-verified mismatch stability hierarchy across 66 single-mismatched RNA/DNA duplexes establishing strand-asymmetric wobble stability (`rG·dT` >> `rU·dG`); parameterised as the Sugimoto 2000 abstract stability-rank scale (`0.20–3.25 kcal/mol`, placing unenumerated `rC·dC` at `3.25`) for rank-recovery benchmarking (`rho = 0.874/0.916`) and combined with verbatim Watkins et al. [19] internal homopairs.
+- *Role:* Abstract-verified mismatch stability hierarchy across 66 single-mismatched RNA/DNA duplexes establishing strand-asymmetric wobble stability (`rG·dT` >> `rU·dG`); parameterised as the Sugimoto 2000 abstract stability-rank scale (`0.20–3.25 kcal/mol`, placing unenumerated `rC·dC` at `3.25`) for rank-recovery benchmarking (`rho = 0.874/0.916`) and combined with verbatim Watkins et al. [23] internal homopairs.
 
-[19] Watkins, N. E. Jr., Kennelly, W. J., Tsay, M. J., Tuin, A., Swenson, L., Lee, H.-R., Morosyuk, S., Hicks, D. A. & SantaLucia, J. Jr. (2011). Thermodynamic contributions of single internal rA·dA, rC·dC, rG·dG and rU·dT mismatches in RNA/DNA duplexes. *Nucleic Acids Research* **39**(5), 1894–1902. https://doi.org/10.1093/nar/gkq905
+[23] Watkins, N. E. Jr., Kennelly, W. J., Tsay, M. J., Tuin, A., Swenson, L., Lee, H.-R., Morosyuk, S., Hicks, D. A. & SantaLucia, J. Jr. (2011). Thermodynamic contributions of single internal rA·dA, rC·dC, rG·dG and rU·dT mismatches in RNA/DNA duplexes. *Nucleic Acids Research* **39**(5), 1894–1902. https://doi.org/10.1093/nar/gkq905
 - *Depth:* `FULL_TEXT` (`PMC3061078` cached at `scratch/11_bridge_rna_biophysics/literature/text/watkins2011_rnadna_mismatch.txt`; all 32 Table 1 entries verified verbatim in `scripts/field_baselines_lib.py`).
 - *Role:* SVD nearest-neighbor parameters for internal RNA/DNA homopair mismatches used in both the `CRISPRoff` baseline, zero-parameter `p12–14` extension, and UV-melting mechanistic benchmark (`rho = 0.608/0.636`).
 
-[20] SantaLucia, J. Jr. & Hicks, D. (2004). The thermodynamics of DNA structural motifs. *Annual Review of Biophysics and Biomolecular Structure* **33**, 415–440. https://doi.org/10.1146/annurev.biophys.32.110601.141800
+[24] SantaLucia, J. Jr. & Hicks, D. (2004). The thermodynamics of DNA structural motifs. *Annual Review of Biophysics and Biomolecular Structure* **33**, 415–440. https://doi.org/10.1146/annurev.biophys.32.110601.141800
 - *Depth:* `STANDARD_BACKGROUND` (canonical `DNA_NN4` unified nearest-neighbor table verified in `scripts/extract_biophysics_dev.py`).
 - *Role:* Unified dsDNA nearest-neighbor melting parameters governing substrate duplex opening.
 
-[21] Hiraizumi, M. et al. (2026). Structural mechanism governing the directionality of bridge recombination. *Nature* **658**(8134), 269–278. https://doi.org/10.1038/s41586-026-10903-y
+[25] Hiraizumi, M. et al. (2026). Structural mechanism governing the directionality of bridge recombination. *Nature* **658**(8134), 269–278. https://doi.org/10.1038/s41586-026-10903-y
 - *Depth:* `FULL_TEXT` (`PMC13626964` cached at `scratch/cld319_bridge_rna_epistasis/literature/text/directionality2026_nature.md`).
 - *Role:* Pre-TSE versus post-TSE `HSG` conformational ratchet, ~2,000-fold efficiency and conformational divergence between bent U-shaped insertion and linear X-shaped excision complexes (motivating strict IS621 insertion scoping).
 
-[22] Sun, X. et al. (2026). IS110 transposon utilizes two mechanistically distinct RNA-guided transposition pathways. *Molecular Cell* **86**(14), 2692–2702.e6. https://doi.org/10.1016/j.molcel.2026.05.009
+[26] Sun, X. et al. (2026). IS110 transposon utilizes two mechanistically distinct RNA-guided transposition pathways. *Molecular Cell* **86**(14), 2692–2702.e6. https://doi.org/10.1016/j.molcel.2026.05.009
 - *Depth:* `ABSTRACT_ONLY` (`PMID:42225062` cached at `scratch/11_bridge_rna_biophysics/literature/text/sun2026_molcell_is110_abstract.txt`).
 - *Role:* Top-strand-dominant excision/insertion and truncated-`TBL` direct-transfer pathways in a *Caloranaerobacter azorensis* IS110 element; informs kinetic strand-exchange asymmetry and ortholog scope boundaries.
 
-[23] Na, X. et al. (2026). A sequence–structure dual-match logic enables target recognition fidelity by an IS110 transposon. *bioRxiv*. https://doi.org/10.64898/2026.03.19.712850
+[27] Na, X. et al. (2026). A sequence–structure dual-match logic enables target recognition fidelity by an IS110 transposon. *bioRxiv*. https://doi.org/10.64898/2026.03.19.712850
 - *Depth:* `ABSTRACT_ONLY` (cached at `scratch/cld319_bridge_rna_epistasis/literature/text/dual_match_is110_2026_biorxiv.md`).
 - *Role:* Target-DNA 5′ GC-rich stem-loop structural gate in `ISPpu10`, distinguishing `IS621` from structure-gated IS110 relatives.
 
-[24] Lorenz, R. et al. (2011). ViennaRNA Package 2.0. *Algorithms for Molecular Biology* **6**, 26. https://doi.org/10.1186/1748-7188-6-26
+[28] Lorenz, R. et al. (2011). ViennaRNA Package 2.0. *Algorithms for Molecular Biology* **6**, 26. https://doi.org/10.1186/1748-7188-6-26
 - *Depth:* `STANDARD_BACKGROUND` (software executed live via `ViennaRNA` v2.6).
 - *Role:* Partition-function ensemble folding, constrained loop unfolding ($\Delta G_{\text{open}}$ via `hc_add_up`) and base-pair probability computations.
 
-[25] Mathews, D. H., Disney, M. D., Childs, J. L., Schroeder, S. J., Zuker, M. & Turner, D. H. (2004). Incorporating chemical modification constraints into a dynamic programming algorithm for prediction of RNA secondary structure. *Proceedings of the National Academy of Sciences of the United States of America* **101**(19), 7287–7292. https://doi.org/10.1073/pnas.0401799101
+[29] Mathews, D. H., Disney, M. D., Childs, J. L., Schroeder, S. J., Zuker, M. & Turner, D. H. (2004). Incorporating chemical modification constraints into a dynamic programming algorithm for prediction of RNA secondary structure. *Proceedings of the National Academy of Sciences of the United States of America* **101**(19), 7287–7292. https://doi.org/10.1073/pnas.0401799101
 - *Depth:* `STANDARD_BACKGROUND` (energy parameter set `Turner2004` loaded explicitly in `ViennaRNA`).
 - *Role:* Nearest-neighbor RNA secondary-structure energy parameters (`Turner2004`) used for all 177-nt and domain-level bridge RNA folding calculations.
 

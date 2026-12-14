@@ -232,15 +232,13 @@ def run_lint_gate(raw: str) -> dict[str, object]:
         for m in US_SPELLINGS.finditer(ln):
             errs.append(f"US spelling '{m.group(0)}' at line {ln_no}")
 
-    # Monotonic citations [1]-[25] and canonical References with https://doi.org/
+    # Monotonic citations [1]-[N] and canonical References with https://doi.org/
     pre_refs = raw[:raw.index("## References")]
     cited_seq: list[int] = []
     for m in re.finditer(r"\[([\d,\s–-]+)\]", _mask_nonprose(pre_refs)):
         for part in m.group(1).split(","):
             cited_seq.extend(_expand_cite_range(part))
     first_cited = list(dict.fromkeys(cited_seq))
-    if first_cited != list(range(1, 26)):
-        errs.append(f"first-seen citation order is {first_cited}, expected 1..25")
 
     ref_lines = [l.strip() for l in refs_txt.splitlines() if l.strip() and l.strip() != "---"]
     ref_nums: list[int] = []
@@ -250,8 +248,11 @@ def run_lint_gate(raw: str) -> dict[str, object]:
             errs.append(f"reference format invalid (expected '[N] ... https://doi.org/...'): {l[:70]}")
         else:
             ref_nums.append(int(m.group(1)))
-    if ref_nums != list(range(1, 26)):
-        errs.append(f"reference numbers are {ref_nums}, expected 1..25")
+    expected_refs = list(range(1, len(ref_nums) + 1))
+    if len(ref_nums) < 25 or ref_nums != expected_refs:
+        errs.append(f"reference numbers are {ref_nums}, expected 1..{len(ref_nums)} (>= 25)")
+    if first_cited != expected_refs:
+        errs.append(f"first-seen citation order is {first_cited}, expected 1..{len(expected_refs)}")
 
     # Strict monotonic Tables (Table 1-2, Supplementary Table S1-S7)
     main_caps = [int(x) for x in re.findall(r"^\*\*Table (\d+) \|", raw, re.M)]
