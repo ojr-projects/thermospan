@@ -72,7 +72,7 @@ Modular ablations demonstrate that all thermodynamic blocks are independently lo
 
 ![Figure 2](../figures/fig2.png)
 
-**Fig. 2 | Out-of-sample accuracy, block ablations and retrospective wet-lab enrichment.** **a**, Cohort-stability range-stem plot comparing $R^2$ across development, validation and held-out test sets for ThermoSpan, spline-matched mononucleotide regression and gradient-boosted trees across variant strata. **b**, Development cross-validated $R^2$ and family-clustered 95% confidence margins against published physical/structural comparators and within-matched baselines. **c**, Left: matched-versus-single-mismatch progression across development cross-validation from the 54-feature mononucleotide spline baseline through BridgeEvaluator structure (57 features), 16-state mismatch chemistry (159 features), 177-nt unfolding (80 features), dual-strand stacking (163 features) and the full 299-feature ThermoSpan model. Right: leave-one-block-out $\Delta R^2$ for the five nonlinear competition terms. **d**, Retrospective top-one-of-twenty selection from matched guide pools showing mean fold CPM enrichment and reduction in low-yield dead-guide (< 10 CPM) rate.
+**Fig. 2 | Out-of-sample accuracy, block ablations and retrospective wet-lab enrichment.** **a**, Cohort-stability range-stem plot comparing $R^2$ across development, validation and held-out test sets for ThermoSpan, spline-matched mononucleotide regression and gradient-boosted trees across variant strata. **b**, Development cross-validated $R^2$ and family-clustered 95% confidence margins against published physical/structural comparators and within-matched baselines. **c**, Left: matched-versus-single-mismatch progression across development cross-validation from the 54-feature mononucleotide spline baseline through BridgeEvaluator structure (56 features), 16-state mismatch chemistry (159 features), 177-nt unfolding (80 features), dual-strand stacking (163 features) and the full 299-feature ThermoSpan model. Right: leave-one-block-out $\Delta R^2$ for the five nonlinear competition terms. **d**, Retrospective top-one-of-twenty selection from matched guide pools showing mean fold CPM enrichment and reduction in low-yield dead-guide (< 10 CPM) rate.
 
 ### 2.3 Learned biophysical weights recover solution UV-melting mismatch chemistry, cryo-EM contacts and asymmetric *cis* loop sequestration
 
@@ -173,11 +173,11 @@ Every construct was encoded as a 299-column vector across four mechanistic energ
 
 ### 4.3 Hierarchical regularised single-index regression
 
-We modelled expected log-activity $\hat{y}_i = g(\eta_i)$ from the linear energetic index $\eta_i = \mathbf{x}_i^\top \boldsymbol{\beta}$ using a smooth floor-saturating natural cubic-spline link $g(\cdot)$ expanded in 13 polynomial and truncated-cubic basis functions across nine development quantile knots with linear tail extrapolation. Parameters $(\boldsymbol{\beta}, \mathbf{c})$ were fitted jointly by minimising the penalised squared loss
+We modelled expected log-activity $\hat{y}_i = \bar{y} + s_y\,g(\eta_i)$ from the standardised linear energetic index $\eta_i$ (normalised from $\mathbf{x}_i^\top \boldsymbol{\beta}$) using a smooth floor-saturating truncated-power cubic-spline link $g(\cdot)$ expanded in 13 polynomial and truncated-cubic basis functions across nine development quantile knots ($\kappa_1,\dots,\kappa_9$) with $C^1$ linear tail extrapolation beyond $[\kappa_1 - 0.15, \kappa_9 + 0.15]$ on standardised activity $\tilde{y}_i = (y_i - \bar{y}) / s_y$. Parameters $(\boldsymbol{\beta}, \mathbf{c})$ were fitted jointly on standardised predictors by minimising the penalised squared loss
 
-$$\mathcal{L}(\boldsymbol{\beta}, \mathbf{c}) = \frac{1}{N} \sum_{i=1}^{N} \bigl(y_i - g(\mathbf{x}_i^\top \boldsymbol{\beta}; \mathbf{c})\bigr)^2 + \lambda_{\text{core}} \|\boldsymbol{\beta}_{\text{core}}\|_2^2 + \lambda_{\text{sparse}} \|\boldsymbol{\beta}_{\text{sparse}}\|_2^2 + \lambda_{\text{spline}} \|\mathbf{c}_{\text{nl}}\|_2^2$$
+$$\mathcal{L}(\boldsymbol{\beta}, \mathbf{c}) = \frac{1}{N} \sum_{i=1}^{N} \bigl(\tilde{y}_i - g(\eta_i; \mathbf{c})\bigr)^2 + \lambda_{\text{core}} \|\boldsymbol{\beta}_{\text{core}}\|_2^2 + \lambda_{\text{sparse}} \|\boldsymbol{\beta}_{\text{sparse}}\|_2^2 + \lambda_{\text{spline}} \|\mathbf{c}_{\text{nl}}\|_2^2$$
 
-where hierarchical two-tier ridge penalties distinguish 86 dense core biophysical/positional parameters ($\lambda_{\text{core}}$) from 213 sparse dinucleotide and position-by-mismatch interaction weights ($\lambda_{\text{sparse}}$), and $\lambda_{\text{spline}} = 0.01$ regularises the higher-order nonlinear spline basis coefficients $\mathbf{c}_{\text{nl}}$. Regularisation hyperparameters ($\lambda_{\text{core}} = 0.001$ target, $0.01$ donor; $\lambda_{\text{sparse}} = 0.03$ both) were selected strictly by nested 3-fold family-grouped cross-validation inside each training fold. Exact second-order unclipped-Hessian Newton optimisation with symmetric Cholesky factorisation (falling back to Gauss–Newton positive-definite regularisation when needed) converged deterministically in 4–38 iterations across all folds. Crucially, the 54-feature mononucleotide comparator was fitted with the identical hierarchical spline-link solver. All final parameters were held fixed after development calibration and evaluated once without modification on the held-out validation and test splits.
+where hierarchical two-tier ridge penalties distinguish 86 dense core biophysical/positional parameters ($\lambda_{\text{core}}$) from 213 sparse dinucleotide and position-by-mismatch interaction weights ($\lambda_{\text{sparse}}$), and $\lambda_{\text{spline}} = 10^{-4}$ regularises the 12 non-intercept column-standardised truncated-power cubic spline basis terms $\mathbf{c}_{\text{nl}}$. Regularisation hyperparameters were selected strictly across absolute penalty grids $\lambda_{\text{core}} \in \{10^{-3}, 10^{-2}, 10^{-1}\}$ and $\lambda_{\text{sparse}} \in \{0.03, 0.3, 1, 5\}$ by nested 3-fold family-grouped cross-validation inside each training fold (yielding selected $\lambda_{\text{core}} = 0.001$ target, $0.01$ donor, and $\lambda_{\text{sparse}} = 0.03$ both). Exact second-order unclipped-Hessian Newton optimisation with symmetric Cholesky factorisation (falling back to Gauss–Newton positive-definite regularisation when needed) converged deterministically in 4–38 iterations across all folds. Crucially, the 54-feature mononucleotide baseline comparator was fitted with the identical truncated-power spline-link solver at fixed $\lambda_{\text{core}} = 10^{-4}$. All final parameters were held fixed after development calibration and evaluated once without modification on the held-out validation and test splits.
 
 ### 4.4 External baselines, gradient-boosted trees and statistical inference
 
@@ -305,24 +305,24 @@ All analysis scripts, fixed biophysical weights, plotting pipelines, donor UMI r
 | Target | Mononucleotide + unfolding | 80 | 0.643 | 0.514 | 0.199 | 0.712 | — | — | — |
 | Target | Mononucleotide + mismatch chemistry | 159 | 0.612 | 0.423 | 0.305 | 0.640 | — | — | — |
 | Target | Mononucleotide spline baseline | 54 | 0.599 | 0.422 | 0.208 | 0.639 | 4.41 | 4.22 | 9.8 |
-| Target | Mononucleotide + BridgeEvaluator | 57 | 0.282 | 0.161 | −0.615 | 0.644 | 4.64 | 4.30 | 11.0 |
-| Target | Mononucleotide + BridgeEvaluator (within-matched) | 57 | — | 0.468 | — | 0.682 | — | — | — |
+| Target | Mononucleotide + BridgeEvaluator | 56 | 0.282 | 0.161 | −0.615 | 0.644 | 4.64 | 4.30 | 11.0 |
+| Target | Mononucleotide + BridgeEvaluator (within-matched) | 56 | — | 0.468 | — | 0.682 | — | — | — |
 | Target | CRISPRoff 3-term spline (all / within-matched) | 3 | 0.198 | −0.067 / 0.193 | −0.672 | 0.410 / 0.419 | 2.93 | 3.12 | 19.3 |
 | Target | Unfitted CRISPRoff energy | 1 | — | — | — | 0.296 | 2.31 | 2.62 | 22.4 |
-| Target | BridgeEvaluator structural ridge / within-matched | 3 | 0.002 | −0.449 / 0.006 | −0.688 | 0.074 / 0.085 | 0.44 | 0.38 | 64.7 |
+| Target | BridgeEvaluator structural ridge / within-matched | 2 | 0.002 | −0.449 / 0.006 | −0.688 | 0.074 / 0.085 | 0.44 | 0.38 | 64.7 |
 | Donor | ThermoSpan (4-block biophysical) | 299 | 0.689 | 0.689 | 0.379 | 0.807 | **5.03** | **5.30** | **1.2** |
 | Donor | ThermoSpan + 12 sequence controls | 311 | **0.697** | **0.697** | **0.394** | **0.811** | — | — | — |
 | Donor | Mononucleotide + unfolding + heteroduplex | 163 | 0.627 | 0.619 | 0.273 | 0.763 | — | — | — |
 | Donor | Mononucleotide + unfolding | 80 | 0.620 | 0.601 | 0.285 | 0.749 | — | — | — |
 | Donor | Mononucleotide + mismatch chemistry | 159 | 0.557 | 0.487 | 0.280 | 0.667 | — | — | — |
 | Donor | Mononucleotide spline baseline | 54 | 0.546 | 0.489 | 0.228 | 0.669 | 3.80 | 3.93 | 8.1 |
-| Donor | Mononucleotide + BridgeEvaluator | 57 | 0.376 | 0.423 | −0.133 | 0.698 | 4.46 | 4.50 | 5.2 |
-| Donor | Mononucleotide + BridgeEvaluator (within-matched) | 57 | — | 0.508 | — | 0.713 | — | — | — |
+| Donor | Mononucleotide + BridgeEvaluator | 56 | 0.376 | 0.423 | −0.133 | 0.698 | 4.46 | 4.50 | 5.2 |
+| Donor | Mononucleotide + BridgeEvaluator (within-matched) | 56 | — | 0.508 | — | 0.713 | — | — | — |
 | Donor | CRISPRoff 3-term spline (all / within-matched) | 3 | 0.059 | −0.147 / 0.086 | −0.362 | 0.192 / 0.235 | 1.24 | 1.09 | 41.4 |
 | Donor | Unfitted CRISPRoff energy | 1 | — | — | — | 0.046 | 0.50 | 0.51 | 57.6 |
-| Donor | BridgeEvaluator structural ridge / within-matched | 3 | 0.017 | −0.206 / 0.060 | −0.362 | 0.221 / 0.233 | 1.55 | 1.62 | 39.8 |
+| Donor | BridgeEvaluator structural ridge / within-matched | 2 | 0.017 | −0.206 / 0.060 | −0.362 | 0.221 / 0.233 | 1.55 | 1.62 | 39.8 |
 
-*Wet-lab baseline random selection yields 64.86 mean CPM (7.95 median CPM; 53.5% inactive < 10 CPM) for matched target guides and 99.23 mean CPM (6.60 median CPM; 54.2% inactive < 10 CPM) for matched donor guides.*
+*Wet-lab baseline random selection yields 64.86 mean CPM (7.95 median CPM; 53.5% inactive < 10 CPM) for matched target guides and 99.23 mean CPM (6.60 median CPM; 54.2% inactive < 10 CPM) for matched donor guides. On the BridgeEvaluator structural ridge / within-matched rows, the four $R^2$ and Spearman $\rho$ metrics report the 2-column Ridge regression fit (RNAforester structural similarity plus RNAfold minimum free energy), whereas the rightmost three wet-lab top-decile/top-20 selection columns evaluate the unregularised zero-shot RNAforester structural similarity ranking directly (where target structural similarity correlates negatively with matched yield, accounting for the 0.38-fold selection and 64.7% low-yield rate despite a positive Ridge sign). Additionally, the CRISPRoff 3-term spline comparator expands its three free-energy inputs into 21 truncated-power spline basis columns.*
 
 **Supplementary Table S3 | Family-clustered bootstrap margins, nonlinear leave-one-block-out ablations and covariate shape shifts across splits.**
 
